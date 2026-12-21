@@ -1,0 +1,13 @@
+table,rows,columns,key,duplicate_rows,duplicate_keys,null_keys,empty_columns,mostly_empty_columns,dtype_flags,date_column,date_min,date_max,season_min,season_max,rule_breaks,rule_breaks_per_100_rows,trust,reason
+appearances,1894350,13,appearance_id,0,0,0,0,0,1,date,2012-07-03,2026-06-28,,,3,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+club_games,177916,11,game_id+club_id,0,0,0,0,0,0,,,,,,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+clubs,796,17,club_id,0,0,0,1,0,1,,,,2012.0,2025.0,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+competitions,65,11,competition_id,0,0,0,0,0,0,,,,,,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+countries,124,8,country_id,0,0,0,0,0,0,,,,,,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+game_events,1274469,11,game_event_id,0,0,0,0,2,3,date,2006-06-09,2026-07-06,,,17575,1.379,Medium,1.38 rule breaks per 100 rows
+game_lineups,3179016,10,game_lineups_id,0,0,0,0,0,1,date,2013-07-02,2026-07-06,,,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+games,88958,23,game_id,0,0,0,0,0,1,date,2006-06-09,2026-07-06,2005.0,2025.0,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+national_teams,124,17,national_team_id,0,0,0,1,0,1,,,,2025.0,2025.0,0,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+player_valuations,656301,6,player_id+date,0,0,0,0,0,1,date,2000-01-20,2026-06-12,,,1,0.0,High,"unique keys, scouting columns complete enough, rule breaks below 0.1 per 100 rows"
+players,50149,26,player_id,0,0,0,0,3,3,date_of_birth,1968-07-31,2011-02-23,2012.0,2025.0,13,0.026,Medium,scouting columns >= 25% missing: contract_expiration_date (37.0%)
+transfers,175165,10,player_id+transfer_date+from_club_id+to_club_id,0,0,0,0,0,1,transfer_date,1993-07-01,2030-06-30,,,444,0.253,Medium,"scouting columns >= 25% missing: market_value_in_eur (38.9%), transfer_fee (35.1%); 0.25 rule breaks per 100 rows"
