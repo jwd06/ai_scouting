@@ -1,6 +1,7 @@
-import kagglehub
+from pathlib import Path
 
-# Download latest version
-path = kagglehub.dataset_download("davidcariboo/player-scores")
+# The Kaggle dataset (davidcariboo/player-scores, version 679) is already
+# downloaded into data/679, so no download step is needed.
+DATA_DIR = Path(__file__).resolve().parent / "679"
 
-print("Path to dataset files:", path)
+print("Path to dataset files:", DATA_DIR)
