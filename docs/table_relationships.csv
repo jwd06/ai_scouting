@@ -1,0 +1,30 @@
+child,child_cols,parent,parent_cols,description,max_children,cardinality,rows_checked,null_fk,orphan_rows,orphan_pct,distinct_orphans,parent_coverage_pct,integrity
+appearances,game_id,games,game_id,game the appearance was in,38,1:N,1894350,0,0,0.0,0,82.54,Clean
+appearances,player_id,players,player_id,player who appeared,665,1:N,1894350,0,2,0.0,1,58.88,Minor
+appearances,player_club_id,clubs,club_id,club the player played for in that game,11467,1:N,1894350,0,11062,0.584,686,68.47,Minor
+appearances,player_current_club_id,clubs,club_id,player's club at scrape time,10038,1:N,1894350,0,24431,1.29,364,98.49,Partial
+appearances,competition_id,competitions,competition_id,competition of the game,155187,1:N,1894350,0,14200,0.75,4,67.69,Minor
+games,competition_id,competitions,competition_id,competition the game belongs to,5320,1:N,88958,0,1214,1.365,5,100.0,Partial
+games,home_club_id,clubs,club_id,home club,403,1:N,88958,0,12818,14.409,2187,99.62,Partial
+games,away_club_id,clubs,club_id,away club,406,1:N,88958,0,11242,12.637,1841,99.62,Partial
+club_games,game_id,games,game_id,game seen from one club's side,2,1:N,177916,0,0,0.0,0,100.0,Clean
+club_games,club_id,clubs,club_id,club whose side this row is,809,1:N,177916,0,24060,13.523,2481,99.62,Partial
+club_games,opponent_id,clubs,club_id,opponent club,809,1:N,177916,0,24060,13.523,2481,99.62,Partial
+game_lineups,game_id,games,game_id,game of the lineup,60,1:N,3179016,0,0,0.0,0,91.28,Clean
+game_lineups,player_id,players,player_id,player in the squad,662,1:N,3179016,0,315555,9.926,69943,89.63,Partial
+game_lineups,club_id,clubs,club_id,club the player was listed for,14476,1:N,3179016,0,386777,12.167,2353,99.37,Partial
+game_events,game_id,games,game_id,game the event happened in,48,1:N,1274469,0,0,0.0,0,99.84,Clean
+game_events,club_id,clubs,club_id,club of the event,6341,1:N,1274469,0,169317,13.285,2377,99.62,Partial
+game_events,player_id,players,player_id,main player of the event,751,1:N,1274469,0,128274,10.065,39194,70.51,Partial
+game_events,player_in_id,players,player_id,player coming on (substitutions),249,1:N,630547,643922,66074,10.479,32191,71.26,Partial
+game_events,player_assist_id,players,player_id,assisting player (goals),262,1:N,188278,1086191,12643,6.715,7997,44.59,Partial
+player_valuations,player_id,players,player_id,player valued,57,1:N,656301,0,0,0.0,0,82.81,Clean
+player_valuations,current_club_id,clubs,club_id,player's club at valuation date,2402,1:N,656301,0,92973,14.166,4628,100.0,Partial
+transfers,player_id,players,player_id,player transferred,35,1:N,175165,0,0,0.0,0,46.62,Clean
+transfers,from_club_id,clubs,club_id,selling / releasing club,2490,1:N,175165,0,109676,62.613,16612,100.0,Partial
+transfers,to_club_id,clubs,club_id,buying / receiving club,3785,1:N,175165,0,92746,52.948,12412,100.0,Partial
+players,current_club_id,clubs,club_id,player's current club,204,1:N,50149,0,2986,5.954,1059,99.62,Partial
+players,current_national_team_id,national_teams,national_team_id,player's current national team,68,1:N,3260,46889,106,3.252,5,95.16,Partial
+clubs,domestic_competition_id,competitions,competition_id,club's domestic league,43,1:N,796,0,20,2.513,1,47.69,Partial
+competitions,country_id,countries,country_id,country of the competition (-1 = international),12,1:N,65,0,12,18.462,1,25.0,Partial
+national_teams,country_id,countries,country_id,country of the national team,1,1:1,124,0,0,0.0,0,100.0,Clean

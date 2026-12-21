@@ -9,8 +9,8 @@
 | # | Story | Status |
 |---|---|---|
 | 1 | List every CSV with its columns and data types | Done |
-| 2 | Data quality report (missing values, duplicates, data types, date ranges) | Done (awaiting review) |
-| 3 | Identify the core tables and the relationships between them | To do |
+| 2 | Data quality report (missing values, duplicates, data types, date ranges) | Done |
+| 3 | Identify the core tables and the relationships between them | Done (awaiting review) |
 | 4 | Data dictionary | To do |
 | 5 | Ingestion scripts that save cleaned data | To do |
 
@@ -80,11 +80,82 @@ Other findings:
 
 **Known limitations**
 
-- Foreign-key integrity between tables is not checked here. It belongs to Story 3.
+- Foreign-key integrity between tables is not checked here. It is covered by Story 3.
 - Rule breaks are summed across rules, so a row that breaks two rules counts twice. The rate is an upper bound.
 - "Today" is the date the notebook runs, so the future-date count can change between runs.
 
+## Story 3: Table relationships
+
+**Built**
+
+- `notebooks/relationships.ipynb` holds only functions and settings (it stands in for a module). It reuses `TABLE_KEYS`, `DATA_DIR` and `md_table` from `quality_checks.ipynb`.
+  - Settings: `CORE_TABLES`, `SUPPORTING_TABLES`, `GRAIN` (what one row of each table is) and `RELATIONSHIPS` (29 foreign keys).
+  - Functions:
+    - `load_relationship_columns`: reads only key and foreign-key columns, so it's fast.
+    - `orphan_mask`
+    - `check_foreign_key`: orphans, empty FKs, parent coverage.
+    - `cardinality`
+    - `integrity_rating`
+    - `check_join`: a many-to-one join that refuses to duplicate rows.
+    - `build_relationship_report`
+    - `mermaid_er`
+    - `write_relationship_report`
+- `notebooks/03_table_relationships.ipynb` checks every link on the real data. It explains the orphans with counts, runs the join recipes later sprints need, and writes:
+  - `docs/table_relationships.md`: core and supporting tables with their grain, a Mermaid diagram, the integrity table, the evidence for each kind of orphan, the join recipes and the rules for joining.
+  - `docs/table_relationships.csv`: one row per link.
+- `notebooks/test_03_table_relationships.ipynb` holds the pytest tests, run inside the notebook with ipytest.
+
+**Integrity rule** (computed in Python): **Clean** means no orphans. **Minor** means orphans below 1% of checked rows. **Partial** means 1% or more. An orphan is a filled-in foreign key with no parent row. Empty FKs are counted separately.
+
+**Results** (version 679): 7 Clean, 3 Minor, 19 Partial out of 29 links.
+
+| Finding | Evidence |
+|---|---|
+| Every match-level table (`appearances`, `club_games`, `game_lineups`, `game_events`) links to `games` with 0 orphans. `player_valuations` and `transfers` link to `players` with 0 orphans. | integrity table |
+| `clubs` only holds clubs from tracked competitions. | 0 of 63,382 domestic league games involve an untracked club; 72% of domestic cup games do |
+| The Premier League joins cleanly. | GB1, seasons 2012–2025: 5,320 games, 149,751 appearances, 0 orphans on every link |
+| `transfers` covers whole careers. | 43% of transfers have neither club in `clubs`, so use the `*_club_name` columns |
+| Missing players are mostly at untracked clubs. | 87.5% of the 315,555 lineup rows with an unknown player are listed for an untracked club |
+| `competitions.country_id = -1` means an international competition. | 12 competitions, by design |
+| A few IDs have no reference row. | `COL1` (20 clubs, 200 games); `POCP`, `CGB`, `KLUB`, `UKRS` (14,200 appearances); player `380365` (2 appearances) |
+| `club_games` has exactly 2 rows per game. | every game |
+
+Join recipes (each one run through `check_join`, with no rows duplicated):
+
+- appearances → games: 0 unmatched.
+- appearances → clubs: 11,062 rows (0.58%) unmatched.
+- GB1 appearances → games → clubs: 0 unmatched.
+- players → latest valuation: 8,621 players (17.2%) have never been valued.
+- paid transfers → players: 0 unmatched.
+
+**Tests:** `25 passed in 6.26s`. That's 15 unit tests on hand-made DataFrames, plus 10 on the real data:
+
+- every link names real tables and columns, and joins on the parent's key;
+- core and supporting tables cover all 12;
+- the known Clean and Partial links;
+- 2 `club_games` rows per game;
+- Premier League links are clean;
+- the recipe joins don't duplicate rows;
+- a raw `player_valuations` join is refused;
+- the outputs are saved.
+
+The Story 2 tests still pass (`21 passed`).
+
+**How to run** (from the repo root):
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/03_table_relationships.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_03_table_relationships.ipynb
+```
+
+**Known limitations**
+
+- Orphans are documented, not removed. How to treat them is Story 5.
+- The cause of club orphans is shown statistically (by competition type), not row by row.
+- The 5 competition IDs with no `competitions` row have no name or type in the dataset.
+- Name columns repeated across tables (for example `appearances.player_name` vs `players.name`) are not checked for consistency.
+
 ## Carried over
 
-- Stories 3–5.
+- Stories 4–5.
 - `docs/backlog.md` does not exist yet, although CLAUDE.md asks for one. To be proposed to the product owner.
