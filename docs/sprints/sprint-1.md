@@ -10,7 +10,7 @@
 |---|---|---|
 | 1 | List every CSV with its columns and data types | Done |
 | 2 | Data quality report (missing values, duplicates, data types, date ranges) | Done |
-| 3 | Identify the core tables and the relationships between them | Done (awaiting review) |
+| 3 | Identify the core tables and the relationships between them | Done |
 | 4 | Data dictionary | To do |
 | 5 | Ingestion scripts that save cleaned data | To do |
 
@@ -128,7 +128,7 @@ Join recipes (each one run through `check_join`, with no rows duplicated):
 - players → latest valuation: 8,621 players (17.2%) have never been valued.
 - paid transfers → players: 0 unmatched.
 
-**Tests:** `25 passed in 6.26s`. That's 15 unit tests on hand-made DataFrames, plus 10 on the real data:
+**Tests:** `25 passed in 6.22s`. That's 15 unit tests on hand-made DataFrames, plus 10 on the real data:
 
 - every link names real tables and columns, and joins on the parent's key;
 - core and supporting tables cover all 12;
