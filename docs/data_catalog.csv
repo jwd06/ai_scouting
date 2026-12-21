@@ -1,0 +1,164 @@
+table,column,dtype,example
+appearances,appearance_id,object,2231978_38004
+appearances,game_id,int64,2231978
+appearances,player_id,int64,38004
+appearances,player_club_id,int64,853
+appearances,player_current_club_id,int64,235
+appearances,date,object,2012-07-03
+appearances,player_name,object,Aurélien Joachim
+appearances,competition_id,object,CLQ
+appearances,yellow_cards,int64,0
+appearances,red_cards,int64,0
+appearances,goals,int64,2
+appearances,assists,int64,0
+appearances,minutes_played,int64,90
+club_games,game_id,int64,1026846
+club_games,club_id,int64,3449
+club_games,own_goals,int64,2
+club_games,own_position,float64,3.0
+club_games,own_manager_name,object,Óscar Tabárez
+club_games,opponent_id,int64,3589
+club_games,opponent_goals,int64,1
+club_games,opponent_position,float64,13.0
+club_games,opponent_manager_name,object,Jung-moo Huh
+club_games,hosting,object,Home
+club_games,is_win,int64,1
+clubs,club_id,int64,10
+clubs,club_code,object,arminia-bielefeld
+clubs,name,object,Arminia Bielefeld
+clubs,domestic_competition_id,object,L1
+clubs,total_market_value,float64,
+clubs,squad_size,int64,27
+clubs,average_age,float64,25.3
+clubs,foreigners_number,int64,15
+clubs,foreigners_percentage,float64,55.6
+clubs,national_team_players,int64,4
+clubs,stadium_name,object,SchücoArena
+clubs,stadium_seats,int64,26515
+clubs,net_transfer_record,object,+€5.90m
+clubs,coach_name,object,Stéphane Gilli
+clubs,last_season,int64,2021
+clubs,filename,object,../data/raw/transfermarkt-scraper/2021/clubs.json.gz
+clubs,url,object,https://www.transfermarkt.co.uk/arminia-bielefeld/startseite/verein/10
+competitions,competition_id,object,A1
+competitions,competition_code,object,bundesliga
+competitions,name,object,bundesliga
+competitions,sub_type,object,first_tier
+competitions,type,object,domestic_league
+competitions,country_id,int64,127
+competitions,country_name,object,Austria
+competitions,domestic_league_code,object,A1
+competitions,confederation,object,europa
+competitions,total_clubs,float64,12.0
+competitions,url,object,https://www.transfermarkt.co.uk/bundesliga/startseite/wettbewerb/A1
+countries,country_id,int64,10
+countries,country_name,object,Armenia
+countries,country_code,object,ARM1
+countries,confederation,object,europa
+countries,total_clubs,int64,10
+countries,total_players,int64,267
+countries,average_age,float64,25.0
+countries,url,object,https://www.transfermarkt.co.uk/wettbewerbe/national/wettbewerbe/10
+game_events,game_event_id,object,60d28dc455d299f5abdb65d7204fef40
+game_events,date,object,2010-06-26
+game_events,game_id,int64,1026846
+game_events,minute,int64,69
+game_events,type,object,Cards
+game_events,club_id,int64,3589
+game_events,club_name,object,South Korea
+game_events,player_id,int64,1772
+game_events,description,object,"1. Yellow card  , Foul"
+game_events,player_in_id,float64,76213.0
+game_events,player_assist_id,float64,3408.0
+game_lineups,game_lineups_id,object,b2dbe01c3656b06c8e23e9de714e26bb
+game_lineups,date,object,2013-07-27
+game_lineups,game_id,int64,2317258
+game_lineups,player_id,int64,1443
+game_lineups,club_id,int64,610
+game_lineups,player_name,object,Christian Poulsen
+game_lineups,type,object,substitutes
+game_lineups,position,object,Defensive Midfield
+game_lineups,number,object,5
+game_lineups,team_captain,int64,0
+games,game_id,int64,1026846
+games,competition_id,object,FIWC
+games,season,int64,2009
+games,round,object,Round of 16
+games,date,object,2010-06-26
+games,home_club_id,int64,3449
+games,away_club_id,int64,3589
+games,home_club_goals,int64,2
+games,away_club_goals,int64,1
+games,home_club_position,float64,3.0
+games,away_club_position,float64,13.0
+games,home_club_manager_name,object,Óscar Tabárez
+games,away_club_manager_name,object,Jung-moo Huh
+games,stadium,object,Nelson Mandela Bay Stadium
+games,attendance,float64,30597.0
+games,referee,object,Wolfgang Stark
+games,url,object,https://www.transfermarkt.co.uk/spielbericht/index/spielbericht/1026846
+games,home_club_formation,object,4-3-3 Defending
+games,away_club_formation,object,4-3-3 Defending
+games,home_club_name,object,Uruguay
+games,away_club_name,object,South Korea
+games,aggregate,object,2:1
+games,competition_type,object,national_team_competition
+national_teams,national_team_id,int64,10521
+national_teams,name,object,San Marino
+national_teams,team_code,object,san-marino
+national_teams,country_id,int64,144
+national_teams,country_name,object,San Marino
+national_teams,country_code,object,SMR1
+national_teams,confederation,object,UEFA
+national_teams,team_image_url,object,https://tmssl.akamaized.net//images/wappen/homepageWappen150x150/10521.png?lm=1706008075
+national_teams,squad_size,int64,26
+national_teams,average_age,float64,23.8
+national_teams,foreigners_number,int64,18
+national_teams,foreigners_percentage,float64,69.2
+national_teams,total_market_value,float64,1250000.0
+national_teams,coach_name,float64,
+national_teams,fifa_ranking,int64,211
+national_teams,last_season,int64,2025
+national_teams,url,object,https://www.transfermarkt.co.uk/san-marino/startseite/verein/10521
+player_valuations,player_id,int64,405973
+player_valuations,date,object,2000-01-20
+player_valuations,market_value_in_eur,int64,150000
+player_valuations,current_club_name,object,Unknown
+player_valuations,current_club_id,int64,3057
+player_valuations,player_club_domestic_competition_id,object,BE1
+players,player_id,int64,10
+players,first_name,object,Miroslav
+players,last_name,object,Klose
+players,name,object,Miroslav Klose
+players,last_season,int64,2015
+players,current_club_id,int64,398
+players,player_code,object,miroslav-klose
+players,country_of_birth,object,Poland
+players,city_of_birth,object,Opole  
+players,country_of_citizenship,object,Germany
+players,date_of_birth,object,1978-06-09 00:00:00
+players,sub_position,object,Centre-Forward
+players,position,object,Attack
+players,foot,object,right
+players,height_in_cm,float64,184.0
+players,contract_expiration_date,object,2023-12-31 00:00:00
+players,agent_name,object,ASBW Sport Marketing
+players,image_url,object,https://img.a.transfermarkt.technology/portrait/header/10-1448468291.jpg?lm=1
+players,international_caps,float64,129.0
+players,international_goals,float64,41.0
+players,current_national_team_id,float64,3584.0
+players,url,object,https://www.transfermarkt.co.uk/miroslav-klose/profil/spieler/10
+players,current_club_domestic_competition_id,object,IT1
+players,current_club_name,object,Società Sportiva Lazio S.p.A.
+players,market_value_in_eur,float64,1000000.0
+players,highest_market_value_in_eur,float64,30000000.0
+transfers,player_id,int64,467994
+transfers,transfer_date,object,2030-06-30
+transfers,transfer_season,object,25/26
+transfers,from_club_id,int64,5621
+transfers,to_club_id,int64,749
+transfers,from_club_name,object,Reggiana
+transfers,to_club_name,object,FC Empoli
+transfers,transfer_fee,float64,0.0
+transfers,market_value_in_eur,float64,700000.0
+transfers,player_name,object,Luca Belardinelli
