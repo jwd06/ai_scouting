@@ -207,4 +207,4 @@ Each recipe was run on the real data with `check_join` (many-to-one, so no join 
 ## Not in this story
 
 - Orphan rows are documented, not dropped. Cleaning is Story 5.
-- What each field means is Story 4 (data dictionary).
+- What each field means: see `data_dictionary.md` (Story 4).

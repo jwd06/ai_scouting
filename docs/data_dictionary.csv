@@ -1,0 +1,164 @@
+table,column,meaning,unit,role,scouting_column,dtype,suggested_dtype,missing_pct,distinct,values,notes
+appearances,appearance_id,"Unique ID of the appearance, built as `<game_id>_<player_id>`",code,primary key,False,str,str,0.0,1894350,"2231978_38004, 2233748_79232, 2234413_42792, …",
+appearances,game_id,Game the appearance was in,ID,FK → games.game_id,True,int64,int64,0.0,73426,2211607 to 4868900,
+appearances,player_id,Player who appeared,ID,FK → players.player_id,True,int64,int64,0.0,29531,10 to 1528441,
+appearances,player_club_id,Club the player played for in this game,ID,FK → clubs.club_id,False,int64,int64,0.0,1231,1 to 132877,
+appearances,player_current_club_id,Player's club when the data was scraped (not at game time),ID,FK → clubs.club_id,False,int64,int64,0.0,1148,-1 to 138189,"Scrape-time club, not the club at game time. Use player_club_id for analysis of the game."
+appearances,date,Date of the game,ISO date,,True,str,datetime64,0.0,4108,2012-07-03 to 2026-06-28,Date stored as text.
+appearances,player_name,"Player's name, copied from the player profile",text,,False,str,str,0.0,28911,"Danilo, Paulinho, Marcelo, …",
+appearances,competition_id,Competition the game belongs to,code,FK → competitions.competition_id,False,str,str,0.0,48,"IT1, ES1, GB1, …",
+appearances,yellow_cards,Yellow cards the player received in the game,count,,True,int64,int64,0.0,3,"0, 1, 2",
+appearances,red_cards,Red cards the player received in the game,count,,True,int64,int64,0.0,2,"0, 1",
+appearances,goals,Goals the player scored in the game,count,,True,int64,int64,0.0,7,"0, 1, 2, …",
+appearances,assists,Assists the player made in the game,count,,True,int64,int64,0.0,7,"0, 1, 2, …",
+appearances,minutes_played,Minutes the player was on the pitch,minutes,,True,int64,int64,0.0,123,0 to 148,A few rows are over 120 (see data_quality_report.md).
+club_games,game_id,Game this row describes,ID,part of key; FK → games.game_id,False,int64,int64,0.0,88958,25767 to 4868900,
+club_games,club_id,Club whose side of the game this row describes,ID,part of key; FK → clubs.club_id,True,int64,int64,0.0,3274,1 to 134734,
+club_games,own_goals,Goals scored by this club,count,,True,int64,int64,0.0,18,"1, 0, 2, …",
+club_games,own_position,This club's league table position at the time of the game,rank,,False,float64,float64,28.53,21,1 to 21,Only filled for domestic league games: cups and international games have no table.
+club_games,own_manager_name,This club's manager for the game,text,,False,str,str,0.95,7031,"Diego Simeone, Pep Guardiola, Unai Emery, …",
+club_games,opponent_id,The opposing club,ID,FK → clubs.club_id,False,int64,int64,0.0,3274,1 to 134734,
+club_games,opponent_goals,Goals scored by the opponent,count,,True,int64,int64,0.0,18,"1, 0, 2, …",
+club_games,opponent_position,The opponent's league table position at the time of the game,rank,,False,float64,float64,28.53,21,1 to 21,Only filled for domestic league games.
+club_games,opponent_manager_name,The opponent's manager for the game,text,,False,str,str,0.95,7031,"Diego Simeone, Pep Guardiola, Unai Emery, …",
+club_games,hosting,Whether this club played at home or away,code,,False,str,str,0.0,2,"Home, Away",
+club_games,is_win,"1 if this club won the game, otherwise 0",0/1 flag,,True,int64,int64,0.0,2,"0, 1",A draw and a loss are both 0. Compare own_goals and opponent_goals to tell them apart.
+clubs,club_id,Transfermarkt club ID,ID,primary key,False,int64,int64,0.0,796,3 to 118373,
+clubs,club_code,Club name as used in Transfermarkt URLs,code,,False,str,str,0.0,796,"arminia-bielefeld, paris-fc, esporte-clube-bahia, …",
+clubs,name,Club name,text,,True,str,str,0.0,796,"Arminia Bielefeld, Paris FC, Esporte Clube Bahia, …",
+clubs,domestic_competition_id,Domestic league the club plays in,code,FK → competitions.competition_id,True,str,str,0.0,32,"TR1, IT1, UKR1, …",
+clubs,total_market_value,Total market value of the squad,EUR,,False,float64,float64,100.0,0,(empty),Not usable in this version. Sum players.market_value_in_eur per club instead. All empty (100.0% missing).
+clubs,squad_size,Number of players in the squad,count,,True,int64,int64,0.0,43,0 to 50,
+clubs,average_age,Average age of the squad,years,,True,float64,float64,4.77,84,0 to 30.10,
+clubs,foreigners_number,Number of foreign players in the squad,count,,False,int64,int64,0.0,33,0 to 36,
+clubs,foreigners_percentage,Foreign players as a share of the squad,%,,False,float64,float64,7.54,279,2.40 to 100,
+clubs,national_team_players,Squad players who are current internationals,count,,False,int64,int64,0.0,24,0 to 24,
+clubs,stadium_name,Home stadium,text,,False,str,str,0.0,760,"Gamla Ullevi, Estadio Atanasio Girardot, Diego Armando Maradona, …",
+clubs,stadium_seats,Stadium capacity,seats,,False,int64,int64,0.0,658,0 to 87523,
+clubs,net_transfer_record,Net transfer balance shown on the club page (income minus spending),"EUR, as text",,False,str,str,0.0,482,"+-0, +€500k, +€2.50m, …","Text such as '+€5.90m', '€-25.00m' or '+-0'. Parse it before treating it as a number."
+clubs,coach_name,Head coach at scrape time,text,,False,str,str,49.37,395,"Eusebio Di Francesco, José Mota, João Pereira, …",
+clubs,last_season,Last season the club appears in the data,season start year,,False,int64,int64,0.0,14,"2025, 2024, 2023, …",2025 means the club is in a tracked league now. Earlier years mean it dropped out.
+clubs,filename,Path of the raw scraper file the row came from,text,,False,str,str,0.0,14,"../data/raw/transfermarkt-scraper/2025/…, ../data/raw/transfermarkt-scraper/2024/…, ../data/raw/transfermarkt-scraper/2023/…, …",Scraper metadata. Not for analysis.
+clubs,url,Club page on Transfermarkt,URL,,False,str,str,0.0,796,"https://www.transfermarkt.co.uk/arminia…, https://www.transfermarkt.co.uk/paris-f…, https://www.transfermarkt.co.uk/esporte…, …",
+competitions,competition_id,"Transfermarkt competition code, for example `GB1` for the Premier League",code,primary key,False,str,str,0.0,65,"A1, AFAC, AFCN, …",
+competitions,competition_code,Competition name as used in Transfermarkt URLs,code,,False,str,str,0.0,62,"bundesliga, superliga, premier-liga, …",
+competitions,name,"Competition name (lower case, hyphenated)",text,,True,str,str,0.0,62,"bundesliga, superliga, premier-liga, …",
+competitions,sub_type,"Detailed competition type, for example `first_tier` or `domestic_super_cup`",code,,False,str,str,0.0,16,"first_tier, domestic_cup, domestic_super_cup, …",
+competitions,type,Broad competition type,code,,True,str,str,0.0,5,"domestic_league, other, domestic_cup, …","UEFA Europa League and Conference League are typed 'other', not 'international_cup'."
+competitions,country_id,Country the competition belongs to,ID,FK → countries.country_id,False,int64,int64,0.0,32,-1 to 215,-1 means an international competition (no country).
+competitions,country_name,Name of that country,text,,True,str,str,18.46,31,"Belgium, Spain, Italy, …",Empty for international competitions.
+competitions,domestic_league_code,Code of the country's top domestic league,code,,False,str,str,18.46,31,"BE1, ES1, IT1, …",Empty for international competitions.
+competitions,confederation,Continental region of the competition,code,,False,str,str,0.0,5,"europa, asien, amerika, …","German names (europa, asien, amerika, afrika), plus fifa for the World Cup."
+competitions,total_clubs,Number of clubs in the competition,count,,False,float64,float64,23.08,7,"18, 16, 20, …",
+competitions,url,Competition page on Transfermarkt,URL,,False,str,str,0.0,65,"https://www.transfermarkt.co.uk/bundesl…, https://www.transfermarkt.co.uk/afc-asi…, https://www.transfermarkt.co.uk/africa-…, …",
+countries,country_id,Transfermarkt country ID,ID,primary key,False,int64,int64,0.0,124,2 to 266,
+countries,country_name,Country name,text,,True,str,str,0.0,124,"Armenia, North Macedonia, Malaysia, …",
+countries,country_code,"Transfermarkt code of the country's league, for example `ARM1`",code,,False,str,str,0.0,124,"ARM1, MAZ1, MYS1, …",
+countries,confederation,Continental region of the country,code,,False,str,str,0.0,4,"europa, asien, amerika, …","German names (europa, asien, amerika, afrika), unlike national_teams.confederation."
+countries,total_clubs,Number of clubs listed for the country's league,count,,False,int64,int64,0.0,14,"16, 12, 10, …",
+countries,total_players,Number of players listed for the country's league,count,,False,int64,int64,0.0,105,1 to 921,
+countries,average_age,Average age of those players,years,,False,float64,float64,0.0,46,22.70 to 31.80,
+countries,url,Country page on Transfermarkt,URL,,False,str,str,0.0,124,"https://www.transfermarkt.co.uk/wettbew…, …",
+game_events,game_event_id,Unique ID of the event (a hash),code,primary key,False,str,str,0.0,1274469,"60d28dc455d299f5abdb65d7204fef40, 71280d139049475e02eb7627897da117, dbb0d095a58423d8377d6b5b6b9f258f, …",
+game_events,date,Date of the game,ISO date,,False,str,datetime64,0.0,4443,2006-06-09 to 2026-07-06,Date stored as text.
+game_events,game_id,Game the event happened in,ID,FK → games.game_id,False,int64,int64,0.0,88813,25767 to 4868900,
+game_events,minute,Minute of the game when the event happened,minutes,,True,int64,int64,0.0,121,-1 to 120,-1 means the minute is unknown. Most such rows are penalty-shootout kicks.
+game_events,type,Kind of event,code,,True,str,str,0.0,4,"Substitutions, Cards, Goals, …",
+game_events,club_id,Club of the player the event belongs to,ID,FK → clubs.club_id,False,int64,int64,0.0,3170,1 to 134732,May be a club outside the tracked leagues: use club_name.
+game_events,club_name,Name of that club,text,,False,str,str,0.0,3439,"FC Barcelona, Real Madrid, Atlético de Madrid, …",
+game_events,player_id,"Main player of the event: the scorer, the booked player, or the player going off",ID,FK → players.player_id,True,int64,int64,0.0,74555,10 to 1522779,
+game_events,description,"Free-text detail of the event, for example the card reason or the shot type",text,,False,str,str,7.31,8930,", Tactical, 1. Yellow card  , Foul, , Not reported, …","Free text, for example '1. Yellow card  , Foul' or ', Tactical'. Parse with care."
+game_events,player_in_id,Player coming on (substitutions only),ID,FK → players.player_id,False,float64,Int64,50.52,67926,10 to 1564116,Only filled for Substitutions. Mostly empty (50.5% missing). ID stored as float (has NaNs).
+game_events,player_assist_id,Player who assisted (goals only),ID,FK → players.player_id,False,float64,Int64,85.23,30356,10 to 1516900,Only filled for Goals that had an assist. Mostly empty (85.2% missing). ID stored as float (has NaNs).
+game_lineups,game_lineups_id,Unique ID of the lineup row (a hash),code,primary key,False,str,str,0.0,3179016,"b2dbe01c3656b06c8e23e9de714e26bb, b50a3ec6d52fd1490aab42042ac4f738, 7d890e6d0ff8af84b065839966a0ec81, …",
+game_lineups,date,Date of the game,ISO date,,False,str,datetime64,0.0,3967,2013-07-02 to 2026-07-06,Date stored as text.
+game_lineups,game_id,Game of the lineup,ID,FK → games.game_id,False,int64,int64,0.0,81197,2317258 to 4868900,
+game_lineups,player_id,Player listed in the matchday squad,ID,FK → players.player_id,True,int64,int64,0.0,114893,10 to 1564118,
+game_lineups,club_id,Club the player was listed for,ID,FK → clubs.club_id,False,int64,int64,0.0,3144,1 to 134734,
+game_lineups,player_name,Player's name as listed,text,,False,str,str,0.0,111045,"Danilo, Paulinho, João Pedro, …",
+game_lineups,type,Whether the player started or was on the bench,code,,True,str,str,0.0,2,"starting_lineup, substitutes",
+game_lineups,position,Position the player was listed in for this game,code,,True,str,str,0.0,18,"Centre-Back, Centre-Forward, Goalkeeper, …","Mostly detailed labels (like players.sub_position), but some rows use broad ones: 'Attack', 'Defender', 'Midfield' and lower-case 'midfield'."
+game_lineups,number,Shirt number,text,,False,str,str,0.0,169,"7, 1, 8, …",Text: '-' when the number is unknown.
+game_lineups,team_captain,"1 if the player captained the team in this game, otherwise 0",0/1 flag,,False,int64,int64,0.0,2,"0, 1",
+games,game_id,Transfermarkt game ID,ID,primary key,False,int64,int64,0.0,88958,25767 to 4868900,
+games,competition_id,Competition the game belongs to,code,FK → competitions.competition_id,True,str,str,0.0,70,"GB1, ES1, IT1, …",
+games,season,"Season of the game, as its start year (2024 = 2024/25)",season start year,,True,int64,int64,0.0,18,"2024, 2025, 2022, …",A season spans two calendar years: 2024 = 2024/25.
+games,round,"Round or matchday, for example `1. Matchday` or `First Round`",text,,False,str,str,0.0,128,"First Round, Second Round, 2. Matchday, …",
+games,date,Date of the game,ISO date,,True,str,datetime64,0.0,4445,2006-06-09 to 2026-07-06,Date stored as text.
+games,home_club_id,Home club,ID,FK → clubs.club_id,False,int64,int64,0.0,2980,1 to 134734,
+games,away_club_id,Away club,ID,FK → clubs.club_id,False,int64,int64,0.0,2634,2 to 134734,
+games,home_club_goals,Goals scored by the home club,count,,True,int64,int64,0.0,16,"1, 0, 2, …",
+games,away_club_goals,Goals scored by the away club,count,,True,int64,int64,0.0,18,"1, 0, 2, …",
+games,home_club_position,Home club's league table position at the time of the game,rank,,False,float64,float64,28.53,21,1 to 21,Only filled for domestic league games.
+games,away_club_position,Away club's league table position at the time of the game,rank,,False,float64,float64,28.53,21,1 to 21,Only filled for domestic league games.
+games,home_club_manager_name,Home club's manager for the game,text,,False,str,str,0.95,6137,"Diego Simeone, Pep Guardiola, Unai Emery, …",
+games,away_club_manager_name,Away club's manager for the game,text,,False,str,str,0.95,5756,"Diego Simeone, Unai Emery, Pep Guardiola, …",
+games,stadium,Stadium the game was played in,text,,False,str,str,0.27,2968,"Olimpico di Roma, Giuseppe Meazza, Luigi Ferraris, …",
+games,attendance,Number of spectators,count,,False,float64,float64,12.14,33301,1 to 99354,
+games,referee,Referee,text,,False,str,str,0.76,3135,"Anthony Taylor, Michael Oliver, Danny Makkelie, …",
+games,url,Game page on Transfermarkt,URL,,False,str,str,0.0,88958,"https://www.transfermarkt.co.uk/spielbe…, …",
+games,home_club_formation,"Home club's starting formation, for example `4-2-3-1`",text,,False,str,str,9.22,57,"4-2-3-1, 4-3-3 Attacking, 4-4-2 double 6, …",
+games,away_club_formation,Away club's starting formation,text,,False,str,str,9.08,68,"4-2-3-1, 4-3-3 Attacking, 4-4-2 double 6, …",
+games,home_club_name,Home club name,text,,False,str,str,0.1,2901,"Real Madrid, FC Barcelona, Chelsea FC, …",Use this (not a join to clubs) when the club is outside the tracked leagues.
+games,away_club_name,Away club name,text,,False,str,str,0.04,2600,"Real Madrid, FC Barcelona, Atlético de Madrid, …",Use this (not a join to clubs) when the club is outside the tracked leagues.
+games,aggregate,Final score as `home:away`,text,,False,str,str,0.0,119,"1:1, 1:0, 2:1, …",In this version it always equals home_club_goals:away_club_goals.
+games,competition_type,Broad type of the competition (copied from `competitions.type`),code,,False,str,str,1.36,5,"domestic_league, domestic_cup, other, …","Empty for the 5 competition IDs that have no competitions row (COL1, POCP, CGB, KLUB, UKRS)."
+national_teams,national_team_id,Transfermarkt national team ID,ID,primary key,False,int64,int64,0.0,124,3262 to 53982,
+national_teams,name,National team name,text,,True,str,str,0.0,124,"San Marino, Andorra, Montenegro, …",
+national_teams,team_code,Team name as used in Transfermarkt URLs,code,,False,str,str,0.0,124,"san-marino, andorra, montenegro, …",
+national_teams,country_id,Country of the team,ID,FK → countries.country_id,True,int64,int64,0.0,124,2 to 266,
+national_teams,country_name,Name of that country,text,,False,str,str,0.0,124,"San Marino, Andorra, Montenegro, …",
+national_teams,country_code,Transfermarkt code of the country's league,code,,False,str,str,0.0,124,"SMR1, AND1, MNE1, …",
+national_teams,confederation,Football confederation the team plays in,code,,False,str,str,0.81,6,"UEFA, AFC, CONCACAF, …","Official names (UEFA, AFC, CAF, ...), unlike countries.confederation."
+national_teams,team_image_url,Team crest image,URL,,False,str,str,0.0,124,"https://tmssl.akamaized.net//images/wap…, …",
+national_teams,squad_size,Number of players in the squad,count,,False,int64,int64,0.0,12,"26, 23, 27, …",
+national_teams,average_age,Average age of the squad,years,,False,float64,float64,0.0,54,21 to 30.50,
+national_teams,foreigners_number,Squad players counted as foreigners by Transfermarkt,count,,False,int64,int64,0.0,29,0 to 30,
+national_teams,foreigners_percentage,Those players as a share of the squad,%,,False,float64,float64,6.45,71,3.80 to 100,
+national_teams,total_market_value,Total market value of the squad,EUR,,False,float64,float64,3.23,120,350000 to 947000000,
+national_teams,coach_name,Head coach,text,,False,float64,float64,100.0,0,(empty),Not usable in this version. All empty (100.0% missing).
+national_teams,fifa_ranking,FIFA world ranking at scrape time,rank,,False,int64,int64,0.0,123,1 to 211,
+national_teams,last_season,Last season the team appears in the data,season start year,,False,int64,int64,0.0,1,2025,
+national_teams,url,Team page on Transfermarkt,URL,,False,str,str,0.0,124,"https://www.transfermarkt.co.uk/san-mar…, https://www.transfermarkt.co.uk/andorra…, https://www.transfermarkt.co.uk/montene…, …",
+player_valuations,player_id,Player valued,ID,part of key; FK → players.player_id,False,int64,int64,0.0,41528,10 to 1523289,
+player_valuations,date,Date of the valuation,ISO date,part of key,True,str,datetime64,0.0,5749,2000-01-20 to 2026-06-12,Date stored as text.
+player_valuations,market_value_in_eur,Transfermarkt market value on that date,EUR,,True,int64,int64,0.0,426,0 to 200000000,"Transfermarkt's estimate, not a fee. Several rows per player: take the latest before joining."
+player_valuations,current_club_name,Player's club on the valuation date,text,,False,str,str,0.0,8055,"Without Club, Unknown, Trabzonspor, …","'Without Club' and 'Unknown' are placeholder clubs. Club IDs 515 = 'Without Club', 123 = 'Retired', 75 = 'Unknown'."
+player_valuations,current_club_id,ID of that club,ID,FK → clubs.club_id,False,int64,int64,0.0,5424,1 to 136215,
+player_valuations,player_club_domestic_competition_id,Domestic league of that club,code,,False,str,str,14.17,32,"IT1, TR1, ES1, …",
+players,player_id,Transfermarkt player ID,ID,primary key,False,int64,int64,0.0,50149,10 to 1555760,
+players,first_name,First name,text,,False,str,str,6.31,10800,"David, Daniel, Ivan, …",
+players,last_name,"Last name (or the only name, for one-name players)",text,,False,str,str,0.0,33876,"Kim, Rodríguez, García, …",
+players,name,Full name,text,,False,str,str,0.0,48825,"Paulinho, João Pedro, Vitinho, …",
+players,last_season,Last season the player appears in the data,season start year,,False,int64,int64,0.0,14,"2025, 2024, 2023, …",2025 means the player is at a club in a tracked league now.
+players,current_club_id,Player's current (or last known) club,ID,FK → clubs.club_id,True,int64,int64,0.0,1852,2 to 142301,
+players,player_code,Player name as used in Transfermarkt URLs,code,,False,str,str,0.0,48738,"paulinho, joao-pedro, vitinho, …",
+players,country_of_birth,Country of birth,text,,False,str,str,11.74,211,"France, Brazil, Spain, …",
+players,city_of_birth,City of birth,text,,False,str,str,11.18,12335,"London, Istanbul, São Paulo, …",
+players,country_of_citizenship,Main citizenship (the first one listed),text,,False,str,str,0.54,202,"Brazil, Spain, Italy, …",
+players,date_of_birth,Date of birth,ISO date,,True,str,datetime64,0.1,10359,1968-07-31 to 2011-02-23,Date stored as text.
+players,sub_position,"Detailed position, for example `Centre-Forward` or `Left-Back`",code,,True,str,str,1.17,13,"Centre-Back, Centre-Forward, Goalkeeper, …",
+players,position,"Broad position: Goalkeeper, Defender, Midfield or Attack",code,,True,str,str,0.0,5,"Defender, Midfield, Attack, …",'Missing' when unknown (and then sub_position is empty).
+players,foot,Preferred foot,code,,True,str,str,11.75,3,"right, left, both",
+players,height_in_cm,Height,cm,,True,float64,float64,8.7,58,17 to 210,A few values under 150 cm look wrong (see data_quality_report.md).
+players,contract_expiration_date,Date the current contract ends,ISO date,,True,str,datetime64,37.03,241,2000-05-31 to 2035-06-30,"Dates in the future are normal. Empty often means unknown, not 'no contract'. Date stored as text."
+players,agent_name,Player's agent or agency,text,,False,str,str,46.45,3954,"CAA Stellar, THE·TEAM, ProStar, …",
+players,image_url,Player portrait,URL,,False,str,str,0.0,41061,"https://img.a.transfermarkt.technology/…, …",
+players,international_caps,Senior international appearances,count,,False,float64,float64,61.4,159,0 to 233,"Empty for most players: treat empty as unknown, not 0. Mostly empty (61.4% missing)."
+players,international_goals,Senior international goals,count,,False,float64,float64,61.4,68,0 to 146,"Empty for most players: treat empty as unknown, not 0. Mostly empty (61.4% missing)."
+players,current_national_team_id,National team the player currently plays for,ID,FK → national_teams.national_team_id,False,float64,Int64,93.5,123,3262 to 53982,Mostly empty (93.5% missing). ID stored as float (has NaNs).
+players,url,Player page on Transfermarkt,URL,,False,str,str,0.0,50149,"https://www.transfermarkt.co.uk/mirosla…, https://www.transfermarkt.co.uk/roman-w…, https://www.transfermarkt.co.uk/dimitar…, …",
+players,current_club_domestic_competition_id,Domestic league of the current club,code,,False,str,str,5.95,32,"TR1, IT1, GR1, …",
+players,current_club_name,Name of the current club,text,,False,str,str,5.95,793,"Kilmarnock FC, Motherwell FC, Dundee FC, …",
+players,market_value_in_eur,Latest Transfermarkt market value,EUR,,True,float64,float64,17.19,121,10000 to 200000000,"Transfermarkt's estimate, not a fee. Empty for players never valued."
+players,highest_market_value_in_eur,Highest market value ever recorded for the player,EUR,,False,float64,float64,17.19,206,10000 to 200000000,
+transfers,player_id,Player transferred,ID,part of key; FK → players.player_id,False,int64,int64,0.0,23379,2989 to 1545443,
+transfers,transfer_date,Date the move took effect,ISO date,part of key,True,str,datetime64,0.0,5634,1993-07-01 to 2030-06-30,Some dates are in the future: moves already agreed for a later date. Date stored as text.
+transfers,transfer_season,"Season of the move, written `23/24`",text,,False,str,str,0.0,35,"23/24, 24/25, 22/23, …","Text, unlike games.season. '23/24' = games.season 2023."
+transfers,from_club_id,Club the player left,ID,part of key; FK → clubs.club_id,True,int64,int64,0.0,17408,1 to 142714,"Often a club outside the tracked leagues: use from_club_name. Club IDs 515 = 'Without Club', 123 = 'Retired', 75 = 'Unknown'."
+transfers,to_club_id,Club the player joined,ID,part of key; FK → clubs.club_id,True,int64,int64,0.0,13208,1 to 142487,"Often a club outside the tracked leagues: use to_club_name. Club IDs 515 = 'Without Club', 123 = 'Retired', 75 = 'Unknown'."
+transfers,from_club_name,Name of the club the player left,text,,False,str,str,0.0,18285,"Without Club, Unknown, Inter, …",
+transfers,to_club_name,Name of the club the player joined,text,,False,str,str,0.0,14086,"Without Club, Olympiacos, Inter, …",
+transfers,transfer_fee,Fee paid,EUR,,True,float64,float64,35.12,1503,0 to 222000000,0 means a free transfer OR an undisclosed fee: they can't be told apart. Empty means unknown.
+transfers,market_value_in_eur,Player's market value at the time of the move,EUR,,True,float64,float64,38.91,191,10000 to 180000000,
+transfers,player_name,Player's name,text,,False,str,str,0.0,23036,"João Pedro, Dudu, Eduardo, …",

@@ -11,7 +11,7 @@
 | 1 | List every CSV with its columns and data types | Done |
 | 2 | Data quality report (missing values, duplicates, data types, date ranges) | Done |
 | 3 | Identify the core tables and the relationships between them | Done |
-| 4 | Data dictionary | To do |
+| 4 | Data dictionary | Done |
 | 5 | Ingestion scripts that save cleaned data | To do |
 
 ## Story 1: CSV catalog
@@ -155,7 +155,81 @@ The Story 2 tests still pass (`21 passed`).
 - The 5 competition IDs with no `competitions` row have no name or type in the dataset.
 - Name columns repeated across tables (for example `appearances.player_name` vs `players.name`) are not checked for consistency.
 
+## Story 4: Data dictionary
+
+**Built**
+
+- `notebooks/data_dictionary.ipynb` holds only settings and functions (it stands in for a module). It runs `relationships.ipynb` and reuses its settings (`TABLE_KEYS`, `SCOUTING_COLUMNS`, `GRAIN`, `RELATIONSHIPS`) and its helpers (`missing_summary`, `dtype_summary`, `parse_dates`, `md_table`).
+  - Settings written by hand:
+    - `TABLE_DESCRIPTIONS`
+    - `FIELDS`: a meaning and a unit for all 163 columns
+    - `CAVEATS`: 45 notes on traps in the data
+    - `CODE_LISTS`: the meaning of every value in 12 coded columns
+  - Functions:
+    - `value_summary`: distinct count, plus a range or the most common values.
+    - `column_role`: key or FK, computed from `TABLE_KEYS` and `RELATIONSHIPS`.
+    - `check_coverage`: finds columns with no description, and descriptions for columns that don't exist.
+    - `check_code_lists`: finds values missing from a code list.
+    - `build_dictionary`
+    - `build_table_info`
+    - `build_code_tables`: row counts for each code.
+    - `write_dictionary`
+- `notebooks/04_data_dictionary.ipynb` loads all 12 tables, checks coverage, and writes:
+  - `docs/data_dictionary.md`: a table index, then one section per table (purpose, grain, key, columns), then the code lists.
+  - `docs/data_dictionary.csv`: one row per column, with these fields: `table, column, meaning, unit, role, scouting_column, dtype, suggested_dtype, missing_pct, distinct, values, notes`.
+- `notebooks/test_04_data_dictionary.ipynb` holds the pytest tests, run inside the notebook with ipytest.
+- `relationships.ipynb`: `table_relationships.md` now points to the dictionary.
+
+**What is computed and what is written by hand:** the meaning, unit, caveats and code meanings are written by hand, because the dataset ships no field definitions. Everything else is computed from the data: role, type, missing %, distinct count, values, the flags from Story 2, and the row count for each code.
+
+**Results** (version 679):
+
+- 163 of 163 columns documented: 0 undocumented, 0 stale, 0 coded values without a meaning.
+- 48 scouting columns marked, 40 key or FK columns, 52 columns with notes.
+
+| Trap documented | Column |
+|---|---|
+| 0 = free transfer or undisclosed fee | `transfers.transfer_fee` |
+| -1 = minute unknown (mostly shootout kicks) | `game_events.minute` |
+| -1 = international competition | `competitions.country_id` |
+| Club IDs 515 / 123 / 75 = Without Club / Retired / Unknown | `transfers.from_club_id`, `to_club_id` |
+| Text money such as `+€5.90m` | `clubs.net_transfer_record` |
+| `23/24` text vs. `2023` integer seasons | `transfers.transfer_season`, `games.season` |
+| League positions only for league games | `games.*_club_position`, `club_games.*_position` |
+| Two naming schemes for confederations (`europa` vs. `UEFA`) | `competitions`, `countries`, `national_teams` |
+| Lineup positions mix detailed and broad labels (`midfield` in lower case) | `game_lineups.position` |
+| Empty caps mean unknown, not 0 | `players.international_caps`, `international_goals` |
+
+**Tests:** `29 passed in 1.06s`. That's 18 unit tests on hand-made DataFrames, plus 11 on the real data:
+
+- every CSV column is documented and no entry is stale;
+- every meaning and unit is filled;
+- every table is described;
+- caveats and code lists name real columns;
+- every coded value is documented;
+- the known traps have caveats;
+- the saved CSV has 163 unique rows;
+- roles match `TABLE_KEYS` and `RELATIONSHIPS`;
+- scouting columns are flagged;
+- caveats reach the output;
+- the Markdown has every table and code list.
+
+The Story 2 tests (`21 passed`) and the Story 3 tests (`25 passed`) still pass.
+
+**How to run** (from the repo root):
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/04_data_dictionary.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_04_data_dictionary.ipynb
+```
+
+**Known limitations**
+
+- The meanings are written by hand, from the data and Transfermarkt's pages, and are not an official source. A few of them are best readings of Transfermarkt's own labels: `countries.total_clubs` and `total_players`, and `national_teams.foreigners_number`.
+- `values`, `missing_pct` and the code counts describe version 679. Re-run notebook 04 after a dataset update. The tests fail if a new column or code appears.
+- The caveats are checked by hand, not by tests. For example, "`aggregate` always equals the score" is true for version 679 only.
+
 ## Carried over
 
-- Stories 4–5.
+- Story 5.
 - `docs/backlog.md` does not exist yet, although CLAUDE.md asks for one. To be proposed to the product owner.
