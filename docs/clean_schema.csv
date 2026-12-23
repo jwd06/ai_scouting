@@ -1,0 +1,209 @@
+table,column,origin,raw_dtype,dtype,missing_pct,meaning
+appearances,appearance_id,raw,str,str,0.0,
+appearances,game_id,raw,int64,int64,0.0,
+appearances,player_id,raw,int64,int64,0.0,
+appearances,player_club_id,raw,int64,int64,0.0,
+appearances,player_current_club_id,raw,int64,int64,0.0,
+appearances,date,raw,str,datetime64[us],0.0,
+appearances,player_name,raw,str,str,0.0,
+appearances,competition_id,raw,str,str,0.0,
+appearances,yellow_cards,raw,int64,Int64,0.0,
+appearances,red_cards,raw,int64,Int64,0.0,
+appearances,goals,raw,int64,Int64,0.0,
+appearances,assists,raw,int64,Int64,0.0,
+appearances,minutes_played,raw,int64,Int64,0.0,
+appearances,minutes_played_invalid,added,,bool,0.0,True where minutes_played was set to empty because it broke a rule: minutes outside 0-120.
+appearances,goals_invalid,added,,bool,0.0,True where goals was set to empty because it broke a rule: negative goals.
+appearances,assists_invalid,added,,bool,0.0,True where assists was set to empty because it broke a rule: negative assists.
+appearances,yellow_cards_invalid,added,,bool,0.0,True where yellow_cards was set to empty because it broke a rule: yellow cards outside 0-2.
+appearances,red_cards_invalid,added,,bool,0.0,True where red_cards was set to empty because it broke a rule: red cards outside 0-1.
+appearances,game_id_found,added,,bool,0.0,True when game_id (game the appearance was in) is filled in and exists in games.
+appearances,player_id_found,added,,bool,0.0,True when player_id (player who appeared) is filled in and exists in players.
+appearances,player_club_id_found,added,,bool,0.0,True when player_club_id (club the player played for in that game) is filled in and exists in clubs.
+appearances,player_current_club_id_found,added,,bool,0.0,True when player_current_club_id (player's club at scrape time) is filled in and exists in clubs.
+appearances,competition_id_found,added,,bool,0.0,True when competition_id (competition of the game) is filled in and exists in competitions.
+club_games,game_id,raw,int64,int64,0.0,
+club_games,club_id,raw,int64,int64,0.0,
+club_games,own_goals,raw,int64,int64,0.0,
+club_games,own_position,raw,float64,float64,28.53,
+club_games,own_manager_name,raw,str,str,0.95,
+club_games,opponent_id,raw,int64,int64,0.0,
+club_games,opponent_goals,raw,int64,int64,0.0,
+club_games,opponent_position,raw,float64,float64,28.53,
+club_games,opponent_manager_name,raw,str,str,0.95,
+club_games,hosting,raw,str,str,0.0,
+club_games,is_win,raw,int64,int64,0.0,
+club_games,game_id_found,added,,bool,0.0,True when game_id (game seen from one club's side) is filled in and exists in games.
+club_games,club_id_found,added,,bool,0.0,True when club_id (club whose side this row is) is filled in and exists in clubs.
+club_games,opponent_id_found,added,,bool,0.0,True when opponent_id (opponent club) is filled in and exists in clubs.
+clubs,club_id,raw,int64,int64,0.0,
+clubs,club_code,raw,str,str,0.0,
+clubs,name,raw,str,str,0.0,
+clubs,domestic_competition_id,raw,str,str,0.0,
+clubs,squad_size,raw,int64,int64,0.0,
+clubs,average_age,raw,float64,float64,4.77,
+clubs,foreigners_number,raw,int64,int64,0.0,
+clubs,foreigners_percentage,raw,float64,float64,7.54,
+clubs,national_team_players,raw,int64,int64,0.0,
+clubs,stadium_name,raw,str,str,0.0,
+clubs,stadium_seats,raw,int64,int64,0.0,
+clubs,net_transfer_record,raw,str,str,0.0,
+clubs,coach_name,raw,str,str,49.37,
+clubs,last_season,raw,int64,int64,0.0,
+clubs,filename,raw,str,str,0.0,
+clubs,url,raw,str,str,0.0,
+clubs,net_transfer_record_eur,added,,float64,0.0,"net_transfer_record parsed from text ('+€5.90m', '€-250k', '+-0') to euros."
+clubs,domestic_competition_id_found,added,,bool,0.0,True when domestic_competition_id (club's domestic league) is filled in and exists in competitions.
+competitions,competition_id,raw,str,str,0.0,
+competitions,competition_code,raw,str,str,0.0,
+competitions,name,raw,str,str,0.0,
+competitions,sub_type,raw,str,str,0.0,
+competitions,type,raw,str,str,0.0,
+competitions,country_id,raw,int64,int64,0.0,
+competitions,country_name,raw,str,str,18.46,
+competitions,domestic_league_code,raw,str,str,18.46,
+competitions,confederation,raw,str,str,0.0,
+competitions,total_clubs,raw,float64,float64,23.08,
+competitions,url,raw,str,str,0.0,
+competitions,country_id_found,added,,bool,0.0,True when country_id (country of the competition (-1 = international)) is filled in and exists in countries.
+countries,country_id,raw,int64,int64,0.0,
+countries,country_name,raw,str,str,0.0,
+countries,country_code,raw,str,str,0.0,
+countries,confederation,raw,str,str,0.0,
+countries,total_clubs,raw,int64,int64,0.0,
+countries,total_players,raw,int64,int64,0.0,
+countries,average_age,raw,float64,float64,0.0,
+countries,url,raw,str,str,0.0,
+game_events,game_event_id,raw,str,str,0.0,
+game_events,date,raw,str,datetime64[us],0.0,
+game_events,game_id,raw,int64,int64,0.0,
+game_events,minute,raw,int64,Int64,1.38,
+game_events,type,raw,str,str,0.0,
+game_events,club_id,raw,int64,int64,0.0,
+game_events,club_name,raw,str,str,0.0,
+game_events,player_id,raw,int64,int64,0.0,
+game_events,description,raw,str,str,7.31,
+game_events,player_in_id,raw,float64,Int64,50.52,
+game_events,player_assist_id,raw,float64,Int64,85.23,
+game_events,minute_invalid,added,,bool,0.0,True where minute was set to empty because it broke a rule: minute outside 0-130 (-1 = unknown).
+game_events,game_id_found,added,,bool,0.0,True when game_id (game the event happened in) is filled in and exists in games.
+game_events,club_id_found,added,,bool,0.0,True when club_id (club of the event) is filled in and exists in clubs.
+game_events,player_id_found,added,,bool,0.0,True when player_id (main player of the event) is filled in and exists in players.
+game_events,player_in_id_found,added,,bool,0.0,True when player_in_id (player coming on (substitutions)) is filled in and exists in players.
+game_events,player_assist_id_found,added,,bool,0.0,True when player_assist_id (assisting player (goals)) is filled in and exists in players.
+game_lineups,game_lineups_id,raw,str,str,0.0,
+game_lineups,date,raw,str,datetime64[us],0.0,
+game_lineups,game_id,raw,int64,int64,0.0,
+game_lineups,player_id,raw,int64,int64,0.0,
+game_lineups,club_id,raw,int64,int64,0.0,
+game_lineups,player_name,raw,str,str,0.0,
+game_lineups,type,raw,str,str,0.0,
+game_lineups,position,raw,str,str,0.0,
+game_lineups,number,raw,str,Int64,0.81,
+game_lineups,team_captain,raw,int64,int64,0.0,
+game_lineups,game_id_found,added,,bool,0.0,True when game_id (game of the lineup) is filled in and exists in games.
+game_lineups,player_id_found,added,,bool,0.0,True when player_id (player in the squad) is filled in and exists in players.
+game_lineups,club_id_found,added,,bool,0.0,True when club_id (club the player was listed for) is filled in and exists in clubs.
+games,game_id,raw,int64,int64,0.0,
+games,competition_id,raw,str,str,0.0,
+games,season,raw,int64,int64,0.0,
+games,round,raw,str,str,0.0,
+games,date,raw,str,datetime64[us],0.0,
+games,home_club_id,raw,int64,int64,0.0,
+games,away_club_id,raw,int64,int64,0.0,
+games,home_club_goals,raw,int64,Int64,0.0,
+games,away_club_goals,raw,int64,Int64,0.0,
+games,home_club_position,raw,float64,float64,28.53,
+games,away_club_position,raw,float64,float64,28.53,
+games,home_club_manager_name,raw,str,str,0.95,
+games,away_club_manager_name,raw,str,str,0.95,
+games,stadium,raw,str,str,0.27,
+games,attendance,raw,float64,float64,12.14,
+games,referee,raw,str,str,0.76,
+games,url,raw,str,str,0.0,
+games,home_club_formation,raw,str,str,9.22,
+games,away_club_formation,raw,str,str,9.08,
+games,home_club_name,raw,str,str,0.1,
+games,away_club_name,raw,str,str,0.04,
+games,aggregate,raw,str,str,0.0,
+games,competition_type,raw,str,str,1.36,
+games,home_club_goals_invalid,added,,bool,0.0,True where home_club_goals was set to empty because it broke a rule: negative goals.
+games,away_club_goals_invalid,added,,bool,0.0,True where away_club_goals was set to empty because it broke a rule: negative goals.
+games,competition_id_found,added,,bool,0.0,True when competition_id (competition the game belongs to) is filled in and exists in competitions.
+games,home_club_id_found,added,,bool,0.0,True when home_club_id (home club) is filled in and exists in clubs.
+games,away_club_id_found,added,,bool,0.0,True when away_club_id (away club) is filled in and exists in clubs.
+national_teams,national_team_id,raw,int64,int64,0.0,
+national_teams,name,raw,str,str,0.0,
+national_teams,team_code,raw,str,str,0.0,
+national_teams,country_id,raw,int64,int64,0.0,
+national_teams,country_name,raw,str,str,0.0,
+national_teams,country_code,raw,str,str,0.0,
+national_teams,confederation,raw,str,str,0.81,
+national_teams,team_image_url,raw,str,str,0.0,
+national_teams,squad_size,raw,int64,int64,0.0,
+national_teams,average_age,raw,float64,float64,0.0,
+national_teams,foreigners_number,raw,int64,int64,0.0,
+national_teams,foreigners_percentage,raw,float64,float64,6.45,
+national_teams,total_market_value,raw,float64,float64,3.23,
+national_teams,fifa_ranking,raw,int64,int64,0.0,
+national_teams,last_season,raw,int64,int64,0.0,
+national_teams,url,raw,str,str,0.0,
+national_teams,country_id_found,added,,bool,0.0,True when country_id (country of the national team) is filled in and exists in countries.
+player_valuations,player_id,raw,int64,int64,0.0,
+player_valuations,date,raw,str,datetime64[us],0.0,
+player_valuations,market_value_in_eur,raw,int64,Int64,0.0,
+player_valuations,current_club_name,raw,str,str,0.0,
+player_valuations,current_club_id,raw,int64,int64,0.0,
+player_valuations,player_club_domestic_competition_id,raw,str,str,14.17,
+player_valuations,market_value_in_eur_invalid,added,,bool,0.0,True where market_value_in_eur was set to empty because it broke a rule: market value not above 0.
+player_valuations,player_id_found,added,,bool,0.0,True when player_id (player valued) is filled in and exists in players.
+player_valuations,current_club_id_found,added,,bool,0.0,True when current_club_id (player's club at valuation date) is filled in and exists in clubs.
+players,player_id,raw,int64,int64,0.0,
+players,first_name,raw,str,str,6.31,
+players,last_name,raw,str,str,0.0,
+players,name,raw,str,str,0.0,
+players,last_season,raw,int64,int64,0.0,
+players,current_club_id,raw,int64,int64,0.0,
+players,player_code,raw,str,str,0.0,
+players,country_of_birth,raw,str,str,11.74,
+players,city_of_birth,raw,str,str,11.18,
+players,country_of_citizenship,raw,str,str,0.54,
+players,date_of_birth,raw,str,datetime64[us],0.1,
+players,sub_position,raw,str,str,1.17,
+players,position,raw,str,str,1.17,
+players,foot,raw,str,str,11.75,
+players,height_in_cm,raw,float64,float64,8.73,
+players,contract_expiration_date,raw,str,datetime64[us],37.03,
+players,agent_name,raw,str,str,46.45,
+players,image_url,raw,str,str,0.0,
+players,international_caps,raw,float64,float64,61.4,
+players,international_goals,raw,float64,float64,61.4,
+players,current_national_team_id,raw,float64,Int64,93.5,
+players,url,raw,str,str,0.0,
+players,current_club_domestic_competition_id,raw,str,str,5.95,
+players,current_club_name,raw,str,str,5.95,
+players,market_value_in_eur,raw,float64,float64,17.19,
+players,highest_market_value_in_eur,raw,float64,float64,17.19,
+players,height_in_cm_invalid,added,,bool,0.0,True where height_in_cm was set to empty because it broke a rule: height outside 150-210 cm.
+players,market_value_in_eur_invalid,added,,bool,0.0,True where market_value_in_eur was set to empty because it broke a rule: market value not above 0.
+players,date_of_birth_invalid,added,,bool,0.0,True where date_of_birth was set to empty: age outside 15-60.
+players,current_club_id_found,added,,bool,0.0,True when current_club_id (player's current club) is filled in and exists in clubs.
+players,current_national_team_id_found,added,,bool,0.0,True when current_national_team_id (player's current national team) is filled in and exists in national_teams.
+transfers,player_id,raw,int64,int64,0.0,
+transfers,transfer_date,raw,str,datetime64[us],0.0,
+transfers,transfer_season,raw,str,str,0.0,
+transfers,from_club_id,raw,int64,int64,0.0,
+transfers,to_club_id,raw,int64,int64,0.0,
+transfers,from_club_name,raw,str,str,0.0,
+transfers,to_club_name,raw,str,str,0.0,
+transfers,transfer_fee,raw,float64,float64,35.12,
+transfers,market_value_in_eur,raw,float64,float64,38.91,
+transfers,player_name,raw,str,str,0.0,
+transfers,transfer_fee_invalid,added,,bool,0.0,True where transfer_fee was set to empty because it broke a rule: negative fee.
+transfers,market_value_in_eur_invalid,added,,bool,0.0,True where market_value_in_eur was set to empty because it broke a rule: market value not above 0.
+transfers,season,added,,Int64,0.0,"Season the transfer belongs to, as games.season (2023 = 2023/24). Parsed from transfer_season."
+transfers,fee_is_zero,added,,bool,0.0,True when transfer_fee is exactly 0: a free transfer or an undisclosed fee (they can't be told apart).
+transfers,is_future,added,,bool,0.0,True when transfer_date is after the dataset's reference date: a move agreed for a later date.
+transfers,player_id_found,added,,bool,0.0,True when player_id (player transferred) is filled in and exists in players.
+transfers,from_club_id_found,added,,bool,0.0,True when from_club_id (selling / releasing club) is filled in and exists in clubs.
+transfers,to_club_id_found,added,,bool,0.0,True when to_club_id (buying / receiving club) is filled in and exists in clubs.

@@ -12,7 +12,7 @@
 | 2 | Data quality report (missing values, duplicates, data types, date ranges) | Done |
 | 3 | Identify the core tables and the relationships between them | Done |
 | 4 | Data dictionary | Done |
-| 5 | Ingestion scripts that save cleaned data | To do |
+| 5 | Ingestion scripts that save cleaned data | Done |
 
 ## Story 1: CSV catalog
 
@@ -229,7 +229,114 @@ The Story 2 tests (`21 passed`) and the Story 3 tests (`25 passed`) still pass.
 - `values`, `missing_pct` and the code counts describe version 679. Re-run notebook 04 after a dataset update. The tests fail if a new column or code appears.
 - The caveats are checked by hand, not by tests. For example, "`aggregate` always equals the score" is true for version 679 only.
 
+## Story 5: Ingestion and cleaning
+
+**Decisions by the product owner:**
+
+- Never drop a row. Impossible values are set to empty and flagged instead.
+- Save the cleaned tables as Parquet.
+- Clean all 12 tables.
+
+**Built**
+
+- `notebooks/ingestion.ipynb` holds only settings and functions (it stands in for a module). It runs `relationships.ipynb` and reuses `TABLE_KEYS`, `SANITY_RULES`, `RELATIONSHIPS`, `parse_dates`, `duplicate_summary`, `orphan_mask`, `check_join` and `md_table`. The cleaning rules aren't written twice.
+  - Settings:
+    - `CLEAN_DIR`
+    - `TEXT_FIXES`
+    - `PLACEHOLDER_NUMBERS`
+    - `BIRTH_DATE_COLUMN`
+    - `DERIVED_COLUMNS`
+    - the reference date: the latest `games.date`, 2026-07-06.
+  - Cleaning steps, run in this order by `clean_table`. Each one logs `rows_affected`:
+    1. `check_keys`: drops exact duplicate rows and raises if a key is duplicated or missing.
+    2. `drop_empty_columns`
+    3. `convert_dates`: text → `datetime64`.
+    4. `convert_float_ids`: float → `Int64`.
+    5. `fix_text`
+    6. `null_invalid`: applies the Story 2 *error* rules and adds `<column>_invalid` flags.
+    7. `null_birth_dates`
+    8. `add_derived`
+    9. `add_fk_flags`: adds `<fk>_found` for all 29 links.
+  - Saving and loading:
+    - `run_ingestion`: reads, cleans and writes one table at a time, then writes `manifest.json`.
+    - `load_clean`, `load_all_clean` and `load_manifest`.
+  - Reports: `table_summary` and `write_cleaning_report`.
+- `notebooks/05_ingestion.ipynb` runs the pipeline and writes:
+  - `data/clean/679/<table>.parquet` and `manifest.json` (gitignored, like the raw data)
+  - `docs/cleaning_report.md`
+  - `docs/cleaning_log.csv`: one row per step and column
+  - `docs/clean_schema.csv`: one row per clean column, with its dtype before and after, its origin and its meaning
+
+  It also shows a CSV vs Parquet timing, a Premier League join on the clean data, and the 13 nulled heights next to their raw values.
+- `notebooks/test_05_ingestion.ipynb` holds the pytest tests, run inside the notebook with ipytest.
+- `README.md` (new): setup, code layout, how to run Sprint 1, how to load the clean data.
+- `.gitignore`: `data/clean/`.
+
+**Results** (version 679, all 12 tables cleaned in about 9 s):
+
+| Change | Count |
+|---|---|
+| Rows dropped | 0. Raw and clean row counts match for every table. |
+| Impossible values set to empty and flagged | `game_events.minute = -1`: 17,575. `players.height_in_cm` (17–19 cm, so probably a typo): 13. `appearances.minutes_played` over 120: 3. `player_valuations.market_value_in_eur = 0`: 1. Implausible birth dates: 0. |
+| Text fixes | 25,698 lineup shirt numbers `'-'` → empty, then the column → `Int64`. 3,631 `midfield` → `Midfield`. 586 `players.position = 'Missing'` → empty. |
+| Type changes | 8 date columns → `datetime64`. 3 float IDs → `Int64`. 9 integer columns that have a rule → `Int64`. |
+| Columns dropped | `clubs.total_market_value`, `national_teams.coach_name`: both 100% empty. |
+| Columns added | 29 `_found` flags, 14 `_invalid` flags. `transfers.season` (`'23/24'` → 2023, all 175,165 parsed). `transfers.fee_is_zero` (96,085). `transfers.is_future` (520 after the reference date). `clubs.net_transfer_record_eur` (all 796 parsed). |
+| Size and speed | 915 MB of CSV → 231 MB of Parquet. `appearances` loads in 0.04 s instead of 0.47 s, or 0.01 s for 4 columns, with the dates already parsed. |
+
+Demo on the clean data: GB1 appearances → games → clubs gives 149,751 rows with 0 unmatched. In season 2025/26 there are 11,492 appearances, from 2025-08-15 to 2026-05-24.
+
+**Tests:** `49 passed in 4.96s`. That's 33 unit tests on hand-made DataFrames, plus 16 on the real data:
+
+- the orchestrator runs on 2 real tables into a temporary folder;
+- the manifest lists all 12 tables;
+- no row is dropped (checked against the raw CSVs);
+- keys are unique and complete;
+- dates are `datetime64` and the float IDs are `Int64`;
+- the empty columns are gone;
+- 0 sanity errors are left;
+- every `_invalid` flag matches the raw rule breaks row by row;
+- the known counts are flagged;
+- every `_found` flag matches the Story 3 orphan count;
+- the text fixes, the transfer season and the money parsing are right;
+- the Premier League join works on the clean data;
+- the saved docs match the Parquet columns.
+
+The Story 2 tests (`21 passed`), Story 3 tests (`25 passed`) and Story 4 tests (`29 passed`) still pass.
+
+**How to run** (from the repo root):
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/05_ingestion.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_05_ingestion.ipynb
+```
+
+**Known limitations**
+
+- `game_events.minute_invalid` really means "minute unknown" (mostly penalty-shootout kicks), not a data error. It uses the same flag pattern as the other rules.
+- Orphan rows are flagged, not removed. Each analysis has to decide whether to filter on `<fk>_found`.
+- The reference date (latest match, 2026-07-06) makes the results reproducible. It is earlier than the scrape date, so `is_future` counts 520 transfers where Story 2's "today" count found 444.
+- `docs/data_dictionary.md` describes the raw columns. The added columns are described in `docs/clean_schema.csv`.
+- Free and undisclosed fees still can't be told apart. `fee_is_zero` only marks them.
+
+## Sprint 1 review
+
+**Goal met:** the dataset loads reliably, and its structure is documented.
+
+All 12 tables load from the local dataset path. The cleaned data is saved as Parquet, the relationships between tables are documented, and 124 tests pass (21 + 25 + 29 + 49).
+
+**Retrospective**
+
+- *Went well:*
+  - The shared "module" notebooks worked: Story 5 reuses the Story 2 sanity rules and the Story 3 links instead of copying them.
+  - The real-data tests cross-check each story against the one before, for example the `_found` flags against the Story 3 orphan counts.
+- *To improve:*
+  - Story 2's checks depend on "today". New work should use the fixed reference date.
+  - Notebooks as modules make imports slow to chain (`%run` runs everything above). This is still acceptable at this size.
+- *New risks and stories to propose:*
+  - Most Premier League "pressing" and tactical-style data (pressures, tackles, xG) is **not in this dataset**. It only has goals, assists, cards, minutes, lineups and events. Tactical fit will need a proxy, or a second data source. This is to be raised with the product owner when the backlog is written.
+  - Wages are not in the dataset. Financial feasibility can only use market values and transfer fees.
+
 ## Carried over
 
-- Story 5.
-- `docs/backlog.md` does not exist yet, although CLAUDE.md asks for one. To be proposed to the product owner.
+- `docs/backlog.md` does not exist yet, although CLAUDE.md asks for one. It will be proposed to the product owner before Sprint 2.

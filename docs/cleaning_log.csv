@@ -1,0 +1,76 @@
+table,column,step,rows_affected,note
+appearances,,drop duplicate rows,0,exact duplicate rows removed
+appearances,date,convert type,0,str -> datetime64[us]; 0 unparseable
+appearances,minutes_played,null invalid,3,minutes outside 0-120 (e.g. appearance_id=2901276_296366: 135; appearance_id=2901276_354145: 135; appearance_id=4500194_422466: 148)
+appearances,goals,null invalid,0,negative goals
+appearances,assists,null invalid,0,negative assists
+appearances,yellow_cards,null invalid,0,yellow cards outside 0-2
+appearances,red_cards,null invalid,0,red cards outside 0-1
+appearances,game_id_found,flag foreign key,0,orphans: game_id not in games; 0 empty
+appearances,player_id_found,flag foreign key,2,orphans: player_id not in players; 0 empty
+appearances,player_club_id_found,flag foreign key,11062,orphans: player_club_id not in clubs; 0 empty
+appearances,player_current_club_id_found,flag foreign key,24431,orphans: player_current_club_id not in clubs; 0 empty
+appearances,competition_id_found,flag foreign key,14200,orphans: competition_id not in competitions; 0 empty
+club_games,,drop duplicate rows,0,exact duplicate rows removed
+club_games,game_id_found,flag foreign key,0,orphans: game_id not in games; 0 empty
+club_games,club_id_found,flag foreign key,24060,orphans: club_id not in clubs; 0 empty
+club_games,opponent_id_found,flag foreign key,24060,orphans: opponent_id not in clubs; 0 empty
+clubs,,drop duplicate rows,0,exact duplicate rows removed
+clubs,total_market_value,drop empty column,0,100% empty in the raw data
+clubs,net_transfer_record_eur,add column,796,parsed from net_transfer_record; 0 could not be parsed
+clubs,domestic_competition_id_found,flag foreign key,20,orphans: domestic_competition_id not in competitions; 0 empty
+competitions,,drop duplicate rows,0,exact duplicate rows removed
+competitions,country_id_found,flag foreign key,12,orphans: country_id not in countries; 0 empty
+countries,,drop duplicate rows,0,exact duplicate rows removed
+game_events,,drop duplicate rows,0,exact duplicate rows removed
+game_events,date,convert type,0,str -> datetime64[us]; 0 unparseable
+game_events,player_in_id,convert type,0,float64 -> Int64
+game_events,player_assist_id,convert type,0,float64 -> Int64
+game_events,minute,null invalid,17575,minute outside 0-130 (-1 = unknown) (e.g. game_event_id=587290140ebb0e436795bd4406fc6afe: -1; game_event_id=6a7ec555f265921db64bf05304171894: -1; game_event_id=0ed09be6d9c6643c6f05aa5a720221c6: -1)
+game_events,game_id_found,flag foreign key,0,orphans: game_id not in games; 0 empty
+game_events,club_id_found,flag foreign key,169317,orphans: club_id not in clubs; 0 empty
+game_events,player_id_found,flag foreign key,128274,orphans: player_id not in players; 0 empty
+game_events,player_in_id_found,flag foreign key,66074,orphans: player_in_id not in players; 643922 empty
+game_events,player_assist_id_found,flag foreign key,12643,orphans: player_assist_id not in players; 1086191 empty
+game_lineups,,drop duplicate rows,0,exact duplicate rows removed
+game_lineups,date,convert type,0,str -> datetime64[us]; 0 unparseable
+game_lineups,position,fix text,3631,'midfield' -> 'Midfield'
+game_lineups,number,fix text,25698,"'-' -> empty, then text -> Int64"
+game_lineups,game_id_found,flag foreign key,0,orphans: game_id not in games; 0 empty
+game_lineups,player_id_found,flag foreign key,315555,orphans: player_id not in players; 0 empty
+game_lineups,club_id_found,flag foreign key,386777,orphans: club_id not in clubs; 0 empty
+games,,drop duplicate rows,0,exact duplicate rows removed
+games,date,convert type,0,str -> datetime64[us]; 0 unparseable
+games,home_club_goals,null invalid,0,negative goals
+games,away_club_goals,null invalid,0,negative goals
+games,competition_id_found,flag foreign key,1214,orphans: competition_id not in competitions; 0 empty
+games,home_club_id_found,flag foreign key,12818,orphans: home_club_id not in clubs; 0 empty
+games,away_club_id_found,flag foreign key,11242,orphans: away_club_id not in clubs; 0 empty
+national_teams,,drop duplicate rows,0,exact duplicate rows removed
+national_teams,coach_name,drop empty column,0,100% empty in the raw data
+national_teams,country_id_found,flag foreign key,0,orphans: country_id not in countries; 0 empty
+player_valuations,,drop duplicate rows,0,exact duplicate rows removed
+player_valuations,date,convert type,0,str -> datetime64[us]; 0 unparseable
+player_valuations,market_value_in_eur,null invalid,1,"market value not above 0 (e.g. player_id=60096, date=2008-03-17 00:00:00: 0)"
+player_valuations,player_id_found,flag foreign key,0,orphans: player_id not in players; 0 empty
+player_valuations,current_club_id_found,flag foreign key,92973,orphans: current_club_id not in clubs; 0 empty
+players,,drop duplicate rows,0,exact duplicate rows removed
+players,date_of_birth,convert type,0,str -> datetime64[us]; 0 unparseable
+players,contract_expiration_date,convert type,0,str -> datetime64[us]; 0 unparseable
+players,current_national_team_id,convert type,0,float64 -> Int64
+players,position,fix text,586,'Missing' -> empty (unknown)
+players,height_in_cm,null invalid,13,height outside 150-210 cm (e.g. player_id=592398: 18.0; player_id=628490: 18.0; player_id=653161: 19.0)
+players,market_value_in_eur,null invalid,0,market value not above 0
+players,date_of_birth,null invalid,0,age outside 15-60 on 2026-07-06
+players,current_club_id_found,flag foreign key,2986,orphans: current_club_id not in clubs; 0 empty
+players,current_national_team_id_found,flag foreign key,106,orphans: current_national_team_id not in national_teams; 46889 empty
+transfers,,drop duplicate rows,0,exact duplicate rows removed
+transfers,transfer_date,convert type,0,str -> datetime64[us]; 0 unparseable
+transfers,transfer_fee,null invalid,0,negative fee
+transfers,market_value_in_eur,null invalid,0,market value not above 0
+transfers,season,add column,175165,from transfer_season; 0 could not be parsed
+transfers,fee_is_zero,add column,96085,True rows: free or undisclosed fee
+transfers,is_future,add column,520,True rows: dated after 2026-07-06
+transfers,player_id_found,flag foreign key,0,orphans: player_id not in players; 0 empty
+transfers,from_club_id_found,flag foreign key,109676,orphans: from_club_id not in clubs; 0 empty
+transfers,to_club_id_found,flag foreign key,92746,orphans: to_club_id not in clubs; 0 empty
