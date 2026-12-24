@@ -122,3 +122,80 @@ A story is done only when:
 **Deliverables:** Data exploration notebook, data dictionary, data quality report, ingestion scripts, and tests for loading and cleaning.
 
 **Acceptance criteria:** All tables load from the local dataset path without errors, cleaned data is saved, relationships between tables are documented, and the loading tests pass.
+
+**Status:** Done. See `docs/sprints/sprint-1.md`.
+
+### Sprint 2 — Data cleaning and feature engineering
+
+**Sprint goal:** A tested `player_season_features` table, one row per player per season, where every feature is computed from the clean data and safe to compare across players.
+
+**Scope:** All tracked leagues, seasons 2019/20 to 2025/26.
+
+**User stories:**
+
+- As a recruitment analyst, I want one row per player per season with minutes, appearances, starts, goals, assists and cards, split by competition type, so that every later feature starts from the same trusted totals.
+- As an analyst, I want goals, assists, goal contributions and cards per 90 minutes, so that players with different playing time can be compared fairly.
+- As a sporting director, I want low-minute players flagged and their rates shrunk toward their position average, so that a striker with 2 goals in 90 minutes doesn't outrank a proven scorer.
+- As an analyst, I want each player's age and experience (career minutes, seasons played, top-flight and European minutes, international caps), so that I can weigh potential against proven quality.
+- As a recruitment analyst, I want each player assigned a position group and role, with percentiles within that group, so that a defender's numbers are judged against defenders.
+- As an analyst, I want the best proxies the dataset can support for involvement and defensive impact, and a clear list of what it can't support, so that tactical fit isn't built on invented numbers.
+
+**Deliverables:** Feature module (`notebooks/features.ipynb`), build notebook (`notebooks/06_player_features.ipynb`), `player_season_features.parquet`, feature dictionary, features report, shrinkage priors, data-gap report (`docs/feature_gaps.md`), and tests (`notebooks/test_06_player_features.ipynb`).
+
+**Acceptance criteria:** Totals reconcile exactly with the appearances. Per-90 rates are empty when minutes are 0. Shrunk rates and a `reliable` flag (900 minutes by default) are produced, and a demo on real data shows the shrinkage working. Experience has no future leakage. Percentiles rank reliable players only, within position group and season. Every column is documented. The tests pass.
+
+**Status:** Done. 6 of 6 stories finished, 53 new tests pass (177 in total). See `docs/sprints/sprint-2.md`.
+
+### Sprint 3 — Second data source (planned)
+
+**Sprint goal:** Add the stats the Transfermarkt dataset lacks (xG, xA, passing, defending, pressing), join them to `player_season_features`, and trust them as much as the existing data, so that a request like "presses well" can be scored.
+
+**Why:** Transfermarkt has no event or tracking stats (see `docs/feature_gaps.md`). Tactical fit and the brief's example request depend on them.
+
+**Known risks (as of 2026-12-23):** FBref removed its Opta advanced data (xG, progressive passes) on 2026-01-20. statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/`. Understat is down. The spike may find no source with pressing data. If it doesn't find one, the product owner decides whether to change the scope.
+
+**User stories:**
+
+- **3.1 Spike (Must):** As a recruitment analyst, I want the options for xG, passing, defending and pressing data compared, so that the product owner can pick a source we are allowed to use and that we can reach reliably.
+- **3.2 Ingest (Must):** As a developer, I want the chosen source saved as cleaned Parquet, following the Sprint 1 pattern (quality report, dictionary, no dropped rows, flags), so that it can be trusted like the Transfermarkt data.
+- **3.3 Player matching (Must):** As an analyst, I want each player in the new source matched to a Transfermarkt `player_id`, so that its stats join the feature table.
+- **3.4 Own xG/xA model (Should):** As an analyst, I want expected goals and assists computed by our own model, if shot-level data is available, so that finishing luck is separated from chance quality.
+- **3.5 Defending and pressing features (Should):** As a recruitment analyst, I want defending and pressing features per 90, shrunk the same way as in Sprint 2, so that "presses well" in a request can be scored.
+
+**Plan:**
+
+1. **Spike first (3.1).** Compare FBref basic stats, statz.ai, StatsBomb open data and other candidates on these points:
+   - the stats each one has;
+   - the leagues and seasons it covers;
+   - whether it has shot-level data;
+   - its terms of use;
+   - how it can be accessed.
+
+   Deliver a comparison table and a recommendation, then **stop for the product owner's decision** before writing any ingestion code.
+2. **Ingest (3.2).** Build an ingestion notebook for the chosen source:
+   - Cache the raw files locally.
+   - Clean the data and save it as Parquet under `data/clean/`.
+   - Produce a quality report and a dictionary, as in Sprint 1.
+3. **Match (3.3).** Match players by name (normalised, accents removed), birth date, club and season:
+   - Give every match a confidence score.
+   - Write weak matches to a manual-review list.
+   - Report the match rate per league.
+4. **Model (3.4, only if there is shot-level data).** Train an xG model in Python (scikit-learn or XGBoost):
+   - Calibrate it, and report the Brier score and a calibration plot.
+   - Derive xA from the xG of the shots a player assisted.
+5. **Features (3.5).** Add per-90 defending and pressing features to `player_season_features`:
+   - Shrink them with the Story 2.3 empirical-Bayes method.
+   - Rank them as percentiles within position group.
+   - Add them to the feature dictionary.
+
+**Deliverables:** Source comparison (`docs/second_source.md`), ingestion notebook, cleaned Parquet, quality report and dictionary for the new source, player-matching notebook and match report, xG model notebook (if 3.4 goes ahead), updated `player_season_features` and feature dictionary, and tests for each step.
+
+**Acceptance criteria:**
+
+- The product owner has approved a source.
+- Its data loads and is cleaned with no rows silently dropped.
+- Players are matched to Transfermarkt with confidence scores, and the match rate is reported per league.
+- The new features are documented and shrunk.
+- Brentford's 2025/26 squad has the new stats where the source covers them.
+- The tests pass.
+- No statistic comes from an LLM.
