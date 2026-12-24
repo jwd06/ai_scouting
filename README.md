@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md` and `docs/sprints/`). **Status:** Sprint 1 (data acquisition and exploration) is complete.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprint 1 (data acquisition and exploration) is complete. Sprint 2 (data cleaning and feature engineering) is built and waiting for review.
 
 ## Data
 
@@ -10,6 +10,7 @@ The data is [davidcariboo/player-scores](https://www.kaggle.com/datasets/davidca
 
 - Raw CSVs: `data/679/` (gitignored). You can download them with `kagglehub.dataset_download("davidcariboo/player-scores")`.
 - Cleaned tables: `data/clean/679/*.parquet` plus `manifest.json` (gitignored). They're built by `notebooks/05_ingestion.ipynb`.
+- Player-season features: `data/clean/679/player_season_features.parquet` (gitignored). It's built by `notebooks/06_player_features.ipynb` from the cleaned tables.
 
 ## Setup
 
@@ -41,19 +42,20 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `relationships.ipynb` | 3 | table grain, the 29 foreign keys, orphan checks, `check_join` (safe many-to-one join) |
 | `data_dictionary.ipynb` | 4 | the meaning and unit of every field, caveats, code lists |
 | `ingestion.ipynb` | 5 | cleaning steps, Parquet output, `load_clean` |
+| `features.ipynb` | Sprint 2 | player-season totals, per-90 rates, shrinkage, age and experience, positions and percentiles, on-pitch goals, `load_features` |
 
-Each one has a run notebook (`01_` … `05_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_05_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `06_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_06_`) that runs pytest with ipytest.
 
-## Run Sprint 1 (from the repo root)
+## Run everything (from the repo root)
 
 ```bash
-for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion \
-          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion; do
+for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
+          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
 
-`05_ingestion.ipynb` cleans all 12 tables in about 10 seconds. A test notebook stops the run if any of its tests fail.
+`05_ingestion.ipynb` cleans all 12 tables in about 10 seconds, and `06_player_features.ipynb` builds the feature table in about 5. A test notebook stops the run if any of its tests fail.
 
 ## Loading the cleaned data
 
@@ -73,6 +75,25 @@ The cleaned tables follow these rules:
 - Impossible values are set to empty and flagged in `<column>_invalid`.
 - Orphan foreign keys are kept and flagged in `<foreign key>_found`. Filter on that column to keep only rows with a known parent, for example `apps[apps["player_club_id_found"]]`.
 
+## Loading the player-season features
+
+```python
+%run ./features.ipynb       # from notebooks/
+features = load_features()
+pl = features[(features["season"] == 2025) & (features["league_competition_id"] == "GB1") & features["reliable_league"]]
+```
+
+One row per player per season, 2019/20 to 2025/26. Every column is described in `docs/feature_dictionary.md`. In short:
+
+- **Totals** per scope: `<stat>_all`, `_league`, `_cup`, `_europe`, `_other`. They add up exactly to the appearances.
+- **Per-90 rates**: `<stat>_p90_all` and `_league`. They're empty, never 0, when the player has no minutes.
+- **Shrunk rates**: `<stat>_p90_<scope>_adj`, pulled toward the position-group mean by an empirical-Bayes prior. Use these to compare players with different minutes. Use `reliable_league` (≥ 900 league minutes) to filter.
+- **Age and experience**: `age_season_start`, `career_*`, counted only up to the row's season. `international_caps_now` is a snapshot from the scrape, so don't use it for past seasons.
+- **Position**: `position_group`, `role`, `lineup_position`, and percentiles `*_pct` (within position and season) and `*_pct_league` (also within the league).
+- **Involvement and team context**: `start_rate_*`, `minutes_share`, `onpitch_gf/ga/gd_p90`, `club_ppg`, `club_league_rank`.
+
+The dataset has no xG, passing, defending or pressing data. 17 leagues added in 2024/25 have no appearance rows, so their players are missing. See `docs/feature_gaps.md`.
+
 ## Documentation
 
 | File | What it holds |
@@ -82,4 +103,8 @@ The cleaned tables follow these rules:
 | `docs/table_relationships.md` | keys, foreign keys, integrity, join recipes (Story 3) |
 | `docs/data_dictionary.md` | the meaning, unit and caveats of every raw field (Story 4) |
 | `docs/cleaning_report.md`, `cleaning_log.csv`, `clean_schema.csv` | what cleaning changed, and the schema of the cleaned tables (Story 5) |
+| `docs/feature_dictionary.md`, `feature_dictionary.csv` | every column of the player-season feature table (Sprint 2) |
+| `docs/features_report.md`, `shrinkage_priors.csv` | league coverage, where every appearance went, reconciliation, priors, position and on-pitch coverage (Sprint 2) |
+| `docs/feature_gaps.md` | what the brief needs that the dataset can't give, and the stand-ins (Sprint 2) |
+| `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

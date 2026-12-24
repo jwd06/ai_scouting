@@ -88,8 +88,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/executed"
-          for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion \
-                    test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion; do
+          for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
+                    test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features; do
             echo "::group::$nb"
             start=$(date +%s)
             jupyter nbconvert --to notebook --execute --allow-errors "notebooks/$nb.ipynb" --output-dir "$out"
