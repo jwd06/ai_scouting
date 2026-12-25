@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprint 1 (data acquisition and exploration) is complete. Sprint 2 (data cleaning and feature engineering) is built and waiting for review.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration) and 2 (data cleaning and feature engineering) are complete. Sprint 3 (second data source) has started: the Story 3.1 spike is in review, and the comparison is in `docs/second_source.md`.
 
 ## Data
 
@@ -43,19 +43,27 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `data_dictionary.ipynb` | 4 | the meaning and unit of every field, caveats, code lists |
 | `ingestion.ipynb` | 5 | cleaning steps, Parquet output, `load_clean` |
 | `features.ipynb` | Sprint 2 | player-season totals, per-90 rates, shrinkage, age and experience, positions and percentiles, on-pitch goals, `load_features` |
+| `source_probe.ipynb` | 3.1 | second-source probes: robots.txt (read the RFC 9309 way) and reachability, stat coverage, StatsBomb and Kaggle profiles and version histories, totals compared with Transfermarkt, Transfermarkt's game-by-game gaps, checks of stats joined from another provider, pressing stand-in correlations |
 
-Each one has a run notebook (`01_` … `06_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_06_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `07_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_07_`) that runs pytest with ipytest.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
-          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features; do
+          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features test_07_second_source_spike; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
 
 `05_ingestion.ipynb` cleans all 12 tables in about 10 seconds, and `06_player_features.ipynb` builds the feature table in about 5. A test notebook stops the run if any of its tests fail.
+
+The Sprint 3 spike uses the network (robots.txt, Kaggle's public API, StatsBomb's GitHub files, pinned Kaggle datasets), so it is run by hand and not in CI. Its tests run offline:
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/07_second_source_spike.ipynb       # about 1.5 minutes once the Kaggle files are cached
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_07_second_source_spike.ipynb
+```
 
 ## Loading the cleaned data
 
@@ -106,5 +114,7 @@ The dataset has no xG, passing, defending or pressing data. 17 leagues added in 
 | `docs/feature_dictionary.md`, `feature_dictionary.csv` | every column of the player-season feature table (Sprint 2) |
 | `docs/features_report.md`, `shrinkage_priors.csv` | league coverage, where every appearance went, reconciliation, priors, position and on-pitch coverage (Sprint 2) |
 | `docs/feature_gaps.md` | what the brief needs that the dataset can't give, and the stand-ins (Sprint 2) |
+| `docs/second_source.md` | the second-source comparison, the recommendation and the decisions for the product owner (Story 3.1) |
+| `docs/second_source_evidence.md`, `second_source_evidence.csv` | every probe behind that comparison, with its URL and time (Story 3.1) |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

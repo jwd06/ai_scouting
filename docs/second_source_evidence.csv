@@ -1,0 +1,364 @@
+candidate,check,result,detail,url,checked_at
+FBref,robots.txt,403,,https://fbref.com/robots.txt,2026-12-25T02:42:35Z
+FBref,robots.txt allows page,unknown,,https://fbref.com/en/comps/9/Premier-League-Stats,2026-12-25T02:42:35Z
+FBref,page status,403,"5,255 bytes, text/html; charset=UTF-8",https://fbref.com/en/comps/9/Premier-League-Stats,2026-12-25T02:42:38Z
+statz.ai,robots.txt,200,,https://statz.ai/robots.txt,2026-12-25T02:42:39Z
+statz.ai,robots.txt allows page,disallowed,,https://statz.ai/api/,2026-12-25T02:42:39Z
+statz.ai,page status,not requested,robots.txt disallows it,https://statz.ai/api/,2026-12-25T02:42:39Z
+Understat,robots.txt,200,,https://understat.com/robots.txt,2026-12-25T02:42:42Z
+Understat,robots.txt allows page,allowed,,https://understat.com/league/EPL,2026-12-25T02:42:42Z
+Understat,page status,200 (maintenance page),"26,719 bytes, text/html",https://understat.com/league/EPL,2026-12-25T02:42:45Z
+SofaScore,robots.txt,403,,https://api.sofascore.com/robots.txt,2026-12-25T02:42:47Z
+SofaScore,robots.txt allows page,unknown,,https://api.sofascore.com/api/v1/unique-tournament/17/seasons,2026-12-25T02:42:47Z
+SofaScore,page status,403,"48 bytes, application/json",https://api.sofascore.com/api/v1/unique-tournament/17/seasons,2026-12-25T02:42:49Z
+FotMob,robots.txt,200,,https://www.fotmob.com/robots.txt,2026-12-25T02:42:59Z
+FotMob,robots.txt allows page,disallowed,,https://www.fotmob.com/api/leagues?id=47,2026-12-25T02:42:59Z
+FotMob,page status,not requested,robots.txt disallows it,https://www.fotmob.com/api/leagues?id=47,2026-12-25T02:42:59Z
+WhoScored,robots.txt,200,,https://www.whoscored.com/robots.txt,2026-12-25T02:43:00Z
+WhoScored,robots.txt allows page,allowed,,https://www.whoscored.com/Regions/252/Tournaments/2/England-Premier-League,2026-12-25T02:43:00Z
+WhoScored,page status,403,"5,365 bytes, text/html; charset=UTF-8",https://www.whoscored.com/Regions/252/Tournaments/2/England-Premier-League,2026-12-25T02:43:01Z
+StatsBomb open data,robots.txt,404,,https://raw.githubusercontent.com/robots.txt,2026-12-25T02:43:05Z
+StatsBomb open data,robots.txt allows page,allowed,,https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json,2026-12-25T02:43:05Z
+StatsBomb open data,page status,200,"34,887 bytes, text/plain; charset=utf-8",https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json,2026-12-25T02:43:06Z
+Wyscout public dataset,robots.txt,404,,https://api.figshare.com/robots.txt,2026-12-25T02:43:08Z
+Wyscout public dataset,robots.txt allows page,allowed,,https://api.figshare.com/v2/collections/4415000,2026-12-25T02:43:08Z
+Wyscout public dataset,page status,200,"8,036 bytes, application/json",https://api.figshare.com/v2/collections/4415000,2026-12-25T02:43:10Z
+Kaggle API,robots.txt,404,,https://www.kaggle.com/robots.txt,2026-12-25T02:43:13Z
+Kaggle API,robots.txt allows page,allowed,,https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:13Z
+Kaggle API,page status,200,"14,067 bytes, application/json",https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:14Z
+hubertsidorowicz/football-players-stats-2024-2025,kaggle licence,MIT,title: Football Players Stats (2024-2025),https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2024-2025,2026-12-25T02:43:16Z
+hubertsidorowicz/football-players-stats-2024-2025,kaggle last updated,2025-06-23,current version 43,https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2024-2025,2026-12-25T02:43:16Z
+hubertsidorowicz/football-players-stats-2024-2025,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2024-2025,2026-12-25T02:43:16Z
+hubertsidorowicz/football-players-stats-2025-2026,kaggle licence,MIT,title: Football Players Stats (2025-2026),https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:19Z
+hubertsidorowicz/football-players-stats-2025-2026,kaggle last updated,2026-06-01,current version 36,https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:19Z
+hubertsidorowicz/football-players-stats-2025-2026,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:19Z
+hubertsidorowicz/football-players-stats-2026-2027,kaggle licence,MIT,title: Football Players Stats (2026-2027),https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2026-2027,2026-12-25T02:43:22Z
+hubertsidorowicz/football-players-stats-2026-2027,kaggle last updated,2026-12-23,current version 17,https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2026-2027,2026-12-25T02:43:22Z
+hubertsidorowicz/football-players-stats-2026-2027,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/hubertsidorowicz/football-players-stats-2026-2027,2026-12-25T02:43:22Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,kaggle licence,MIT,title: FBref 2017-2024 for Europe's Top 5 leagues,https://www.kaggle.com/api/v1/datasets/view/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:23Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,kaggle last updated,2026-05-07,current version 2,https://www.kaggle.com/api/v1/datasets/view/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:23Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:23Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025,kaggle licence,CC0: Public Domain,title: Top 5 League Football Player Stats (2017-2025),https://www.kaggle.com/api/v1/datasets/view/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:25Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025,kaggle last updated,2026-04-18,current version 1,https://www.kaggle.com/api/v1/datasets/view/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:25Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:25Z
+chuongtrinh/top-5-league-individual-stats-season-20252026,kaggle licence,MIT,title: Top 5 league individual stats season 2025/2026,https://www.kaggle.com/api/v1/datasets/view/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:27Z
+chuongtrinh/top-5-league-individual-stats-season-20252026,kaggle last updated,2026-06-11,current version 3,https://www.kaggle.com/api/v1/datasets/view/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:27Z
+chuongtrinh/top-5-league-individual-stats-season-20252026,kaggle sites named,FBref|Understat|SofaScore,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:27Z
+vivovinco/20212022-football-player-stats,kaggle licence,Attribution 4.0 International (CC BY 4.0),title: 2021-2022 Football Player Stats,https://www.kaggle.com/api/v1/datasets/view/vivovinco/20212022-football-player-stats,2026-12-25T02:43:28Z
+vivovinco/20212022-football-player-stats,kaggle last updated,2022-05-29,current version 3,https://www.kaggle.com/api/v1/datasets/view/vivovinco/20212022-football-player-stats,2026-12-25T02:43:28Z
+vivovinco/20212022-football-player-stats,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/vivovinco/20212022-football-player-stats,2026-12-25T02:43:28Z
+vivovinco/20222023-football-player-stats,kaggle licence,Attribution 4.0 International (CC BY 4.0),title: 2022-2023 Football Player Stats,https://www.kaggle.com/api/v1/datasets/view/vivovinco/20222023-football-player-stats,2026-12-25T02:43:30Z
+vivovinco/20222023-football-player-stats,kaggle last updated,2023-02-12,current version 5,https://www.kaggle.com/api/v1/datasets/view/vivovinco/20222023-football-player-stats,2026-12-25T02:43:30Z
+vivovinco/20222023-football-player-stats,kaggle sites named,FBref,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/vivovinco/20222023-football-player-stats,2026-12-25T02:43:30Z
+kenmutisya/football-xg-stats-sample,kaggle licence,Other (specified in description),title: Football Player xG and xA: Top 5 Leagues 2025/26,https://www.kaggle.com/api/v1/datasets/view/kenmutisya/football-xg-stats-sample,2026-12-25T02:43:31Z
+kenmutisya/football-xg-stats-sample,kaggle last updated,2026-11-24,current version 1,https://www.kaggle.com/api/v1/datasets/view/kenmutisya/football-xg-stats-sample,2026-12-25T02:43:31Z
+kenmutisya/football-xg-stats-sample,kaggle sites named,none,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/kenmutisya/football-xg-stats-sample,2026-12-25T02:43:31Z
+rovnez/fc-26-fifa-26-player-data,kaggle licence,Attribution 4.0 International (CC BY 4.0),title: FC 26 (FIFA 26) Player Data,https://www.kaggle.com/api/v1/datasets/view/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:43:32Z
+rovnez/fc-26-fifa-26-player-data,kaggle last updated,2025-09-22,current version 3,https://www.kaggle.com/api/v1/datasets/view/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:43:32Z
+rovnez/fc-26-fifa-26-player-data,kaggle sites named,SoFIFA,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:43:32Z
+justdhia/ea-sports-fc-26-player-ratings,kaggle licence,CC0: Public Domain,title: EA Sports FC 26 Player Ratings,https://www.kaggle.com/api/v1/datasets/view/justdhia/ea-sports-fc-26-player-ratings,2026-12-25T02:43:33Z
+justdhia/ea-sports-fc-26-player-ratings,kaggle last updated,2026-03-18,current version 1,https://www.kaggle.com/api/v1/datasets/view/justdhia/ea-sports-fc-26-player-ratings,2026-12-25T02:43:33Z
+justdhia/ea-sports-fc-26-player-ratings,kaggle sites named,none,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/justdhia/ea-sports-fc-26-player-ratings,2026-12-25T02:43:33Z
+aleespinosa/soccer-match-event-dataset,kaggle licence,Attribution 4.0 International (CC BY 4.0),title: Soccer match event dataset,https://www.kaggle.com/api/v1/datasets/view/aleespinosa/soccer-match-event-dataset,2026-12-25T02:43:36Z
+aleespinosa/soccer-match-event-dataset,kaggle last updated,2022-05-31,current version 17,https://www.kaggle.com/api/v1/datasets/view/aleespinosa/soccer-match-event-dataset,2026-12-25T02:43:36Z
+aleespinosa/soccer-match-event-dataset,kaggle sites named,Wyscout,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/aleespinosa/soccer-match-event-dataset,2026-12-25T02:43:36Z
+sananmuzaffarov/european-football-injuries-2020-2025,kaggle licence,CC BY-SA 4.0,title: European Football Injuries (2020-2025),https://www.kaggle.com/api/v1/datasets/view/sananmuzaffarov/european-football-injuries-2020-2025,2026-12-25T02:43:38Z
+sananmuzaffarov/european-football-injuries-2020-2025,kaggle last updated,2026-01-11,current version 2,https://www.kaggle.com/api/v1/datasets/view/sananmuzaffarov/european-football-injuries-2020-2025,2026-12-25T02:43:38Z
+sananmuzaffarov/european-football-injuries-2020-2025,kaggle sites named,none,"data sites named in the title, subtitle or description",https://www.kaggle.com/api/v1/datasets/view/sananmuzaffarov/european-football-injuries-2020-2025,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2017/18 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2549 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2018/19 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2503 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2019/20 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2558 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2020/21 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2634 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2021/22 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2689 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2022/23 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2687 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+akshankrithick/fbref-2017-2024-for-europes-top-5-leagues v2,season 2023/24 stat groups,xg|shots|progressive_passes|passing|tackles_interceptions|birth_year,"2623 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues,2026-12-25T02:43:38Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2017/18 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"3202 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2018/19 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2656 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2019/20 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2732 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2020/21 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2822 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2021/22 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2922 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2022/23 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2889 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2023/24 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2852 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+emrey3lmaz/top-5-league-football-player-stats-2017-2025 v1,season 2024/25 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2854 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025,2026-12-25T02:43:39Z
+vivovinco/20212022-football-player-stats v3,season 2021/22 stat groups,shots|progressive_passes|passing|tackles_interceptions|pressures|tackles_att_third|recoveries|birth_year,"2921 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/vivovinco/20212022-football-player-stats,2026-12-25T02:43:40Z
+hubertsidorowicz/football-players-stats-2024-2025 v43,season 2024/25 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2854 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2024-2025,2026-12-25T02:43:40Z
+hubertsidorowicz/football-players-stats-2025-2026 v25,season 2025/26 stat groups,xg|xa|shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,"2433 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 21",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:40Z
+hubertsidorowicz/football-players-stats-2025-2026 v36,season 2025/26 stat groups,shots|tackles_interceptions|birth_year,"2839 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:40Z
+hubertsidorowicz/football-players-stats-2026-2027 v17,season 2026/27 stat groups,shots|tackles_interceptions|birth_year,"2392 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 18",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2026-2027,2026-12-25T02:43:40Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,season 2025/26 stat groups,xg|xa|shots|passing|tackles_interceptions|recoveries|att_third_regains|birth_year,"2839 rows, leagues ES1|FR1|GB1|IT1|L1, max MP 38",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:40Z
+hubertsidorowicz/football-players-stats-2025-2026 v24,2025/26 version profile,"267 columns, xG filled 91.2%","2913 rows, 511 duplicate player rows, max MP 20, Brentford rows 22",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:41Z
+hubertsidorowicz/football-players-stats-2025-2026 v25,2025/26 version profile,"267 columns, xG filled 100.0%","2433 rows, 0 duplicate player rows, max MP 21, Brentford rows 22",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:41Z
+hubertsidorowicz/football-players-stats-2025-2026 v26,2025/26 version profile,"102 columns, xG filled 0.0%","2625 rows, 0 duplicate player rows, max MP 26, Brentford rows 23",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:41Z
+hubertsidorowicz/football-players-stats-2025-2026 v36,2025/26 version profile,"102 columns, xG filled 0.0%","2839 rows, 0 duplicate player rows, max MP 38, Brentford rows 26",https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026,2026-12-25T02:43:41Z
+akshankrithick v2,Brentford 2021/22,27,players listed for Brentford,,2026-12-25T02:43:41Z
+akshankrithick v2,Brentford 2022/23,24,players listed for Brentford,,2026-12-25T02:43:41Z
+akshankrithick v2,Brentford 2023/24,28,players listed for Brentford,,2026-12-25T02:43:41Z
+emrey3lmaz v1,Brentford 2021/22,29,players listed for Brentford,,2026-12-25T02:43:41Z
+emrey3lmaz v1,Brentford 2022/23,25,players listed for Brentford,,2026-12-25T02:43:41Z
+emrey3lmaz v1,Brentford 2023/24,28,players listed for Brentford,,2026-12-25T02:43:41Z
+emrey3lmaz v1,Brentford 2024/25,28,players listed for Brentford,,2026-12-25T02:43:41Z
+vivovinco v3,Brentford 2021/22,29,players listed for Brentford,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,Brentford 2024/25,28,players listed for Brentford,,2026-12-25T02:43:41Z
+hubertsidorowicz v25,Brentford 2025/26,22,players listed for Brentford,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,Brentford 2025/26,26,players listed for Brentford,,2026-12-25T02:43:41Z
+hubertsidorowicz v17,Brentford 2026/27,22,players listed for Brentford,,2026-12-25T02:43:41Z
+chuongtrinh v3,Brentford 2025/26,26,players listed for Brentford,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2017/18,"goals +0.00%, minutes -0.17%",goals 994 vs 994; minutes 749726 vs 751002,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2017/18,"goals +0.00%, minutes -0.12%",goals 998 vs 998; minutes 749083 vs 749979,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2017/18,"goals -0.10%, minutes -0.06%",goals 987 vs 988; minutes 750833 vs 751281,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2017/18,"goals +0.00%, minutes -0.03%",goals 981 vs 981; minutes 749826 vs 750052,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2017/18,"goals -0.24%, minutes -0.19%",goals 833 vs 835; minutes 603518 vs 604648,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2018/19,"goals +0.21%, minutes +0.15%",goals 953 vs 951; minutes 750052 vs 748924,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2018/19,"goals -0.42%, minutes -0.08%",goals 942 vs 946; minutes 748229 vs 748808,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2018/19,"goals +0.00%, minutes -0.01%",goals 1039 vs 1039; minutes 749977 vs 750017,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2018/19,"goals -0.10%, minutes -0.06%",goals 985 vs 986; minutes 750011 vs 750437,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2018/19,"goals -0.21%, minutes -0.17%",goals 952 vs 954; minutes 603894 vs 604896,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2019/20,"goals +0.00%, minutes +0.20%",goals 920 vs 920; minutes 749814 vs 748344,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2019/20,"goals -0.15%, minutes +0.13%",goals 679 vs 680; minutes 548506 vs 547816,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2019/20,"goals +0.20%, minutes +0.13%",goals 999 vs 997; minutes 749726 vs 748741,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2019/20,"goals +0.00%, minutes -0.16%",goals 1120 vs 1120; minutes 749169 vs 750345,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2019/20,"goals -0.42%, minutes -0.22%",goals 950 vs 954; minutes 603211 vs 604523,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2020/21,"goals +7.08%, minutes +4.82%",goals 923 vs 862; minutes 749638 vs 715156,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2020/21,"goals -0.29%, minutes +0.17%",goals 1020 vs 1023; minutes 747480 vs 746213,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2020/21,"goals +0.10%, minutes +0.11%",goals 985 vs 984; minutes 749442 vs 748588,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2020/21,"goals +0.09%, minutes +0.08%",goals 1127 vs 1126; minutes 749856 vs 749255,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2020/21,"goals +0.22%, minutes -0.23%",goals 899 vs 897; minutes 602896 vs 604265,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2021/22,"goals +0.54%, minutes +1.27%",goals 926 vs 921; minutes 749939 vs 740504,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2021/22,"goals +0.49%, minutes +1.48%",goals 1031 vs 1026; minutes 748069 vs 737155,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2021/22,"goals +1.37%, minutes +0.68%",goals 1037 vs 1023; minutes 750336 vs 745270,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2021/22,"goals +1.16%, minutes +1.09%",goals 1050 vs 1038; minutes 748784 vs 740740,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2021/22,"goals +0.22%, minutes +0.55%",goals 921 vs 919; minutes 602327 vs 599013,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2022/23,"goals -0.65%, minutes -0.25%",goals 918 vs 924; minutes 747973 vs 749824,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2022/23,"goals -0.29%, minutes +0.04%",goals 1027 vs 1030; minutes 748341 vs 748029,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2022/23,"goals +0.00%, minutes -0.12%",goals 1039 vs 1039; minutes 750812 vs 751715,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2022/23,"goals +0.00%, minutes -0.09%",goals 943 vs 943; minutes 750473 vs 751182,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2022/23,"goals -0.21%, minutes +0.26%",goals 944 vs 946; minutes 601184 vs 599611,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt ES1 2023/24,"goals -0.10%, minutes -0.16%",goals 976 vs 977; minutes 749032 vs 750205,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt FR1 2023/24,"goals -0.12%, minutes -0.14%",goals 804 vs 805; minutes 603531 vs 604381,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt GB1 2023/24,"goals -0.58%, minutes -0.32%",goals 1190 vs 1197; minutes 748769 vs 751192,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt IT1 2023/24,"goals -0.21%, minutes -0.21%",goals 967 vs 969; minutes 749865 vs 751435,,2026-12-25T02:43:41Z
+akshankrithick v2,totals vs Transfermarkt L1 2023/24,"goals -0.10%, minutes -0.72%",goals 959 vs 960; minutes 600049 vs 604426,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2017/18,"goals +0.00%, minutes -0.02%",goals 994 vs 994; minutes 750869 vs 751002,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2017/18,"goals +0.00%, minutes -0.00%",goals 998 vs 998; minutes 749978 vs 749979,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2017/18,"goals +0.00%, minutes +0.02%",goals 988 vs 988; minutes 751468 vs 751281,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2017/18,"goals +0.00%, minutes +0.48%",goals 981 vs 981; minutes 753618 vs 750052,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2017/18,"goals +0.00%, minutes +0.04%",goals 835 vs 835; minutes 604876 vs 604648,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2018/19,"goals +0.42%, minutes +0.26%",goals 955 vs 951; minutes 750887 vs 748924,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2018/19,"goals +0.00%, minutes +0.09%",goals 946 vs 946; minutes 749489 vs 748808,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2018/19,"goals +0.10%, minutes +0.12%",goals 1040 vs 1039; minutes 750888 vs 750017,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2018/19,"goals -0.10%, minutes +0.04%",goals 985 vs 986; minutes 750731 vs 750437,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2018/19,"goals +0.00%, minutes -0.02%",goals 954 vs 954; minutes 604770 vs 604896,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2019/20,"goals +0.22%, minutes +0.29%",goals 922 vs 920; minutes 750532 vs 748344,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2019/20,"goals +0.29%, minutes +0.43%",goals 682 vs 680; minutes 550183 vs 547816,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2019/20,"goals +0.50%, minutes +0.30%",goals 1002 vs 997; minutes 750957 vs 748741,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2019/20,"goals +0.00%, minutes -0.02%",goals 1120 vs 1120; minutes 750163 vs 750345,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2019/20,"goals +0.00%, minutes -0.02%",goals 954 vs 954; minutes 604374 vs 604523,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2020/21,"goals +7.08%, minutes +4.96%",goals 923 vs 862; minutes 750626 vs 715156,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2020/21,"goals +0.00%, minutes +0.42%",goals 1023 vs 1023; minutes 749383 vs 746213,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2020/21,"goals +0.20%, minutes +0.31%",goals 986 vs 984; minutes 750888 vs 748588,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2020/21,"goals +0.18%, minutes +0.22%",goals 1128 vs 1126; minutes 750880 vs 749255,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2020/21,"goals +0.45%, minutes +0.12%",goals 901 vs 897; minutes 604989 vs 604265,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2021/22,"goals +0.65%, minutes +1.41%",goals 927 vs 921; minutes 750933 vs 740504,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2021/22,"goals +0.49%, minutes +1.67%",goals 1031 vs 1026; minutes 749475 vs 737155,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2021/22,"goals +1.37%, minutes +0.78%",goals 1037 vs 1023; minutes 751113 vs 745270,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2021/22,"goals +1.35%, minutes +1.34%",goals 1052 vs 1038; minutes 750662 vs 740740,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2021/22,"goals +0.54%, minutes +1.03%",goals 924 vs 919; minutes 605208 vs 599013,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2022/23,"goals +0.00%, minutes -0.03%",goals 924 vs 924; minutes 749595 vs 749824,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2022/23,"goals -0.10%, minutes +0.20%",goals 1029 vs 1030; minutes 749533 vs 748029,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2022/23,"goals +0.00%, minutes -0.03%",goals 1039 vs 1039; minutes 751489 vs 751715,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2022/23,"goals +0.00%, minutes -0.02%",goals 943 vs 943; minutes 751011 vs 751182,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2022/23,"goals +0.21%, minutes +0.82%",goals 948 vs 946; minutes 604509 vs 599611,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2023/24,"goals +0.00%, minutes -0.03%",goals 977 vs 977; minutes 749990 vs 750205,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2023/24,"goals -0.12%, minutes -0.04%",goals 804 vs 805; minutes 604164 vs 604381,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2023/24,"goals +0.00%, minutes -0.04%",goals 1197 vs 1197; minutes 750859 vs 751192,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2023/24,"goals -0.10%, minutes -0.04%",goals 968 vs 969; minutes 751143 vs 751435,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2023/24,"goals +0.00%, minutes -0.04%",goals 960 vs 960; minutes 604180 vs 604426,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt ES1 2024/25,"goals +0.00%, minutes -0.02%",goals 969 vs 969; minutes 750309 vs 750483,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt FR1 2024/25,"goals -0.11%, minutes +0.06%",goals 885 vs 886; minutes 603964 vs 603628,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt GB1 2024/25,"goals +0.00%, minutes -0.04%",goals 1082 vs 1082; minutes 750930 vs 751230,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt IT1 2024/25,"goals +0.00%, minutes -0.02%",goals 936 vs 936; minutes 750139 vs 750303,,2026-12-25T02:43:41Z
+emrey3lmaz v1,totals vs Transfermarkt L1 2024/25,"goals +0.00%, minutes -0.04%",goals 934 vs 934; minutes 604342 vs 604555,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,totals vs Transfermarkt ES1 2024/25,"goals +0.00%, minutes -0.02%",goals 969 vs 969; minutes 750309 vs 750483,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,totals vs Transfermarkt FR1 2024/25,"goals -0.11%, minutes +0.06%",goals 885 vs 886; minutes 603964 vs 603628,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,totals vs Transfermarkt GB1 2024/25,"goals +0.00%, minutes -0.04%",goals 1082 vs 1082; minutes 750930 vs 751230,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,totals vs Transfermarkt IT1 2024/25,"goals -0.32%, minutes -0.29%",goals 933 vs 936; minutes 748159 vs 750303,,2026-12-25T02:43:41Z
+hubertsidorowicz v43,totals vs Transfermarkt L1 2024/25,"goals +0.00%, minutes -0.04%",goals 934 vs 934; minutes 604342 vs 604555,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,totals vs Transfermarkt ES1 2025/26,"goals +0.00%, minutes -0.03%",goals 1001 vs 1001; minutes 750234 vs 750449,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,totals vs Transfermarkt FR1 2025/26,"goals +0.12%, minutes +0.31%",goals 838 vs 837; minutes 603179 vs 601294,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,totals vs Transfermarkt GB1 2025/26,"goals +0.00%, minutes -0.04%",goals 1005 vs 1005; minutes 750922 vs 751209,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,totals vs Transfermarkt IT1 2025/26,"goals +0.00%, minutes -0.02%",goals 900 vs 900; minutes 750639 vs 750807,,2026-12-25T02:43:41Z
+hubertsidorowicz v36,totals vs Transfermarkt L1 2025/26,"goals +0.00%, minutes -0.02%",goals 970 vs 970; minutes 604575 vs 604725,,2026-12-25T02:43:41Z
+chuongtrinh v3,totals vs Transfermarkt ES1 2025/26,"goals +0.00%, minutes -0.03%",goals 1001 vs 1001; minutes 750234 vs 750449,,2026-12-25T02:43:41Z
+chuongtrinh v3,totals vs Transfermarkt FR1 2025/26,"goals +0.12%, minutes -0.02%",goals 838 vs 837; minutes 601199 vs 601294,,2026-12-25T02:43:41Z
+chuongtrinh v3,totals vs Transfermarkt GB1 2025/26,"goals +0.00%, minutes -0.04%",goals 1005 vs 1005; minutes 750922 vs 751209,,2026-12-25T02:43:41Z
+chuongtrinh v3,totals vs Transfermarkt IT1 2025/26,"goals +0.00%, minutes -0.02%",goals 900 vs 900; minutes 750639 vs 750807,,2026-12-25T02:43:41Z
+chuongtrinh v3,totals vs Transfermarkt L1 2025/26,"goals +0.00%, minutes -0.02%",goals 970 vs 970; minutes 604575 vs 604725,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2017/18,"goal gap 30, 0 games under 1,800 player-minutes",380 games; scoreline goals 1024; appearance goals 994; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2018/19,"goal gap 32, 1 games under 1,800 player-minutes",380 games; scoreline goals 983; appearance goals 951; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2019/20,"goal gap 22, 0 games under 1,800 player-minutes",380 games; scoreline goals 942; appearance goals 920; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2020/21,"goal gap 91, 100 games under 1,800 player-minutes",380 games; scoreline goals 953; appearance goals 862; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2021/22,"goal gap 30, 8 games under 1,800 player-minutes",380 games; scoreline goals 951; appearance goals 921; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2022/23,"goal gap 31, 0 games under 1,800 player-minutes",380 games; scoreline goals 955; appearance goals 924; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2023/24,"goal gap 28, 0 games under 1,800 player-minutes",380 games; scoreline goals 1005; appearance goals 977; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2024/25,"goal gap 26, 0 games under 1,800 player-minutes",380 games; scoreline goals 995; appearance goals 969; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games ES1 2025/26,"goal gap 23, 0 games under 1,800 player-minutes",380 games; scoreline goals 1024; appearance goals 1001; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2017/18,"goal gap 35, 0 games under 1,800 player-minutes",380 games; scoreline goals 1033; appearance goals 998; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2018/19,"goal gap 26, 0 games under 1,800 player-minutes",380 games; scoreline goals 972; appearance goals 946; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2019/20,"goal gap 24, 0 games under 1,800 player-minutes",279 games; scoreline goals 704; appearance goals 680; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2020/21,"goal gap 26, 0 games under 1,800 player-minutes",380 games; scoreline goals 1049; appearance goals 1023; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2021/22,"goal gap 41, 9 games under 1,800 player-minutes",380 games; scoreline goals 1067; appearance goals 1026; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2022/23,"goal gap 37, 0 games under 1,800 player-minutes",380 games; scoreline goals 1067; appearance goals 1030; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2023/24,"goal gap 21, 0 games under 1,800 player-minutes",306 games; scoreline goals 826; appearance goals 805; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2024/25,"goal gap 25, 1 games under 1,800 player-minutes",306 games; scoreline goals 911; appearance goals 886; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games FR1 2025/26,"goal gap 26, 1 games under 1,800 player-minutes",306 games; scoreline goals 863; appearance goals 837; 1 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2017/18,"goal gap 30, 0 games under 1,800 player-minutes",380 games; scoreline goals 1018; appearance goals 988; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2018/19,"goal gap 33, 0 games under 1,800 player-minutes",380 games; scoreline goals 1072; appearance goals 1039; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2019/20,"goal gap 37, 0 games under 1,800 player-minutes",380 games; scoreline goals 1034; appearance goals 997; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2020/21,"goal gap 40, 0 games under 1,800 player-minutes",380 games; scoreline goals 1024; appearance goals 984; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2021/22,"goal gap 48, 0 games under 1,800 player-minutes",380 games; scoreline goals 1071; appearance goals 1023; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2022/23,"goal gap 45, 0 games under 1,800 player-minutes",380 games; scoreline goals 1084; appearance goals 1039; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2023/24,"goal gap 49, 0 games under 1,800 player-minutes",380 games; scoreline goals 1246; appearance goals 1197; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2024/25,"goal gap 33, 0 games under 1,800 player-minutes",380 games; scoreline goals 1115; appearance goals 1082; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games GB1 2025/26,"goal gap 40, 0 games under 1,800 player-minutes",380 games; scoreline goals 1045; appearance goals 1005; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2017/18,"goal gap 36, 0 games under 1,800 player-minutes",380 games; scoreline goals 1017; appearance goals 981; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2018/19,"goal gap 33, 0 games under 1,800 player-minutes",380 games; scoreline goals 1019; appearance goals 986; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2019/20,"goal gap 34, 0 games under 1,800 player-minutes",380 games; scoreline goals 1154; appearance goals 1120; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2020/21,"goal gap 37, 0 games under 1,800 player-minutes",380 games; scoreline goals 1163; appearance goals 1126; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2021/22,"goal gap 51, 11 games under 1,800 player-minutes",380 games; scoreline goals 1089; appearance goals 1038; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2022/23,"goal gap 31, 0 games under 1,800 player-minutes",380 games; scoreline goals 974; appearance goals 943; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2023/24,"goal gap 23, 0 games under 1,800 player-minutes",380 games; scoreline goals 992; appearance goals 969; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2024/25,"goal gap 37, 0 games under 1,800 player-minutes",380 games; scoreline goals 973; appearance goals 936; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games IT1 2025/26,"goal gap 22, 0 games under 1,800 player-minutes",380 games; scoreline goals 922; appearance goals 900; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2017/18,"goal gap 20, 0 games under 1,800 player-minutes",306 games; scoreline goals 855; appearance goals 835; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2018/19,"goal gap 19, 0 games under 1,800 player-minutes",306 games; scoreline goals 973; appearance goals 954; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2019/20,"goal gap 28, 0 games under 1,800 player-minutes",306 games; scoreline goals 982; appearance goals 954; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2020/21,"goal gap 31, 0 games under 1,800 player-minutes",306 games; scoreline goals 928; appearance goals 897; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2021/22,"goal gap 35, 3 games under 1,800 player-minutes",306 games; scoreline goals 954; appearance goals 919; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2022/23,"goal gap 25, 3 games under 1,800 player-minutes",306 games; scoreline goals 971; appearance goals 946; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2023/24,"goal gap 25, 1 games under 1,800 player-minutes",306 games; scoreline goals 985; appearance goals 960; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2024/25,"goal gap 25, 0 games under 1,800 player-minutes",306 games; scoreline goals 959; appearance goals 934; 0 games without appearances,,2026-12-25T02:43:41Z
+Transfermarkt (davidcariboo/player-scores v679),Transfermarkt games L1 2025/26,"goal gap 20, 0 games under 1,800 player-minutes",306 games; scoreline goals 990; appearance goals 970; 0 games without appearances,,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join Understat ES1,83.8% consistent,"611 rows, 570 with values, 24 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join Understat FR1,82.9% consistent,"561 rows, 524 with values, 20 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join Understat GB1,85.1% consistent,"551 rows, 534 with values, 28 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join Understat IT1,83.4% consistent,"609 rows, 578 with values, 46 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join Understat L1,88.2% consistent,"507 rows, 489 with values, 16 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join SofaScore ES1,87.7% consistent,"611 rows, 576 with values, 24 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join SofaScore FR1,86.5% consistent,"561 rows, 526 with values, 20 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join SofaScore GB1,88.4% consistent,"551 rows, 540 with values, 28 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join SofaScore IT1,87.5% consistent,"609 rows, 588 with values, 46 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh join SofaScore L1,91.5% consistent,"507 rows, 490 with values, 16 on players listed for 2+ clubs in the league",https://www.kaggle.com/datasets/chuongtrinh/top-5-league-individual-stats-season-20252026,2026-12-25T02:43:41Z
+chuongtrinh/top-5-league-individual-stats-season-20252026 v3,chuongtrinh Brentford and xG agreement,Spearman 0.982,"Brentford: 26 rows, 26 consistent for Understat, 25 for SofaScore. Understat xG vs SofaScore xG on 1494 rows consistent for both with at least 900 minutes: Spearman 0.982.",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklAtt3rd (all outfield),0.565,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Tkl (all outfield),0.38,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Recov (all outfield),-0.048,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int (all outfield),0.074,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Fls (all outfield),0.538,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int+Fls (all outfield),0.294,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklAtt3rd (all outfield),0.582,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Tkl (all outfield),-0.235,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Recov (all outfield),-0.606,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int (all outfield),-0.535,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Fls (all outfield),0.25,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int+Fls (all outfield),-0.341,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklAtt3rd (all outfield),0.486,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Tkl (all outfield),0.541,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Recov (all outfield),0.161,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int (all outfield),0.3,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Fls (all outfield),0.483,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int+Fls (all outfield),0.456,"n=1514, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklAtt3rd (DF),0.584,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Tkl (DF),0.749,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Recov (DF),-0.132,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int (DF),0.462,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Fls (DF),0.47,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int+Fls (DF),0.562,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklAtt3rd (DF),0.77,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Tkl (DF),0.462,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Recov (DF),-0.304,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int (DF),0.096,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Fls (DF),0.27,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int+Fls (DF),0.187,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklAtt3rd (DF),0.442,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Tkl (DF),0.746,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Recov (DF),0.043,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int (DF),0.559,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Fls (DF),0.404,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int+Fls (DF),0.611,"n=650, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklAtt3rd (FW),0.384,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Tkl (FW),0.59,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Recov (FW),0.351,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int (FW),0.502,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Fls (FW),0.439,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int+Fls (FW),0.618,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklAtt3rd (FW),0.224,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Tkl (FW),0.01,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Recov (FW),-0.227,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int (FW),-0.1,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Fls (FW),0.307,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int+Fls (FW),0.12,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklAtt3rd (FW),0.405,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Tkl (FW),0.604,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Recov (FW),0.387,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int (FW),0.528,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Fls (FW),0.351,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int+Fls (FW),0.574,"n=361, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklAtt3rd (MF),0.372,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Tkl (MF),0.577,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Recov (MF),0.143,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int (MF),0.391,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ Fls (MF),0.408,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman Press ~ TklW+Int+Fls (MF),0.486,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklAtt3rd (MF),0.48,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Tkl (MF),-0.233,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Recov (MF),-0.579,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int (MF),-0.423,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ Fls (MF),-0.071,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresAtt3rd ~ TklW+Int+Fls (MF),-0.333,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklAtt3rd (MF),0.32,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Tkl (MF),0.671,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Recov (MF),0.345,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int (MF),0.566,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ Fls (MF),0.311,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+vivovinco 2021/22 v3,spearman PresSucc ~ TklW+Int+Fls (MF),0.575,"n=503, players with >= 900 minutes",,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 1973/1974,partial,"1 matches, 2 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/278.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2004/2005,partial,"7 matches, 7 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/37.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2005/2006,partial,"17 matches, 17 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/38.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2006/2007,partial,"26 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/39.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2007/2008,partial,"27 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/40.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2008/2009,partial,"31 matches, 19 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/41.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2009/2010,partial,"35 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/21.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2010/2011,partial,"33 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/22.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2011/2012,partial,"37 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/23.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2012/2013,partial,"32 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/24.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2013/2014,partial,"31 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/25.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2014/2015,partial,"38 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/26.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2015/2016,complete,"380 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/27.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2016/2017,partial,"34 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/2.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2017/2018,partial,"36 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/1.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2018/2019,partial,"34 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/4.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2019/2020,partial,"33 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/42.json,2026-12-25T02:43:41Z
+StatsBomb open data,ES1 2020/2021,partial,"35 matches, 19 teams, 360: True",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/11/90.json,2026-12-25T02:43:41Z
+StatsBomb open data,FR1 2015/2016,complete,"377 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/7/27.json,2026-12-25T02:43:41Z
+StatsBomb open data,FR1 2021/2022,partial,"26 matches, 18 teams, 360: True",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/7/108.json,2026-12-25T02:43:41Z
+StatsBomb open data,FR1 2022/2023,partial,"32 matches, 20 teams, 360: True",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/7/235.json,2026-12-25T02:43:41Z
+StatsBomb open data,GB1 2003/2004,partial,"38 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/44.json,2026-12-25T02:43:41Z
+StatsBomb open data,GB1 2015/2016,complete,"380 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json,2026-12-25T02:43:41Z
+StatsBomb open data,IT1 1986/1987,partial,"1 matches, 2 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/12/86.json,2026-12-25T02:43:41Z
+StatsBomb open data,IT1 2015/2016,complete,"380 matches, 20 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/12/27.json,2026-12-25T02:43:41Z
+StatsBomb open data,L1 2015/2016,partial,"34 matches, 18 teams, 360: False",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/9/27.json,2026-12-25T02:43:41Z
+StatsBomb open data,L1 2023/2024,partial,"34 matches, 18 teams, 360: True",https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/9/281.json,2026-12-25T02:43:41Z
+Wyscout public dataset,figshare collection 4415000,200,12 articles; licences: not given by the API,https://api.figshare.com/v2/collections/4415000/articles,2026-12-25T02:44:05Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 dob filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 work_rate filled,0.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 player_traits filled,57.3%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 player_tags filled,10.4%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 power_stamina filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 mentality_aggression filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 mentality_interceptions filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 defending_marking_awareness filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+rovnez/fc-26-fifa-26-player-data v3,EA FC 26 defending_standing_tackle filled,100.0%,share of big-5 players with a value,https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data,2026-12-25T02:44:06Z
+justdhia/ea-sports-fc-26-player-ratings v1,EA FC 26 work rate columns,none,"justdhia v1: 16,228 players, 60 columns; work-rate columns: none; birthdate filled 100.0%; playStyles filled 45.2%; league names carry sponsors (for example LPF, MLS, EFL Championship, EFL League One, EFL League Two, Premier League, Serie A Enilive, 3. Liga).",https://www.kaggle.com/datasets/justdhia/ea-sports-fc-26-player-ratings,2026-12-25T02:44:06Z
+kenmutisya v1,other Kaggle dataset profile,xg|xa,1985 rows; seasons 2025/2026; leagues ES1|FR1|GB1|IT1|L1; min minutes 450; row URLs: fotmob.com 1985; scraped 2026-11-24 to 2026-11-24,,2026-12-25T02:44:06Z
+vivovinco 2022/23 v5,other Kaggle dataset profile,shots|progressive_passes|passing|tackles_interceptions|tackles_att_third|recoveries|birth_year,2689 rows; seasons 2022/23; leagues ES1|FR1|GB1|IT1|L1; max matches played 23 (season not finished when scraped),,2026-12-25T02:44:06Z
+sananmuzaffarov v2,other Kaggle dataset profile,none,"15603 rows; seasons 20/21|21/22|22/23|23/24|24/25; leagues ES1|FR1|GB1|IT1|L1; columns: Season, Injury, Days, Games missed, injury_from_parsed, injury_until_parsed, player_name, player_age, player_position, club, league",,2026-12-25T02:44:06Z

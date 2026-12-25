@@ -6,6 +6,8 @@ pandas==3.1.2
 numpy==2.4.6
 pyarrow==26.0.1
 kagglehub==1.0.3
+requests==2.34.2          # the Sprint 3 probes; also a kagglehub dependency
+scipy==1.17.1             # pandas needs it for corr(method="spearman") in 07
 
 # plots
 matplotlib==3.11.2

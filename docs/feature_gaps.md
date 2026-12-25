@@ -26,10 +26,15 @@ Over 50,799 player-seasons (2019–2025).
 | `career_national_minutes` | rows with any national-team minutes | 801 | 1.60 |
 | `club_ppg` | rows whose season club is in a computed league table | 48,947 | 96.40 |
 
-## What is known about second sources (2026-12-23)
+## Second sources (Story 3.1, 2026-12-24)
 
-- **FBref** removed all Opta advanced data (xG, progressive passes and the other advanced tables) on 2026-01-20. Basic stats remain.
-- **statz.ai** answered an automated request with HTTP 403, and its robots.txt disallows `/api/`.
-- **Understat** is down (product owner).
+Story 3.1 compared the candidates. The comparison and the recommendation are in `docs/second_source.md`, and the probe results are in `docs/second_source_evidence.md`. In short:
 
-Story 3.1 (a spike) checks what is reachable and allowed, and the product owner picks the source.
+- **FBref** deleted its Opta advanced data on 2026-01-20 and answers automated requests with HTTP 403. FBref season tables on Kaggle still cover the big 5 from 2017/18: xG, xA, passing, tackles by third, interceptions and recoveries up to 2024/25 and the first half of 2025/26, and basic stats after that.
+- **Full-season 2025/26 xG and xA** exist only as Understat and SofaScore columns that one Kaggle uploader (`chuongtrinh`) joined onto FBref rows by name. 83 to 92% of rows agree with FBref on goals and minutes; the others (players with two clubs in one league, and players who changed league) are wrong as uploaded.
+- **Pressures** exist only up to 2021/22. Later seasons need a stand-in, validated on 2021/22.
+- **Shot-level data** (StatsBomb, Wyscout) exists only for 2015/16 and 2017/18.
+- **statz.ai** and **FotMob** disallow their `/api/` paths in robots.txt, and **Understat** serves a maintenance page.
+- **Our own data:** Transfermarkt's La Liga 2020/21 appearances are incomplete (100 of 380 games under 1,800 player-minutes). Proposed story P3 in `docs/backlog.md`.
+
+The product owner picks the source.

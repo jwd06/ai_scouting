@@ -152,7 +152,7 @@ A story is done only when:
 
 **Why:** Transfermarkt has no event or tracking stats (see `docs/feature_gaps.md`). Tactical fit and the brief's example request depend on them.
 
-**Known risks (as of 2026-12-23):** FBref removed its Opta advanced data (xG, progressive passes) on 2026-01-20. statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/`. Understat is down. The spike may find no source with pressing data. If it doesn't find one, the product owner decides whether to change the scope.
+**Known risks (as of 2026-12-23):** FBref removed its Opta advanced data (xG, progressive passes) on 2026-01-20. statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/` (Story 3.1: its robots.txt answers 200 and disallows `/api/`, and its terms page answers 403). Understat is down. The spike may find no source with pressing data. If it doesn't find one, the product owner decides whether to change the scope.
 
 **User stories:**
 
@@ -187,6 +187,8 @@ A story is done only when:
    - Shrink them with the Story 2.3 empirical-Bayes method.
    - Rank them as percentiles within position group.
    - Add them to the feature dictionary.
+
+**Status:** In progress. Story 3.1 (the spike) is in review and waiting for the product owner's decisions. See `docs/sprints/sprint-3.md` and `docs/second_source.md`.
 
 **Deliverables:** Source comparison (`docs/second_source.md`), ingestion notebook, cleaned Parquet, quality report and dictionary for the new source, player-matching notebook and match report, xG model notebook (if 3.4 goes ahead), updated `player_season_features` and feature dictionary, and tests for each step.
 

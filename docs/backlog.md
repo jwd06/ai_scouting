@@ -92,7 +92,7 @@ what it can't support, so that tactical fit isn't built on invented numbers.
 
 ---
 
-## Sprint 3 — Second data source (Ready)
+## Sprint 3 — Second data source (In progress)
 
 Product owner decision: the second source goes in Sprint 3, not Sprint 2.
 
@@ -103,11 +103,15 @@ owner can pick a source we are allowed to use and that we can reach reliably.
 
 - What is known so far (2026-12-23):
   - FBref removed all Opta advanced data (xG, progressive passes) on 2026-01-20.
-  - statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/`.
+  - statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/`. (Story 3.1 found that
+    statz.ai's robots.txt answers 200 and disallows `/api/`, so the API was never requested. Its terms page answers 403.)
   - Understat is down.
 - Each candidate is checked for: the stats it has, the leagues and seasons it covers, whether it has shot-level data (for an own xG model), terms of use, and how it can be accessed.
 - Candidates: FBref basic stats, statz.ai, StatsBomb open data (to train an xG model), and others.
 - The output is a comparison table and a recommendation. The product owner decides.
+- Scope set by the product owner (2026-12-24): only free and open data and Kaggle datasets (no API keys, nothing paid); the big-5 leagues, 2019/20 to 2025/26, Brentford 2025/26 included.
+- **Status: in review (2026-12-24).** The comparison and recommendation are in `docs/second_source.md`, and the evidence is in `docs/second_source_evidence.md`. The decisions it asks for affect 3.2–3.5. Until then, 3.2–3.5 wait.
+- Revised on 2026-12-24 after a cross-check: six Kaggle datasets that had been downloaded but not written up were assessed (`emrey3lmaz` and `chuongtrinh` change the recommendation), robots.txt is now read the RFC 9309 way (FotMob's `/api/` is disallowed), and the hand-computed checks now run in the notebook.
 
 ### 3.2 Ingest the second source — Must
 
@@ -119,7 +123,7 @@ no dropped rows, flags), so that it can be trusted like the Transfermarkt data.
 As an analyst, I want each player in the new source matched to a Transfermarkt `player_id`, so that its stats join the
 feature table.
 
-- Matching uses name, birth date, club and season.
+- Matching uses name, birth date, club and season. (The recommended FBref tables have a birth **year** only, so Story 3.1 proposes name, birth year, club, league and season. This waits for the product owner.)
 - Every match has a confidence score, and there is a manual-review list for weak matches.
 - The match rate is reported per league.
 
@@ -144,6 +148,7 @@ request can be scored.
 |---|---|---|---|
 | P1 | As a recruitment analyst, I want players in the 17 leagues added in 2024/25 (Austria, Switzerland, Brazil, Argentina, MLS, Saudi Arabia, Poland, Czechia and others) in the feature table, so that the shortlist can include them. Rebuild their appearances from `game_lineups` and `game_events` (minutes from substitutions, goals, assists and cards from events). | Should | Found in Sprint 2: these leagues have games and lineups but **no appearance rows**, so their players are missing. See `docs/feature_gaps.md`. |
 | P2 | As a sporting director, I want per-90 rates adjusted for league strength, so that 15 goals in the Eredivisie aren't valued like 15 in the Premier League. | Could | Percentiles within the league (`*_pct_league`) are the only adjustment now. |
+| P3 | As an analyst, I want the La Liga 2020/21 games with missing Transfermarkt appearances flagged (or repaired from a second source), so that those players' per-90 rates aren't understated. | Should | Found in Story 3.1: Transfermarkt La Liga 2020/21 appearances add up to 862 goals against 953 from the scorelines (a gap of 91; other big-5 league-seasons have 19 to 51, about their own goals), and 100 of the 380 games have fewer than 1,800 player-minutes (no other league-season has more than 11). Both FBref tables have 923 goals and about 4.8% more minutes, so about 61 goals and 34,482 minutes are missing. See `docs/second_source.md`. |
 
 ### Later stories, from the project brief (to be refined and prioritised)
 
