@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration) and 2 (data cleaning and feature engineering) are complete. Sprint 3 (second data source) has started: the Story 3.1 spike is in review, and the comparison is in `docs/second_source.md`.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`.
 
 ## Data
 
@@ -10,7 +10,9 @@ The data is [davidcariboo/player-scores](https://www.kaggle.com/datasets/davidca
 
 - Raw CSVs: `data/679/` (gitignored). You can download them with `kagglehub.dataset_download("davidcariboo/player-scores")`.
 - Cleaned tables: `data/clean/679/*.parquet` plus `manifest.json` (gitignored). They're built by `notebooks/05_ingestion.ipynb`.
-- Player-season features: `data/clean/679/player_season_features.parquet` (gitignored). It's built by `notebooks/06_player_features.ipynb` from the cleaned tables.
+- Player-season features: `data/clean/679/player_season_features.parquet` (gitignored). It's built by `notebooks/06_player_features.ipynb` from the cleaned tables, and `notebooks/11_second_source_features.ipynb` adds the Sprint 3 `fb_*` columns.
+
+**Second source (Sprint 3).** FBref-derived Kaggle tables at pinned versions (`emrey3lmaz` v1, `hubertsidorowicz` 2024 v43, 2025 v25 and v36, `chuongtrinh` v3, `vivovinco` v3), downloaded anonymously with kagglehub into `~/.cache/kagglehub/`. Cleaned tables: `data/clean/second_source/*.parquet` (gitignored). The data comes from FBref (Opta and StatsBomb), Understat and SofaScore through those uploaders: **non-commercial use only, and don't redistribute it**. That's why none of it is committed.
 
 ## Setup
 
@@ -26,7 +28,7 @@ python3.11 -m venv .venv
 `.github/workflows/ci.yml` runs on every push to any branch (merges into `main` included), every pull request, merge-queue checks, and on demand from the Actions tab. It:
 
 1. installs `requirements.txt` on Python 3.11 and checks that every notebook is valid;
-2. downloads dataset version 679 with kagglehub. The download happens once, and later runs restore it from the Actions cache;
+2. downloads dataset version 679 with kagglehub, and `08_second_source_ingestion` downloads the six pinned second-source datasets. Each download happens once, and later runs restore it from the Actions cache. (The Sprint 3 steps have not yet run on GitHub Actions.);
 3. runs the same notebook sequence as below. Any failing cell or test fails the build;
 4. uploads the executed notebooks and the regenerated `docs/` as the `executed-notebooks` artifact, so you can read a failure's traceback.
 
@@ -44,19 +46,26 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `ingestion.ipynb` | 5 | cleaning steps, Parquet output, `load_clean` |
 | `features.ipynb` | Sprint 2 | player-season totals, per-90 rates, shrinkage, age and experience, positions and percentiles, on-pitch goals, `load_features` |
 | `source_probe.ipynb` | 3.1 | second-source probes: robots.txt (read the RFC 9309 way) and reachability, stat coverage, StatsBomb and Kaggle profiles and version histories, totals compared with Transfermarkt, Transfermarkt's game-by-game gaps, checks of stats joined from another provider, pressing stand-in correlations |
+| `second_source.ipynb` | 3.2 | reading and cleaning the six FBref-derived tables (decimal commas, sanity rules, duplicate flags), the combined `fbref_season` table, joins between dataset versions, `load_ss` |
+| `player_matching.ipynb` | 3.3 | FBref rows to Transfermarkt `player_id`: name similarity, birth year, minutes, club crosswalk, confidence and bands, review list, `load_matches` |
+| `xg_estimate.ipynb` | 3.4 | season-level npxG models (baseline, Poisson GLM, XGBoost), metrics, calibration, Understat scale, `load_xg_estimates` |
+| `second_source_features.ipynb` | 3.5 | matched FBref stats per player-season, joined to the feature table: per 90, shrunk, percentiles, pressing-stand-in validation |
 
-Each one has a run notebook (`01_` … `07_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_07_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `11_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_11_`) that runs pytest with ipytest.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
-          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features test_07_second_source_spike; do
+          08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features \
+          test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
+          test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
+          test_11_second_source_features; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
 
-`05_ingestion.ipynb` cleans all 12 tables in about 10 seconds, and `06_player_features.ipynb` builds the feature table in about 5. A test notebook stops the run if any of its tests fail.
+`05_ingestion.ipynb` cleans all 12 tables in about 10 seconds, and `06_player_features.ipynb` builds the feature table in about 5. The Sprint 3 notebooks take about 35 seconds together (`09` about 25) once the Kaggle files are cached; `08` downloads them the first time. Keep the order: `11` must run after `06`, because `06` rewrites the feature table without the `fb_*` columns. A test notebook stops the run if any of its tests fail.
 
 The Sprint 3 spike uses the network (robots.txt, Kaggle's public API, StatsBomb's GitHub files, pinned Kaggle datasets), so it is run by hand and not in CI. Its tests run offline:
 
@@ -100,7 +109,9 @@ One row per player per season, 2019/20 to 2025/26. Every column is described in 
 - **Position**: `position_group`, `role`, `lineup_position`, and percentiles `*_pct` (within position and season) and `*_pct_league` (also within the league).
 - **Involvement and team context**: `start_rate_*`, `minutes_share`, `onpitch_gf/ga/gd_p90`, `club_ppg`, `club_league_rank`.
 
-The dataset has no xG, passing, defending or pressing data. 17 leagues added in 2024/25 have no appearance rows, so their players are missing. See `docs/feature_gaps.md`.
+- **Second source (Sprint 3), big-5 leagues only**: `fb_*` columns. `fb_minutes`, `fb_match_confidence`, `fb_reliable` (≥ 900 FBref minutes); for shooting, xG, xAG, defending, passing and `fb_pressing_standin`: totals, `_p90`, shrunk `_p90_adj` and `_p90_adj_pct`. `fb_xg_source` says whether xG is FBref Opta, Understat (2025/26) or the Story 3.4 estimate. 2025/26 advanced stats cover the first half of the season (`fb_adv_minutes`).
+
+`fb_pressing_standin` is **defensive activity (tackles won + interceptions + fouls), a stand-in for pressing**, not a pressure count. Its Spearman ρ with real pressures in 2021/22 is 0.49 to 0.62 by position (`docs/pressing_validation.csv`). Transfermarkt itself has no xG, passing, defending or pressing data, so players outside the big 5 have none of these. 17 leagues added in 2024/25 have no appearance rows, so their players are missing. See `docs/feature_gaps.md`.
 
 ## Documentation
 
@@ -111,10 +122,14 @@ The dataset has no xG, passing, defending or pressing data. 17 leagues added in 
 | `docs/table_relationships.md` | keys, foreign keys, integrity, join recipes (Story 3) |
 | `docs/data_dictionary.md` | the meaning, unit and caveats of every raw field (Story 4) |
 | `docs/cleaning_report.md`, `cleaning_log.csv`, `clean_schema.csv` | what cleaning changed, and the schema of the cleaned tables (Story 5) |
-| `docs/feature_dictionary.md`, `feature_dictionary.csv` | every column of the player-season feature table (Sprint 2) |
+| `docs/feature_dictionary.md`, `feature_dictionary.csv` | every column of the player-season feature table (Sprints 2 and 3) |
 | `docs/features_report.md`, `shrinkage_priors.csv` | league coverage, where every appearance went, reconciliation, priors, position and on-pitch coverage (Sprint 2) |
 | `docs/feature_gaps.md` | what the brief needs that the dataset can't give, and the stand-ins (Sprint 2) |
 | `docs/second_source.md` | the second-source comparison, the recommendation and the decisions for the product owner (Story 3.1) |
 | `docs/second_source_evidence.md`, `second_source_evidence.csv` | every probe behind that comparison, with its URL and time (Story 3.1) |
+| `docs/second_source_quality_report.md`, `second_source_dictionary.md`, `second_source_cleaning_log.csv` | the second source's row counts, reconciliation, flags, coverage, and the meaning of every column (Story 3.2) |
+| `docs/player_matching_report.md`, `player_match_review.csv`, `club_crosswalk.csv` | match rates per league and season, checks, the manual-review list, FBref-to-Transfermarkt clubs (Story 3.3). `player_match_review.csv` stays local (gitignored, because the FBref licence allows no redistribution); `09_player_matching` rebuilds it |
+| `docs/xg_estimate_report.md`, `figures/xg_calibration.png` | the xG models compared on held-out seasons, calibration, what the estimate fills (Story 3.4) |
+| `docs/shrinkage_priors_second_source.csv`, `pressing_validation.csv` | the Sprint 3 priors, and the pressing stand-in's validation (Story 3.5) |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

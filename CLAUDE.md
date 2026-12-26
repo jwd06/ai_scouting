@@ -146,7 +146,7 @@ A story is done only when:
 
 **Status:** Done. 6 of 6 stories finished, 53 new tests pass (177 in total). See `docs/sprints/sprint-2.md`.
 
-### Sprint 3 — Second data source (planned)
+### Sprint 3 — Second data source
 
 **Sprint goal:** Add the stats the Transfermarkt dataset lacks (xG, xA, passing, defending, pressing), join them to `player_season_features`, and trust them as much as the existing data, so that a request like "presses well" can be scored.
 
@@ -188,7 +188,7 @@ A story is done only when:
    - Rank them as percentiles within position group.
    - Add them to the feature dictionary.
 
-**Status:** In progress. Story 3.1 (the spike) is in review and waiting for the product owner's decisions. See `docs/sprints/sprint-3.md` and `docs/second_source.md`.
+**Status:** Done (2026-12-25). The product owner decided D1 to D5 (FBref-derived Kaggle tables; Understat xG for 2025/26 where it agrees with FBref; defensive activity as a labelled pressing stand-in; a season-level xG estimate; P3 as a Should). 5 of 5 stories finished, 63 new tests pass (277 in total). Approved by the product owner at the sprint review. See `docs/sprints/sprint-3.md`.
 
 **Deliverables:** Source comparison (`docs/second_source.md`), ingestion notebook, cleaned Parquet, quality report and dictionary for the new source, player-matching notebook and match report, xG model notebook (if 3.4 goes ahead), updated `player_season_features` and feature dictionary, and tests for each step.
 

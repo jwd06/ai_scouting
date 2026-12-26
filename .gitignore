@@ -3,3 +3,6 @@
 data/679/
 data/clean/
 data/second_source/
+# FBref-derived rows (names, birth years, minutes, goals): the source licences allow no redistribution.
+# Rebuilt locally by notebooks/09_player_matching.ipynb (product owner, 2026-12-25).
+docs/player_match_review.csv

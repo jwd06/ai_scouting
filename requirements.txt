@@ -9,6 +9,10 @@ kagglehub==1.0.3
 requests==2.34.2          # the Sprint 3 probes; also a kagglehub dependency
 scipy==1.17.1             # pandas needs it for corr(method="spearman") in 07
 
+# models (Sprint 3 · Story 3.4: season-level xG estimate)
+scikit-learn==1.9.1
+xgboost==3.2.0
+
 # plots
 matplotlib==3.11.2
 seaborn==0.13.2

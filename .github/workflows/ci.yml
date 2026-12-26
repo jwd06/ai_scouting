@@ -79,6 +79,19 @@ jobs:
           echo "Found $count CSV files"
           test "$count" -eq 12
 
+      # Sprint 3: the FBref-derived Kaggle tables (decision D1, D2), at the pinned versions in
+      # notebooks/second_source.ipynb. 08_second_source_ingestion downloads them with kagglehub
+      # (public datasets, no login) the first time; later runs restore them from this cache.
+      - name: Restore the cached second-source datasets
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kagglehub/datasets/emrey3lmaz
+            ~/.cache/kagglehub/datasets/hubertsidorowicz
+            ~/.cache/kagglehub/datasets/chuongtrinh
+            ~/.cache/kagglehub/datasets/vivovinco
+          key: kaggle-second-source-em1-hub43-hub25-hub36-ct3-viv3
+
       # Same order as the README: the run notebooks write docs/ and data/clean/,
       # then the test notebooks check them. Each test notebook ends with
       # `assert ipytest.run() == 0`, so a failing test fails this step.
@@ -89,7 +102,10 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/executed"
           for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
-                    test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features test_07_second_source_spike; do
+                    08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features \
+                    test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
+                    test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
+                    test_11_second_source_features; do
             echo "::group::$nb"
             start=$(date +%s)
             jupyter nbconvert --to notebook --execute --allow-errors "notebooks/$nb.ipynb" --output-dir "$out"
