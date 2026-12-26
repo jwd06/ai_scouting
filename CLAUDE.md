@@ -201,3 +201,54 @@ A story is done only when:
 - Brentford's 2025/26 squad has the new stats where the source covers them.
 - The tests pass.
 - No statistic comes from an LLM.
+
+
+### Sprint 4 — Club squad needs analysis
+
+**Sprint goal:** Given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score calculated in Python and the evidence behind it.
+
+**Why:** Squad need is the first of the four core dimensions. A shortlist only means something once we know what the club lacks.
+
+**Scope:** The 20 Premier League clubs of 2025/26, on dataset version 679 (squads as of early July 2026). Earlier seasons are used for the backtest only.
+
+**User stories:**
+
+- **4.1 Squad snapshot (Must):** As a recruitment analyst, I want each club's current squad with role, age, contract end, market value and last season's minutes, including signings, exits and loan returns, so that needs are judged on the players the club actually has.
+- **4.2 Depth, dependency and succession (Must):** As a sporting director, I want to see how many proven players cover each role, how much we rely on one player, and who is ageing or near the end of a contract, so that I can act before a gap opens.
+- **4.3 Quality against peers (Must):** As an analyst, I want each role's output compared with the same role at other Premier League clubs, especially those just above in the table, so that a weak position is measured and not guessed.
+- **4.4 Ranked needs (Must):** As a sporting director, I want needs ranked by score, each with a type (starter upgrade, depth or succession), reasons and a target profile (role, age band, key stats), so that I know what to buy first and what kind of player to look for.
+- **4.5 Backtest (Should):** As an analyst, I want the needs flagged at the end of past seasons compared with the roles clubs then signed, so that I know whether the ranking is better than a simple baseline.
+- **4.6 Thin shortlist (Should):** As a recruitment analyst, I want a need turned into a basic top 10 (need → filter → score → shortlist), so that the whole flow can be demonstrated early. This is a first version of backlog story L2. It takes structured filters, not natural language.
+
+**Plan:**
+
+1. **Snapshot (4.1).** Build one row per club and player from `players`, `transfers` and `player_season_features`. Flag missing contract dates and players with no minutes in our data.
+2. **Role analysis (4.2, 4.3).** Agree on a role list, then compute depth, dependency, succession and peer comparison per club and role. Count depth by meaningful minutes, not by names on a list.
+3. **Needs score (4.4).** Combine the parts with documented weights kept in one settings cell. **Stop for the product owner to confirm the weights** before the backtest.
+4. **Backtest (4.5).** Use only what was known at the end of each past season. Do not tune the weights on the seasons used for the final result.
+5. **Shortlist (4.6).** Filter by role, age and market value, then rank on existing features.
+
+**Deliverables:** Squad analysis module and build notebook, squad snapshot and club needs tables (Parquet), positional needs report (`docs/squad_needs_report.md`), backtest report (if 4.5 goes ahead), shortlist demo (if 4.6 goes ahead), documentation for every new column, tests for each step, and `docs/sprints/sprint-4.md`.
+
+**Acceptance criteria:**
+
+- All 20 clubs return 3 to 5 ranked needs. An unknown club name gives a clear error.
+- Every need has a type, reasons and a target profile, and its score can be traced to its components.
+- Every squad player is included or listed with a reason for exclusion. Missing data is flagged, never filled with a guess.
+- A Brentford demo is shown and checked against the squad.
+- Every report states the date of its data.
+- The backtest has no future leakage and is reported against a baseline, whatever the result.
+- The tests pass.
+- No score or statistic comes from an LLM.
+
+**Known risks:**
+
+- The data stops in early July 2026, so most of that summer's transfer window is missing.
+- Some players have no contract end date, so their succession risk is incomplete.
+- There is no injury or wage data.
+- Players from leagues without appearance data have no minutes, so new signings may look unproven.
+- Clubs do not always buy what they need, so the backtest is a sanity check, not proof.
+
+**Out of scope:** Full tactical fit (L4), performance projection (L5), budget and affordability (L6), natural-language requests (L1) and the Streamlit app (L8).
+
+**Status:** Planned. Not started; waiting for the product owner's approval.
