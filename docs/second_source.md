@@ -224,3 +224,15 @@ What this means:
 5. **New story P3 (proposed):** Transfermarkt's La Liga 2020/21 appearances are incomplete (100 of 380 games; about 61
    goals and 4.8% of minutes missing against FBref). Add the story to flag or repair the affected games in
    `player_season_features`. It is already in the backlog's proposed table.
+
+## Product owner's decisions (2026-12-25)
+
+1. **Source:** approved. The FBref-derived Kaggle tables are the second source (`emrey3lmaz` v1, `hubertsidorowicz`,
+   and `vivovinco` 2021/22 for validation). The provenance risk is accepted on the terms above.
+2. **2025/26 xG and xA:** use `chuongtrinh`'s Understat columns on the rows that agree with FBref only.
+3. **Pressing:** accept defensive activity as a stand-in, labelled as such and validated against the 2021/22 pressures.
+4. **Story 3.4:** (a), a season-level xG estimate from shots.
+5. **Story P3:** added to the backlog as a medium-priority (Should) data-quality story.
+
+Story 3.3 matches on birth year, as recommended, because the approved tables have no full birth date. The stories that
+implement these decisions are 3.2 to 3.5 in `docs/backlog.md`, and the results are in `docs/sprints/sprint-3.md`.

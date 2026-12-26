@@ -1,7 +1,8 @@
 # Sprint 3 — Second data source
 
-**Status:** in progress. Story 3.1 (the spike) is in review and waiting for the product owner's decisions. Stories 3.2–3.5
-wait for those decisions.
+**Status:** Done (2026-12-25). All five stories are built and tested. The product owner decided D1 to D5 on
+2026-12-25, and Stories 3.2 to 3.5 were built on them. The product owner approved the sprint at the review (see
+"Product owner's sprint review" at the end).
 
 **Sprint goal:** add the stats the Transfermarkt dataset lacks (xG, xA, passing, defending, pressing), join them to
 `player_season_features`, and trust them as much as the existing data, so that a request like "presses well" can be scored.
@@ -17,11 +18,11 @@ wait for those decisions.
 
 | # | Story | Priority | Status |
 |---|---|---|---|
-| 3.1 | Spike: choose a second data source | Must | In review |
-| 3.2 | Ingest the second source | Must | Waiting for the 3.1 decision |
-| 3.3 | Match its players to Transfermarkt | Must | Waiting for the 3.1 decision |
-| 3.4 | Own xG and xA model | Should | Waiting for the 3.1 decision (a change of scope is proposed) |
-| 3.5 | Defending and pressing features | Should | Waiting for the 3.1 decision |
+| 3.1 | Spike: choose a second data source | Must | Done (decisions D1 to D5, 2026-12-25) |
+| 3.2 | Ingest the second source | Must | Done |
+| 3.3 | Match its players to Transfermarkt | Must | Done |
+| 3.4 | Season-level xG estimate (changed by D4) | Should | Done |
+| 3.5 | Defending and pressing features | Should | Done |
 
 The full stories and acceptance criteria are in `docs/backlog.md`.
 
@@ -169,9 +170,10 @@ change: `53 passed`). That makes **214 tests** in total. `test_07` is in CI, bec
   minutes would pass it.
 - `robots_allows` doesn't decode percent-encoded paths before matching. None of the probed URLs needs it.
 
-## Sprint 3 review (Story 3.1)
+## Spike review (Story 3.1)
 
-To be completed after the product owner's decision. The decisions needed are listed at the end of `docs/second_source.md`.
+Written before the product owner's decision, which came on 2026-12-25 (see below). The review of the whole sprint is in
+"Sprint 3 review" at the end.
 
 **Doc inconsistencies fixed in the revision**
 
@@ -212,3 +214,186 @@ To be completed after the product owner's decision. The decisions needed are lis
     redistribution only.
   - **Risk (joined data):** `chuongtrinh`'s join is the uploader's, not ours. If its rows are used, Story 3.3 should
     match them to Transfermarkt independently and check them again.
+
+## Product owner's decisions (2026-12-25)
+
+| # | Decision |
+|---|---|
+| D1 | Use the FBref-derived Kaggle tables. Non-commercial use, no redistribution, sources credited. |
+| D2 | Use `chuongtrinh`'s Understat xG and xA for 2025/26, only on rows that agree with FBref. |
+| D3 | Accept defensive activity as a stand-in for pressing, labelled and validated against the 2021/22 pressures. |
+| D4 | Story 3.4 becomes a season-level xG estimate from shots. |
+| D5 | P3 goes on the backlog as a **Should** (medium-priority data quality). |
+
+From D1: Story 3.3 matches on birth year, not birth date.
+
+## Story 3.2: ingest
+
+**Built:** `second_source.ipynb` (module), `08_second_source_ingestion.ipynb` (run, about 3 s once the Kaggle files are
+cached), `test_08_second_source_ingestion.ipynb` (22 tests).
+
+- Six tables at pinned versions: `emrey3lmaz` v1 (2017/18 to 2023/24), `hubertsidorowicz` 2024 v43 (2024/25), 2025 v36
+  (2025/26 full season, basic stats), 2025 v25 (2025/26 first half, advanced stats), `chuongtrinh` v3 (Understat and
+  SofaScore columns), `vivovinco` 2021/22 v3 (validation only).
+- **No row dropped** in any table; raw and clean totals of minutes, goals and shots are equal. Each table is one Parquet
+  under `data/clean/second_source/` (gitignored, licence) with `manifest.json`.
+- `emrey3lmaz` uses decimal commas (`6,1` xG). The spike's `to_number` would have misread them; `parse_number` reads them,
+  and a check against `90s` shows 0 mismatches.
+- Flags: 511 duplicate-key rows in `emrey3lmaz` (one player, Emanuele Torrasi, Milan 2017/18, repeated 512 times), kept
+  and excluded from the combined table; 2 sanity-rule breaks (1 TklW > Tkl, 1 birth year out of range).
+- Combined table `fbref_season`: 25,257 rows (one per player, club, big-5 league and season), with the source row of
+  each value. `xg_source`: FBref Opta 2017/18 to 2024/25; in 2025/26 Understat on 2,401 rows that pass
+  `joined_provider_check`, none on 438. Advanced stats in 2025/26: first half (v25) on 2,425 rows, none on 414.
+- Joining two versions needed a club crosswalk (`Nott'ham Forest` / `Nottingham Forest`) and a name pass (`Thiago` /
+  `Igor Thiago`): v36 ↔ v25 paired 2,425 rows, 8 left unpaired.
+
+## Story 3.3: player matching
+
+**Built:** `player_matching.ipynb`, `09_player_matching.ipynb` (about 25 s), `test_09_player_matching.ipynb` (13 tests).
+
+- Confidence = 0.40 name + 0.20 birth year + 0.25 league minutes at the club + 0.15 club (crosswalk learned from
+  anchors in the data: 161 of 161 FBref clubs mapped). High ≥ 0.85, medium ≥ 0.70 (accepted, listed for review), weak
+  (not accepted). A one-to-one assignment per league-season, then a fallback for players without a league stint.
+- **25,004 of 25,257 rows accepted (99.00%), 99.71% of the minutes.**
+
+  | League | Rows | Match rate | Minutes matched |
+  |---|---|---|---|
+  | ES1 | 5,303 | 98.21% | 99.40% |
+  | FR1 | 5,104 | 99.04% | 99.80% |
+  | GB1 | 4,911 | 99.33% | 99.71% |
+  | IT1 | 5,434 | 98.97% | 99.80% |
+  | L1 | 4,505 | 99.56% | 99.91% |
+
+- Checks that don't use the score: goals agree on 99.84% of accepted league-stint pairs (medium band 98.73%); 99.54%
+  to 100% of the Transfermarkt stints with ≥ 900 minutes found an FBref row.
+- Manual-review list: `docs/player_match_review.csv`, 561 rows (308 medium, 209 weak, 44 none). The 44 are players
+  Transfermarkt lists under very different names, or not at all (Chicharito, Mathias "Zanka" Jørgensen).
+- Brentford 2025/26: 26 of 26 FBref rows accepted.
+
+## Story 3.4: season-level xG estimate (D4)
+
+**Built:** `xg_estimate.ipynb`, `10_xg_estimate.ipynb` (about 3 s), `test_10_xg_estimate.ipynb` (13 tests). Report:
+`docs/xg_estimate_report.md`, calibration plot `docs/figures/xg_calibration.png`.
+
+- Target: npxG (penalties are added back at the training average, 0.792 per attempt). Inputs: shots, shots on target,
+  minutes, position and league, which exist in every season. Trained 2017/18 to 2022/23, chosen on 2023/24, tested on
+  2024/25 and on the first half of 2025/26 (v25, Opta xG), which were never used for choosing.
+
+  | Model | MAE 2024/25 | R² 2024/25 | MAE 2025/26 H1 | R² 2025/26 H1 |
+  |---|---|---|---|---|
+  | Baseline (npxG per shot by position) | 0.494 | 0.847 | 0.323 | 0.815 |
+  | Poisson GLM | 0.456 | 0.876 | 0.302 | 0.838 |
+  | **XGBoost, Poisson (chosen, 348 trees)** | **0.449** | **0.880** | **0.298** | **0.840** |
+
+- Calibrated by decile on both test sets: the top decile is 7.71 predicted vs 7.84 actual (2024/25); totals are within 2%
+  to 4%.
+- Refitted on 2017/18 to 2024/25, applied to the 2025/26 rows and the 3 earlier rows without xG. Understat's npxG per shot
+  is higher than Opta's, so the 2025/26 values are rescaled by a factor computed on the 2,401 rows that have both
+  (**×1.149**); against Understat the rescaled estimate has Spearman 0.96 and MAE 0.54.
+- **441 rows use the estimate** (438 in 2025/26, 3 in 2017/18); each records `xg_source = 'estimate'`.
+- No xA estimate: the rows that would need it have no key passes.
+
+## Story 3.5: defending and pressing features
+
+**Built:** `second_source_features.ipynb`, `11_second_source_features.ipynb` (about 4 s),
+`test_11_second_source_features.ipynb` (15 tests). The Sprint 3 column descriptions are in `features.ipynb`
+(`FB_RATE_STATS`, `FB_FEATURE_DEFINITIONS`), so the feature dictionary covers every column.
+
+- 91 `fb_*` columns added to `player_season_features` (50,799 rows, unchanged; the Sprint 2 columns are identical, which
+  the notebook asserts). 18,589 player-seasons have FBref stats.
+- For 20 stats: total, per 90, shrunk per 90 (Story 2.3 prior per position group, `docs/shrinkage_priors_second_source.csv`)
+  and a percentile within position group and season among players with ≥ 900 of the stat's minutes (no percentile for
+  fouls). Each stat group uses its own minutes: `fb_minutes` (basic, xG), `fb_adv_minutes` (advanced; first half of
+  2025/26 only), `fb_xag_minutes`.
+- Coverage: in every big-5 league-season, 99.1% to 100% of the players with ≥ 900 Transfermarkt league minutes have FBref
+  stats, and all of those have xG.
+- **Pressing stand-in (D3):** `fb_pressing_standin` = tackles won + interceptions + fouls committed, labelled "defensive
+  activity, a stand-in for pressing" in the dictionary. Validation on 2021/22 (Spearman ρ with pressures per 90, ≥ 900
+  min): Defender 0.56, Midfield 0.49, Attack 0.62. Tackles attempted are closer (0.75 / 0.58 / 0.59) but exist only where
+  the advanced stats do. The table is `docs/pressing_validation.csv`; the dictionary has a `validation` column.
+- Shrinkage demo (2025/26 Premier League attackers): Joél Drakes-Thomas, 9 minutes, 20.0 actions per 90 raw, 2.72 shrunk
+  and no percentile; Jhon Arias, 1,124 minutes, 4.80 raw, 4.21 shrunk, 99th percentile (among big-5 attackers).
+
+**Brentford 2025/26** (acceptance criterion): all 25 players with league minutes have FBref stats, xG (Understat) and the
+pressing stand-in, and 22 have first-half advanced stats. For example Igor Thiago: 3,282 minutes, xG 24.7, 22 goals;
+Kevin Schade: 89th percentile for the stand-in among 2025/26 attackers (percentiles rank within position group and season across the big 5). The 3 players without minutes have no row
+to fill.
+
+## Sprint 3 review
+
+**Acceptance criteria**
+
+| Criterion | Evidence |
+|---|---|
+| The product owner has approved a source | D1, 2026-12-25 |
+| Data loads and is cleaned with no rows silently dropped | `test_08`: row counts and totals equal raw; duplicates and rule breaks flagged, not dropped |
+| Players matched with confidence scores; match rate per league | `docs/player_matching_report.md`; 98.21% to 99.56% per league |
+| New features documented and shrunk | `docs/feature_dictionary.md` §3.3 to 3.5; `undocumented_features` is empty; `test_11` checks shrinkage and percentiles |
+| Brentford 2025/26 has the new stats where the source covers them | 25 of 25 with league minutes (`test_11`) |
+| Tests pass | 277 pass: Sprints 1 and 2 and the spike 214, plus `test_08` 22, `test_09` 13, `test_10` 13, `test_11` 15 |
+| No statistic from an LLM | Every number comes from the notebooks; no LLM is called anywhere in Sprint 3 |
+
+**Run order** (also in the README and CI): `05`, `06`, `08`, `09`, `10`, `11`. `11` must run after `06`, because `06`
+rewrites the feature table without the `fb_*` columns.
+
+**Choices made during the build, for the product owner to confirm or change**
+
+1. The pressing stand-in is TklW + Int + Fls (the combination present in every season), not tackles attempted (better ρ,
+   but only first-half data in 2025/26). Both are in the table.
+2. Medium matches (308 rows) are accepted and flagged `fb_match_review`, not held back.
+3. The 2025/26 xG estimates are rescaled to Understat's level (×1.149), so a 2025/26 column doesn't mix two scales.
+4. 2025/26 advanced stats come from the first half of the season only, with their own minutes.
+
+**Known limitations**
+
+- FBref stats cover the big 5 only; other leagues keep the Sprint 2 stand-ins.
+- The stand-in is not a pressure count: ρ 0.49 to 0.62, validated on one season.
+- 2025/26 advanced stats (tackles, passing, recoveries) cover the first half only.
+- The xG estimate is a season-level model: good for ranking and filling gaps (R² 0.84 to 0.88), not for fine differences.
+- 2025/26 xG mixes Understat (2,401 rows) and the rescaled estimate (438): `fb_xg_source` says which.
+- 134 matched FBref player-seasons (60,489 minutes) have no feature row, because Transfermarkt has no appearances for
+  them (see P4).
+- The CI changes (Sprint 3 notebooks, the dataset cache) have not run on GitHub Actions yet.
+
+**Retrospective**
+
+- *Went well:*
+  - Checks that don't depend on the matching score (goals agree on 99.84%, reverse coverage) made the 99% match rate
+    believable.
+  - Testing on the first half of 2025/26 (a season the model never saw) showed the xG estimate holds up on new data.
+  - The Sprint 3 join only adds columns: the notebook asserts the Sprint 2 columns are identical, and the 53 Sprint 2
+    tests still pass on the enriched table.
+- *To improve:*
+  - Two layout issues (decimal commas; club names that change between versions of one dataset) were found only by
+    reconciling totals. Every new source needs that reconciliation from its first day.
+  - The report dates were first written in UTC, against the Sprint 3.1 convention; now local.
+- *New stories and risks:*
+  - **P4 (proposed, Should, merge into P3):** Transfermarkt misses whole player-seasons, not only La Liga 2020/21 games.
+  - **P5 (proposed, Could):** a person reviews `docs/player_match_review.csv`.
+  - **Risk:** the Understat and Opta scales differ by about 15% per shot; any comparison across 2024/25 and 2025/26 xG
+    needs to keep that in mind.
+  - **Unused:** `chuongtrinh`'s SofaScore columns are cleaned but not used (not approved).
+
+## Product owner's sprint review (2026-12-25)
+
+**Decision:** approved, on three conditions: the build choices align with the goal in `CLAUDE.md`, every test passes, and
+later sprints can use the results. All three were checked on 2026-12-25 before the sprint was marked done.
+
+| Condition | Check | Result |
+|---|---|---|
+| The build choices align with the goal | Each choice against the sprint goal (stats Transfermarkt lacks, joined, trusted, so that "presses well" can be scored) | 1. The stand-in exists in every season, so "presses well" can be scored for 2019/20 to 2025/26, and it is labelled as a stand-in (D3). 2. Medium matches are kept but flagged `fb_match_review`; goals agree on 99.84% of the matched pairs. 3. The ×1.149 rescale keeps 2025/26 xG on one scale; `fb_xg_source` says which rows are estimates. 4. First-half advanced stats are divided by the minutes of that half, so per-90 rates stay fair; `fb_adv_coverage` flags them. |
+| Every test passes | All 10 test notebooks run again from scratch | 277 pass (21, 25, 29, 49, 53, 37, 22, 13, 13, 15), 0 errors, 0 warnings |
+| Later sprints can use the results | The brief's example request run on `player_season_features` | 186 attackers under 25 with ≥ 900 FBref minutes in 2025/26; all 186 have a pressing percentile and shrunk xG, 168 have shrunk xAG; the join to the latest Transfermarkt market value works (m:1). |
+
+**Choices 1 to 4 above** are accepted as built.
+
+**Not part of the approval, still open:**
+
+- P4 and P5 stay **Proposed** in the backlog for the product owner to prioritise.
+- A possible P6 (give the xG estimate the team's xG per shot, or rescale it per league, because it underrates teams that
+  create good chances: Brentford's Understat non-penalty xG is 24% above the estimate) is suggested, not yet added.
+- `docs/player_match_review.csv` (FBref names, birth years, minutes and goals) is kept local and gitignored (product
+  owner, 2026-12-25), because the source licences allow no redistribution. `09_player_matching` rebuilds it.
+- The CI changes have not run on GitHub Actions yet.
+- Plan step 4 (Brier score, xA from assisted shots) did not apply: no source has shot-level data, and D4 replaced it with
+  a season-level estimate. xA in the table is FBref's xAG where it exists.

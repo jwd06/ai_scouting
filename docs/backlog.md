@@ -92,16 +92,28 @@ what it can't support, so that tactical fit isn't built on invented numbers.
 
 ---
 
-## Sprint 3 — Second data source (In progress)
+## Sprint 3 — Second data source (Done)
 
 Product owner decision: the second source goes in Sprint 3, not Sprint 2.
 
-### 3.1 Spike: choose a second data source — Must
+**Product owner's decisions on Story 3.1 (2026-12-25):**
+
+| # | Question | Decision |
+|---|---|---|
+| D1 | Second source | Use the FBref-derived Kaggle tables (`emrey3lmaz` v1 for 2019/20 to 2023/24, `hubertsidorowicz` from 2024/25, `vivovinco` 2021/22 for validation). The provenance risk is accepted on the terms in `docs/second_source.md`: non-commercial use, no redistribution, and the sources credited. |
+| D2 | 2025/26 xG and xA | Use `chuongtrinh`'s Understat columns, but only on the rows that agree with FBref (`joined_provider_check`). |
+| D3 | Pressing | Accept defensive activity as a stand-in for pressing, labelled as a stand-in and validated against the 2021/22 pressures. |
+| D4 | Story 3.4 | A season-level xG estimate from shots, instead of a shot-level model. |
+| D5 | Story P3 | Add it to the backlog as a medium-priority data-quality story (**Should** on this backlog's scale). |
+
+It follows from D1 that Story 3.3 matches on birth **year**, because the FBref tables have no full birth date.
+
+### 3.1 Spike: choose a second data source — Must — Done
 
 As a recruitment analyst, I want the options for xG, passing, defending and pressing data compared, so that the product
 owner can pick a source we are allowed to use and that we can reach reliably.
 
-- What is known so far (2026-12-23):
+- What was known before the spike (2026-12-23):
   - FBref removed all Opta advanced data (xG, progressive passes) on 2026-01-20.
   - statz.ai answers automated requests with HTTP 403, and its robots.txt disallows `/api/`. (Story 3.1 found that
     statz.ai's robots.txt answers 200 and disallows `/api/`, so the API was never requested. Its terms page answers 403.)
@@ -110,35 +122,66 @@ owner can pick a source we are allowed to use and that we can reach reliably.
 - Candidates: FBref basic stats, statz.ai, StatsBomb open data (to train an xG model), and others.
 - The output is a comparison table and a recommendation. The product owner decides.
 - Scope set by the product owner (2026-12-24): only free and open data and Kaggle datasets (no API keys, nothing paid); the big-5 leagues, 2019/20 to 2025/26, Brentford 2025/26 included.
-- **Status: in review (2026-12-24).** The comparison and recommendation are in `docs/second_source.md`, and the evidence is in `docs/second_source_evidence.md`. The decisions it asks for affect 3.2–3.5. Until then, 3.2–3.5 wait.
+- **Status: Done (2026-12-25).** The comparison and recommendation are in `docs/second_source.md`, and the evidence is in `docs/second_source_evidence.md`. The product owner decided D1 to D5 above.
 - Revised on 2026-12-24 after a cross-check: six Kaggle datasets that had been downloaded but not written up were assessed (`emrey3lmaz` and `chuongtrinh` change the recommendation), robots.txt is now read the RFC 9309 way (FotMob's `/api/` is disallowed), and the hand-computed checks now run in the notebook.
 
-### 3.2 Ingest the second source — Must
+### 3.2 Ingest the second source — Must — Done
 
 As a developer, I want the chosen source saved as cleaned Parquet with the Sprint 1 pattern (quality report, dictionary,
 no dropped rows, flags), so that it can be trusted like the Transfermarkt data.
 
-### 3.3 Match its players to Transfermarkt — Must
+- The tables from D1 and D2, read at pinned versions from the kagglehub cache. Raw files are not committed.
+- One cleaned Parquet per source table, with the same row count as the raw file (no row dropped), plus one combined
+  table with one row per player, club, league and season, and the version each row came from.
+- Decimal commas (`emrey3lmaz`) and thousands separators are parsed correctly. Impossible values are emptied and flagged.
+- 2025/26: full-season basic stats (`hubertsidorowicz` v36), the advanced stats of the first half of the season
+  (v25, flagged `partial_season`), and the Understat xG and xA from `chuongtrinh` only on rows that pass
+  `joined_provider_check` (flagged `joined_source`). The provider of each xG value is recorded.
+- A quality report and a dictionary for the new tables. Totals reconcile with the raw files.
+- **Status: Done (2026-12-25).** `notebooks/08_second_source_ingestion.ipynb`: 6 tables cleaned, 0 rows dropped, raw and clean totals equal; `fbref_season` has 25,257 rows (2017/18 to 2025/26). Docs: `docs/second_source_quality_report.md`, `second_source_dictionary.md`, `second_source_cleaning_log.csv`. Tests: `test_08` (22).
+
+### 3.3 Match its players to Transfermarkt — Must — Done
 
 As an analyst, I want each player in the new source matched to a Transfermarkt `player_id`, so that its stats join the
 feature table.
 
-- Matching uses name, birth date, club and season. (The recommended FBref tables have a birth **year** only, so Story 3.1 proposes name, birth year, club, league and season. This waits for the product owner.)
+- Matching uses normalised name (accents removed), birth year, club, league and season (birth year instead of birth date: D1).
 - Every match has a confidence score, and there is a manual-review list for weak matches.
 - The match rate is reported per league.
+- **Status: Done (2026-12-25).** `notebooks/09_player_matching.ipynb`: 99.00% of rows and 99.71% of minutes accepted; per league 98.21% (ES1) to 99.56% (L1). 561 rows on `docs/player_match_review.csv`. Report: `docs/player_matching_report.md`. Tests: `test_09` (13).
 
-### 3.4 Own xG and xA model — Should
+### 3.4 Season-level xG estimate — Should — Done
 
-As an analyst, I want expected goals and assists computed by our own model, if shot-level data is available, so that
-finishing luck is separated from chance quality.
+As an analyst, I want expected goals estimated in Python for the player-seasons that have no provider xG, so that finishing
+luck can be separated from chance quality in every season.
 
-- Trained in Python, calibrated, and documented.
+- Changed by the product owner (D4): no current source has shot locations, so the model works on season totals.
+- Trained in Python on player-seasons with provider xG, from basic stats only (shots, shots on target, penalties
+  attempted, position, league), so it can be applied where only basic stats exist.
+- Validated on held-out seasons against a simple baseline. The error and a calibration plot are reported.
+- Used for the 2025/26 rows that the Understat join leaves out. Every xG value records whether it is provider xG or an
+  estimate.
 - Never taken from an LLM.
+- **Status: Done (2026-12-25).** `notebooks/10_xg_estimate.ipynb`: XGBoost (Poisson), chosen on 2023/24; MAE 9% below the baseline on 2024/25 and 8% on the first half of 2025/26, R² 0.88 and 0.84. Fills 441 rows; 2025/26 estimates rescaled to Understat (×1.149). Report: `docs/xg_estimate_report.md`, plot `docs/figures/xg_calibration.png`. Tests: `test_10` (13).
 
-### 3.5 Defending and pressing features — Should
+### 3.5 Defending and pressing features — Should — Done
 
 As a recruitment analyst, I want defending and pressing features per 90, shrunk like Story 2.3, so that "presses well" in a
 request can be scored.
+
+- Per-90 defending features, shrunk with the Story 2.3 empirical-Bayes method and ranked within position group and season.
+- A pressing stand-in (D3) labelled "defensive activity, a stand-in for pressing", with its 2021/22 validation (Spearman ρ
+  against real pressures, per position group) next to it in the feature dictionary.
+- Brentford's 2025/26 squad has the new stats where the source covers them.
+- **Status: Done (2026-12-25).** `notebooks/11_second_source_features.ipynb`: 91 `fb_*` columns on 18,589 player-seasons; > 99% of big-5 regulars covered in every league-season. Stand-in ρ with pressures: Defender 0.56, Midfield 0.49, Attack 0.62. Brentford 2025/26: 25 of 25 players with league minutes. Docs: `docs/feature_dictionary.md` (sections 3.3 to 3.5), `shrinkage_priors_second_source.csv`, `pressing_validation.csv`. Tests: `test_11` (15).
+
+---
+
+## Ready (accepted, not yet in a sprint)
+
+| # | Story | Priority | Why |
+|---|---|---|---|
+| P3 | As an analyst, I want the La Liga 2020/21 games with missing Transfermarkt appearances flagged (or repaired from a second source), so that those players' per-90 rates aren't understated. | Should (data quality; product owner, 2026-12-25) | Found in Story 3.1: Transfermarkt La Liga 2020/21 appearances add up to 862 goals against 953 from the scorelines (a gap of 91; other big-5 league-seasons have 19 to 51, about their own goals), and 100 of the 380 games have fewer than 1,800 player-minutes (no other league-season has more than 11). Both FBref tables have 923 goals and about 4.8% more minutes, so about 61 goals and 34,482 minutes are missing. See `docs/second_source.md`. |
 
 ---
 
@@ -147,8 +190,9 @@ request can be scored.
 | # | Story | Suggested priority | Why |
 |---|---|---|---|
 | P1 | As a recruitment analyst, I want players in the 17 leagues added in 2024/25 (Austria, Switzerland, Brazil, Argentina, MLS, Saudi Arabia, Poland, Czechia and others) in the feature table, so that the shortlist can include them. Rebuild their appearances from `game_lineups` and `game_events` (minutes from substitutions, goals, assists and cards from events). | Should | Found in Sprint 2: these leagues have games and lineups but **no appearance rows**, so their players are missing. See `docs/feature_gaps.md`. |
+| P4 | As an analyst, I want P3 widened to every player-season where Transfermarkt has no appearances but FBref has league minutes, so that those players get a feature row. | Should (merge into P3) | Found in Story 3.5: 134 matched FBref player-seasons (60,489 minutes, 0.25% of the matched minutes; 21 with ≥ 900 minutes) have no row in `player_season_features`, e.g. Benzema, Modrić, de Jong, Jordi Alba and ter Stegen in 2020/21, Costil 2019/20 and 2020/21. 113 of them are in 2021/22, mostly short spells. League totals don't show it. |
+| P5 | As an analyst, I want the 561 rows on `docs/player_match_review.csv` reviewed by a person (the `decision` column), so that the 308 medium matches are confirmed and the 253 weak or unmatched rows are fixed where possible. | Could | Story 3.3: medium matches are accepted now and flagged `fb_match_review`. Weak and unmatched rows have no FBref stats (0.29% of the minutes). |
 | P2 | As a sporting director, I want per-90 rates adjusted for league strength, so that 15 goals in the Eredivisie aren't valued like 15 in the Premier League. | Could | Percentiles within the league (`*_pct_league`) are the only adjustment now. |
-| P3 | As an analyst, I want the La Liga 2020/21 games with missing Transfermarkt appearances flagged (or repaired from a second source), so that those players' per-90 rates aren't understated. | Should | Found in Story 3.1: Transfermarkt La Liga 2020/21 appearances add up to 862 goals against 953 from the scorelines (a gap of 91; other big-5 league-seasons have 19 to 51, about their own goals), and 100 of the 380 games have fewer than 1,800 player-minutes (no other league-season has more than 11). Both FBref tables have 923 goals and about 4.8% more minutes, so about 61 goals and 34,482 minutes are missing. See `docs/second_source.md`. |
 
 ### Later stories, from the project brief (to be refined and prioritised)
 
