@@ -1,0 +1,70 @@
+column,group,meaning,unit,"raw column (emrey3lmaz, chuongtrinh)",raw column (hubertsidorowicz 2024/25 and 2025/26 v25),raw column (hubertsidorowicz 2025/26 v36),dtype,missing_pct
+fbref_id,identity / flags,Row key: 'season|competition_id|team|player|birth_year'. Story 3.3 matches each one to Transfermarkt,key,,,,string,0.0
+source_table,identity / flags,Cleaned table the row came from (SOURCE_TABLES),text,,,,string,0.0
+source_version,identity / flags,Pinned Kaggle version of that table,version,,,,int64,0.0
+source_row,identity / flags,"Row number in the raw file (0-based), to trace any value back",row,,,,int64,0.0
+season,identity / flags,"Season as its start year (2024 = 2024/25), as in Transfermarkt",season start year,,,,int64,0.0
+player,identity / flags,Player name as FBref writes it,text,player,Player,Player,string,0.0
+team,identity / flags,Club name as FBref writes it,text,team,Squad,Squad,string,0.0
+league,identity / flags,League name as the uploader writes it,text,league,Comp,Comp,string,0.0
+competition_id,identity / flags,"Transfermarkt competition_id of the league (GB1, ES1, L1, IT1, FR1)",ID,,,,string,0.0
+pos,identity / flags,"FBref positions, most played first (e.g. 'MF,FW')",text,pos_,Pos,Pos,string,0.0
+position_fbref,identity / flags,"First FBref position group: GK, DF, MF or FW",text,,,,string,0.0
+nation,identity / flags,FBref nationality code (e.g. ENG),text,nation_,Nation,Nation,string,0.07
+birth_year,identity / flags,Year of birth (FBref has no full birth date),year,born_,Born,Born,Int64,0.04
+age,identity / flags,Age in whole years as FBref gives it (at the scrape),years,age_,Age,Age,float64,0.04
+mp,basic,Matches played,games,Playing Time_MP,MP,MP,float64,0.0
+starts,basic,Matches started,games,Playing Time_Starts,Starts,Starts,float64,0.0
+minutes,basic,Minutes played,minutes,Playing Time_Min,Min,Min,float64,0.0
+goals,basic,Goals (FBref: own goals excluded),goals,Performance_Gls,Gls,Gls,float64,0.0
+assists,basic,Assists,assists,Performance_Ast,Ast,Ast,float64,0.0
+pens_made,basic,Penalty kicks scored,goals,Performance_PK,PK,PK,float64,0.0
+pens_att,basic,Penalty kicks attempted,penalties,Performance_PKatt,PKatt,PKatt,float64,0.0
+yellow_cards,basic,Yellow cards,cards,Performance_CrdY,CrdY,CrdY,float64,0.0
+red_cards,basic,Red cards,cards,Performance_CrdR,CrdR,CrdR,float64,0.0
+shots,basic,"Shots, penalty kicks excluded (FBref definition)",shots,Standard_Sh,Sh,Sh,float64,0.01
+shots_on_target,basic,"Shots on target, penalty kicks excluded",shots,Standard_SoT,SoT,SoT,float64,0.0
+tackles_won,basic,Tackles won (the tackler's team won the ball),tackles,Performance_TklW,TklW,TklW,float64,0.02
+interceptions,basic,Interceptions,interceptions,Performance_Int,Int,Int,float64,0.01
+fouls,basic,Fouls committed,fouls,Performance_Fls,Fls,Fls,float64,0.0
+fouled,basic,Fouls drawn,fouls,Performance_Fld,Fld_stats_misc,Fld,float64,0.01
+crosses,basic,Crosses,crosses,Performance_Crs,Crs_stats_misc,Crs,float64,0.01
+own_goals,basic,Own goals,goals,Performance_OG,OG,OG,float64,0.01
+xg,xg,"Expected goals, penalties included",xG,Expected_xG,xG,,float64,1.75
+npxg,xg,Non-penalty expected goals,xG,Expected_npxG,npxG,,float64,1.75
+xag,xg,Expected assisted goals: xG of the shots after the player's passes (Understat calls this xA),xG,Expected_xAG,xAG,,float64,1.75
+xa,advanced,"Expected assists (Opta, pass-based: chance a completed pass becomes an assist)",xA,Expected_xA,xA,,float64,1.65
+key_passes,advanced,Passes that lead directly to a shot,passes,KP_,KP,,float64,1.65
+passes_completed,advanced,Passes completed,passes,Total_Cmp,Cmp,,float64,1.65
+passes_attempted,advanced,Passes attempted,passes,Total_Att,Att,,float64,1.65
+prog_passes,advanced,"Progressive passes (move the ball at least 10 m toward goal, or into the box)",passes,Progression_PrgP,PrgP,,float64,1.65
+passes_final_third,advanced,Completed passes into the final third,passes,1/3_,1/3,,float64,1.65
+passes_pen_area,advanced,Completed passes into the penalty area,passes,PPA_,PPA,,float64,1.65
+prog_carries,advanced,Progressive carries,carries,Progression_PrgC,PrgC,,float64,1.65
+prog_receptions,advanced,Progressive passes received,receptions,Progression_PrgR,PrgR,,float64,1.65
+sca,advanced,Shot-creating actions,actions,SCA_SCA,SCA,,float64,1.65
+gca,advanced,Goal-creating actions,actions,GCA_GCA,GCA,,float64,1.65
+tackles,advanced,Tackles attempted,tackles,Tackles_Tkl,Tkl,,float64,1.65
+tackles_def_3rd,advanced,Tackles in the defensive third,tackles,Tackles_Def 3rd,Def 3rd,,float64,1.65
+tackles_mid_3rd,advanced,Tackles in the middle third,tackles,Tackles_Mid 3rd,Mid 3rd,,float64,1.65
+tackles_att_3rd,advanced,Tackles in the attacking third,tackles,Tackles_Att 3rd,Att 3rd,,float64,1.65
+tackles_interceptions,advanced,Tackles attempted plus interceptions (FBref Tkl+Int),actions,Tkl+Int_,Tkl+Int,,float64,1.65
+blocks,advanced,Blocks (shots and passes),blocks,Blocks_Blocks,Blocks_stats_defense,,float64,1.65
+clearances,advanced,Clearances,clearances,Clr_,Clr,,float64,1.65
+errors,advanced,Errors leading to an opponent's shot,errors,Err_,Err,,float64,1.65
+recoveries,advanced,Ball recoveries,recoveries,Performance_Recov,Recov,,float64,1.65
+aerials_won,advanced,Aerial duels won,duels,Aerial Duels_Won,Won,,float64,1.65
+aerials_lost,advanced,Aerial duels lost,duels,Aerial Duels_Lost,Lost_stats_misc,,float64,1.65
+touches,advanced,Touches,touches,Touches_Touches,Touches,,float64,1.65
+touches_att_3rd,advanced,Touches in the attacking third,touches,Touches_Att 3rd,Att 3rd_stats_possession,,float64,1.65
+touches_att_pen,advanced,Touches in the opponent's penalty area,touches,Touches_Att Pen,Att Pen,,float64,1.65
+take_ons_att,advanced,Take-ons attempted,take-ons,Take-Ons_Att,Att_stats_possession,,float64,1.65
+take_ons_won,advanced,Take-ons won,take-ons,Take-Ons_Succ,Succ,,float64,1.65
+adv_minutes,identity / flags,Minutes the advanced stats cover: = minutes up to 2024/25; v25's minutes in 2025/26,minutes,,,,float64,1.64
+adv_coverage,identity / flags,"'full' (whole season), 'partial' (2025/26: first half, v25), 'none' (no advanced stats)",text,,,,string,0.0
+adv_source_row,identity / flags,2025/26: row number in the raw v25 file the advanced stats came from,row,,,,Int64,90.4
+xg_source,identity / flags,"Where xg and npxg come from: 'fbref_opta', 'understat' (2025/26, D2) or empty",text,,,,string,1.75
+xag_source,identity / flags,"Where xag comes from: 'fbref_opta', 'understat' (2025/26: Understat xA) or empty",text,,,,string,1.75
+joined_source,identity / flags,True when the row's xG came from chuongtrinh's Understat columns (rows that agree with FBref),bool,,,,bool,0.0
+understat_xg_chain,identity / flags,"Understat xGChain: xG of every possession the player touched (2025/26, consistent rows only)",xG,chuongtrinh: xg_chain_under,,,float64,90.49
+understat_xg_buildup,identity / flags,"Understat xGBuildup: xGChain without key passes and shots (2025/26, consistent rows only)",xG,chuongtrinh: xg_buildup_under,,,float64,90.49

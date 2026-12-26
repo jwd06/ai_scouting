@@ -1,0 +1,33 @@
+table,column,step,rows_affected,note
+emrey3lmaz_v1,,read,22929,178 raw columns
+emrey3lmaz_v1,birth_year,missing,3,
+emrey3lmaz_v1,competition_id,league outside the big 5,0,
+emrey3lmaz_v1,season|competition_id|team|player|birth_year,duplicate key flagged,511,
+emrey3lmaz_v1,tackles_won,more tackles won than tackles,1,
+emrey3lmaz_v1,,clean,22929,62 clean columns
+hubertsidorowicz_2024_v43,,read,2854,267 raw columns
+hubertsidorowicz_2024_v43,birth_year,missing,8,
+hubertsidorowicz_2024_v43,competition_id,league outside the big 5,0,
+hubertsidorowicz_2024_v43,season|competition_id|team|player|birth_year,duplicate key flagged,0,
+hubertsidorowicz_2024_v43,,clean,2854,61 clean columns
+hubertsidorowicz_2025_v25,,read,2433,267 raw columns
+hubertsidorowicz_2025_v25,birth_year,missing,2,
+hubertsidorowicz_2025_v25,competition_id,league outside the big 5,0,
+hubertsidorowicz_2025_v25,season|competition_id|team|player|birth_year,duplicate key flagged,0,
+hubertsidorowicz_2025_v25,,clean,2433,61 clean columns
+hubertsidorowicz_2025_v36,,read,2839,102 raw columns
+hubertsidorowicz_2025_v36,birth_year,missing,2,
+hubertsidorowicz_2025_v36,competition_id,league outside the big 5,0,
+hubertsidorowicz_2025_v36,season|competition_id|team|player|birth_year,duplicate key flagged,0,
+hubertsidorowicz_2025_v36,,clean,2839,31 clean columns
+chuongtrinh_2025_v3,,read,2839,171 raw columns
+chuongtrinh_2025_v3,birth_year,missing,2,
+chuongtrinh_2025_v3,competition_id,league outside the big 5,0,
+chuongtrinh_2025_v3,season|competition_id|team|player|birth_year,duplicate key flagged,0,
+chuongtrinh_2025_v3,,clean,2839,48 clean columns
+vivovinco_2021_v3,,read,2921,143 raw columns
+vivovinco_2021_v3,birth_year,missing,0,
+vivovinco_2021_v3,competition_id,league outside the big 5,0,
+vivovinco_2021_v3,season|competition_id|team|player|birth_year,duplicate key flagged,0,
+vivovinco_2021_v3,birth_year,birth year outside 1970-2012,1,
+vivovinco_2021_v3,,clean,2921,25 clean columns

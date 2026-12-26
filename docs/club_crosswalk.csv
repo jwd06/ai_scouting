@@ -1,0 +1,162 @@
+team,tm_club_id,anchors,share,accepted
+Ajaccio,1147,34,1.0,True
+Alavés,1108,196,0.9949238578680203,True
+Almería,3302,49,1.0,True
+Amiens,1416,77,0.9871794871794872,True
+Angers,1420,219,1.0,True
+Arminia,10,48,1.0,True
+Arsenal,11,233,0.9957264957264957,True
+Aston Villa,405,182,0.9837837837837838,True
+Atalanta,800,245,0.9879032258064516,True
+Athletic Club,621,226,0.9955947136563876,True
+Atlético Madrid,13,236,0.9915966386554622,True
+Augsburg,167,243,0.9959016393442623,True
+Auxerre,290,86,1.0,True
+Barcelona,131,239,0.9958333333333333,True
+Bayern Munich,27,247,0.988,True
+Benevento,4171,64,1.0,True
+Betis,150,217,0.9954128440366973,True
+Bochum,80,97,1.0,True
+Bologna,1025,253,0.98828125,True
+Bordeaux,40,139,1.0,True
+Bournemouth,989,181,1.0,True
+Brentford,1148,123,1.0,True
+Brescia,19,32,0.9696969696969697,True
+Brest,3911,171,0.9941860465116279,True
+Brighton,1237,237,1.0,True
+Burnley,1132,171,0.9941860465116279,True
+Caen,1162,52,1.0,True
+Cagliari,1390,233,0.9872881355932204,True
+Cardiff City,603,24,1.0,True
+Celta Vigo,940,230,0.9913793103448276,True
+Chelsea,631,239,0.9958333333333333,True
+Chievo,862,56,1.0,True
+Clermont Foot,3524,74,1.0,True
+Como,1047,59,1.0,True
+Cremonese,2239,58,1.0,True
+Crotone,4083,56,0.9655172413793104,True
+Crystal Palace,873,234,1.0,True
+Cádiz,2687,107,0.9907407407407407,True
+Darmstadt 98,105,32,1.0,True
+Dijon,2969,105,1.0,True
+Dortmund,16,245,1.0,True
+Düsseldorf,38,49,1.0,True
+Eibar,1533,85,0.9883720930232558,True
+Eint Frankfurt,24,218,0.9954337899543378,True
+Eintracht Frankfurt,24,28,1.0,True
+Elche,1531,113,0.9912280701754386,True
+Empoli,749,149,1.0,True
+Espanyol,714,166,0.9940119760479041,True
+Everton,29,229,0.9956521739130435,True
+Fiorentina,430,261,0.9886363636363636,True
+Freiburg,60,230,1.0,True
+Frosinone,8970,67,1.0,True
+Fulham,931,153,1.0,True
+Genoa,252,261,0.9775280898876404,True
+Getafe,3709,207,0.9951923076923077,True
+Girona,12321,147,1.0,True
+Gladbach,18,221,0.9954954954954955,True
+Granada,16795,113,1.0,True
+Greuther Fürth,65,24,1.0,True
+Guingamp,855,50,0.9615384615384616,True
+Hamburger SV,41,57,1.0,True
+Hannover 96,42,55,0.9166666666666666,True
+Heidenheim,2036,74,1.0,True
+Hellas Verona,276,245,0.9879032258064516,True
+Hertha BSC,44,172,1.0,True
+Hoffenheim,533,251,0.9881889763779528,True
+Holstein Kiel,269,26,1.0,True
+Huddersfield,1110,51,1.0,True
+Huesca,5358,47,1.0,True
+Inter,46,226,1.0,True
+Ipswich Town,677,30,1.0,True
+Juventus,506,245,0.9919028340080972,True
+Köln,3,183,1.0,True
+La Coruña,897,28,1.0,True
+Las Palmas,472,83,1.0,True
+Lazio,398,232,0.9957081545064378,True
+Le Havre,738,82,1.0,True
+Lecce,1005,137,1.0,True
+Leeds United,399,99,0.99,True
+Leganés,1244,85,1.0,True
+Leicester City,1003,181,1.0,True
+Lens,826,164,1.0,True
+Levante,3368,146,0.9931972789115646,True
+Leverkusen,15,223,0.9955357142857143,True
+Lille,1082,220,0.995475113122172,True
+Liverpool,31,226,1.0,True
+Lorient,1158,137,0.9927536231884058,True
+Luton Town,1031,24,1.0,True
+Lyon,1041,241,1.0,True
+Mainz 05,39,235,0.9957627118644068,True
+Mallorca,237,152,1.0,True
+Manchester City,281,218,1.0,True
+Manchester Utd,985,250,0.9920634920634921,True
+Marseille,244,241,0.9958677685950413,True
+Metz,347,165,1.0,True
+Milan,5,257,1.0,True
+Monaco,162,259,0.9885496183206107,True
+Montpellier,969,211,0.9952830188679245,True
+Monza,2919,91,1.0,True
+Málaga,1084,34,0.9714285714285714,True
+Nantes,995,251,1.0,True
+Napoli,6195,213,1.0,True
+Newcastle United,762,25,1.0,True
+Newcastle Utd,762,208,0.985781990521327,True
+Nice,417,261,0.9886363636363636,True
+Norwich City,1123,54,1.0,True
+Nott'ham Forest,703,88,1.0,True
+Nottingham Forest,703,30,1.0,True
+Nîmes,1160,84,1.0,True
+Nürnberg,4,24,1.0,True
+Osasuna,331,156,1.0,True
+Oviedo,2497,29,1.0,True
+Paderborn 07,127,26,1.0,True
+Paris FC,10004,29,1.0,True
+Paris S-G,583,229,0.9913419913419913,True
+Paris Saint-Germain,583,24,1.0,True
+Parma,130,154,0.9871794871794872,True
+Pisa,4172,34,1.0,True
+RB Leipzig,23826,235,0.9915611814345991,True
+Rayo Vallecano,367,141,0.9929577464788732,True
+Real Betis,150,25,1.0,True
+Real Madrid,418,216,0.9953917050691244,True
+Real Sociedad,681,249,1.0,True
+Reims,1421,193,1.0,True
+Rennes,273,254,0.9921875,True
+Roma,12,246,0.9959514170040485,True
+SPAL,2722,86,1.0,True
+Saint-Étienne,618,182,0.9680851063829787,True
+Salernitana,380,97,0.9897959183673469,True
+Sampdoria,1038,172,0.9942196531791907,True
+Sassuolo,6574,224,0.9911504424778761,True
+Schalke 04,33,153,1.0,True
+Sevilla,368,251,1.0,True
+Sheffield Utd,350,82,1.0,True
+Southampton,180,188,1.0,True
+Spezia,3522,89,1.0,True
+St Pauli,35,20,1.0,True
+St. Pauli,35,25,1.0,True
+Stoke City,512,28,1.0,True
+Strasbourg,667,235,1.0,True
+Stuttgart,79,206,0.9809523809523809,True
+Sunderland,289,28,1.0,True
+Swansea City,2288,25,0.9615384615384616,True
+Torino,416,244,0.9959183673469387,True
+Tottenham,148,211,0.9906103286384976,True
+Tottenham Hotspur,148,31,1.0,True
+Toulouse,415,182,0.994535519125683,True
+Troyes,1095,80,1.0,True
+Udinese,410,247,1.0,True
+Union Berlin,89,188,0.9947089947089947,True
+Valencia,1049,210,0.995260663507109,True
+Valladolid,366,135,0.9926470588235294,True
+Venezia,607,62,0.9841269841269841,True
+Villarreal,1050,234,0.9957446808510638,True
+Watford,1010,102,1.0,True
+Werder Bremen,86,208,1.0,True
+West Brom,984,52,1.0,True
+West Ham,379,196,0.9849246231155779,True
+West Ham United,379,28,1.0,True
+Wolfsburg,82,242,0.9877551020408163,True
+Wolves,543,195,1.0,True

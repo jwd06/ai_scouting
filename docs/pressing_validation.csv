@@ -1,0 +1,29 @@
+feature,pressing_measure,group,spearman,n
+fb_pressing_standin,pressures_p90,all outfield,0.294,1514
+fb_pressing_standin,pressures_p90,Defender,0.562,650
+fb_pressing_standin,pressures_p90,Attack,0.618,361
+fb_pressing_standin,pressures_p90,Midfield,0.486,503
+fb_tackles_won,pressures_p90,all outfield,0.407,1514
+fb_tackles_won,pressures_p90,Defender,0.667,650
+fb_tackles_won,pressures_p90,Attack,0.586,361
+fb_tackles_won,pressures_p90,Midfield,0.536,503
+fb_interceptions,pressures_p90,all outfield,-0.172,1514
+fb_interceptions,pressures_p90,Defender,0.159,650
+fb_interceptions,pressures_p90,Attack,0.321,361
+fb_interceptions,pressures_p90,Midfield,0.165,503
+fb_fouls,pressures_p90,all outfield,0.538,1514
+fb_fouls,pressures_p90,Defender,0.47,650
+fb_fouls,pressures_p90,Attack,0.439,361
+fb_fouls,pressures_p90,Midfield,0.408,503
+fb_tackles,pressures_p90,all outfield,0.38,1514
+fb_tackles,pressures_p90,Defender,0.749,650
+fb_tackles,pressures_p90,Attack,0.59,361
+fb_tackles,pressures_p90,Midfield,0.577,503
+fb_tackles_att_3rd,pressures_att_3rd_p90,all outfield,0.582,1514
+fb_tackles_att_3rd,pressures_att_3rd_p90,Defender,0.77,650
+fb_tackles_att_3rd,pressures_att_3rd_p90,Attack,0.224,361
+fb_tackles_att_3rd,pressures_att_3rd_p90,Midfield,0.48,503
+fb_recoveries,pressures_p90,all outfield,-0.048,1514
+fb_recoveries,pressures_p90,Defender,-0.132,650
+fb_recoveries,pressures_p90,Attack,0.351,361
+fb_recoveries,pressures_p90,Midfield,0.143,503
