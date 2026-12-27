@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1, the squad snapshot, is built.
 
 ## Data
 
@@ -50,17 +50,18 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `player_matching.ipynb` | 3.3 | FBref rows to Transfermarkt `player_id`: name similarity, birth year, minutes, club crosswalk, confidence and bands, review list, `load_matches` |
 | `xg_estimate.ipynb` | 3.4 | season-level npxG models (baseline, Poisson GLM, XGBoost), metrics, calibration, Understat scale, `load_xg_estimates` |
 | `second_source_features.ipynb` | 3.5 | matched FBref stats per player-season, joined to the feature table: per 90, shrunk, percentiles, pressing-stand-in validation |
+| `squad_snapshot.ipynb` | 4.1 | a club's squad on a date: transfers applied, youth sides, inclusion decisions with reasons, conflicts, `squad_snapshot`, `load_squad_snapshot` |
 
-Each one has a run notebook (`01_` … `11_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_11_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `12_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_12_`) that runs pytest with ipytest.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
-          08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features \
+          08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot \
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
-          test_11_second_source_features; do
+          test_11_second_source_features test_12_squad_snapshot; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -113,6 +114,17 @@ One row per player per season, 2019/20 to 2025/26. Every column is described in 
 
 `fb_pressing_standin` is **defensive activity (tackles won + interceptions + fouls), a stand-in for pressing**, not a pressure count. Its Spearman ρ with real pressures in 2021/22 is 0.49 to 0.62 by position (`docs/pressing_validation.csv`). Transfermarkt itself has no xG, passing, defending or pressing data, so players outside the big 5 have none of these. 17 leagues added in 2024/25 have no appearance rows, so their players are missing. See `docs/feature_gaps.md`.
 
+## Loading a squad snapshot
+
+```python
+%run ./squad_snapshot.ipynb       # from notebooks/
+snapshot = load_squad_snapshot()  # the 20 clubs on 2026-07-06
+squad = snapshot[(snapshot["club_name"] == "Brentford FC") & snapshot["in_squad"]]
+past, conflicts = squad_snapshot("Brentford", "2024-07-06")   # any club and date in the data
+```
+
+Every candidate has a row with a `decision` (`included`, `excluded` or `review`) and a `reason`, so filter on `in_squad`. For a past date nothing later is used, and `contract_end` is empty, because the data only has today's contract dates.
+
 ## Documentation
 
 | File | What it holds |
@@ -131,5 +143,6 @@ One row per player per season, 2019/20 to 2025/26. Every column is described in 
 | `docs/player_matching_report.md`, `player_match_review.csv`, `club_crosswalk.csv` | match rates per league and season, checks, the manual-review list, FBref-to-Transfermarkt clubs (Story 3.3). `player_match_review.csv` stays local (gitignored, because the FBref licence allows no redistribution); `09_player_matching` rebuilds it |
 | `docs/xg_estimate_report.md`, `figures/xg_calibration.png` | the xG models compared on held-out seasons, calibration, what the estimate fills (Story 3.4) |
 | `docs/shrinkage_priors_second_source.csv`, `pressing_validation.csv` | the Sprint 3 priors, and the pressing stand-in's validation (Story 3.5) |
+| `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`, `youth_club_crosswalk.csv` | squads, decisions and open cases per club, the meaning of every column, every conflict, youth sides mapped to clubs (Story 4.1) |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

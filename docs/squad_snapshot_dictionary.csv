@@ -1,0 +1,45 @@
+column,meaning,dtype,missing_pct
+snapshot_date,The date the squad describes.,datetime64[us],0.0
+mode,'current' (the dataset's reference date) or 'historical' (an earlier date: no undated profile field is used).,str,0.0
+season,The latest Premier League season with a game by the snapshot date (2025 = 2025/26). Minutes and evidence refer to it.,int64,0.0
+club_id,Transfermarkt ID of the club.,int64,0.0
+club_name,Name of the club.,str,0.0
+player_id,Transfermarkt ID of the player.,int64,0.0
+player_name,Name of the player.,str,0.0
+in_squad,True when decision is 'included'. Use this to select the squad.,bool,0.0
+decision,"'included', 'excluded' or 'review' (the sources disagree and a person must decide).",str,0.0
+reason,Rule behind the decision. The meanings are in the report.,str,0.0
+explanation,"The decision in words, with the evidence used.",str,0.0
+movement,"This season's last move seen from the club: 'signing', 'loan_return' (inferred), 'exit' or 'none'.",str,0.0
+movement_after_season,True when that move is dated after the season's last Premier League game.,bool,0.0
+youth_side,True when the latest transfer places the player in the club's youth or reserve side.,bool,0.0
+role,"Position: the most frequent in this season's starts (at least 5), else the profile position (current only), else earlier starts.",object,0.0
+role_source,"'lineups_season', 'profile', 'lineups_history' or 'missing'.",str,0.0
+date_of_birth,Date of birth.,datetime64[us],0.0
+age,Age in years on the snapshot date.,float64,0.0
+contract_end,"Contract end with this club. Empty when unknown, for a past date, or for an excluded player.",datetime64[us],63.42
+contract_status,"'known', 'missing', 'loan_end_date', 'expired', 'not_available_for_past_date' or 'not_applicable' (excluded).",str,0.0
+contract_date_in_source,"The date in players.contract_expiration_date, whatever it means (current only).",datetime64[us],28.42
+market_value_in_eur,"Latest Transfermarkt valuation on or before the snapshot date, in euros.",Int64,12.89
+market_value_date,Date of that valuation.,datetime64[us],12.89
+minutes_all,"Minutes this season in all club games, for any club, up to the snapshot date. Empty when there is no appearance row.",Int64,55.79
+minutes_league,"The same, in domestic league games. Empty when the only league the player was in has no appearance rows.",Int64,58.79
+minutes_at_club,"The same as minutes_all, for this club only.",Int64,55.79
+minutes_status,"'played', 'zero_minutes', 'partial' (a club this season is in a league without appearance rows, so the minutes are a minimum) or 'no_appearance_data' (unknown, not zero).",str,0.0
+missing_fields,"Missing attributes, separated by ';'.",str,0.0
+listed_club_id,Club in players.current_club_id (current only).,Int64,0.0
+listed_club_name,Name of that club.,object,0.0
+listed_last_season,players.last_season (current only).,Int64,0.0
+transfer_row,"Data row of the latest applied transfer in transfers.csv, counting from 0.",Int64,40.0
+transfer_date,Date of that transfer.,datetime64[us],40.0
+from_club_id,Club it left.,Int64,40.0
+from_club_name,"Name of that club, as in transfers.",object,40.0
+to_club_id,Club it joined.,Int64,40.0
+to_club_name,"Name of that club, as in transfers.",object,40.0
+move_type,"'transfer', 'loan_return' (inferred), 'internal' (same club), 'released', 'retired' or 'unknown_destination'.",object,40.0
+scheduled_return,Date of a later move back to the club that is already in the data (current only).,datetime64[us],99.74
+last_match_date,Last club matchday squad (starter or substitute) by the snapshot date.,datetime64[us],1.47
+last_match_club_id,Club of that match.,Int64,1.47
+last_match_club_name,Name of that club.,object,1.47
+sources,The tables that support the decision.,str,0.0
+conflict_types,"Conflicts recorded for this player, separated by ';'.",str,0.0

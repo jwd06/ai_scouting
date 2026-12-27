@@ -177,6 +177,45 @@ request can be scored.
 
 ---
 
+## Sprint 4 — Club squad needs analysis (In sprint)
+
+**Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
+calculated in Python and the evidence behind it.
+
+Only Story 4.1 is refined and built (product owner, 2026-12-26). Stories 4.2 to 4.6 are not started; they are
+described in `CLAUDE.md` and get their acceptance criteria here when the product owner starts them.
+
+### 4.1 Squad snapshot — Must — Done
+
+As a recruitment analyst, I want each club's current squad with role, age, contract end, market value and last season's
+minutes, including signings, exits and loan returns, so that needs are judged on the players the club actually has.
+
+Known issues: 729 players are listed at the 20 clubs, but the latest transfer of 127 of them names another club ID; 77 of
+the 125 players whose latest move since 25 May 2026 was to one of the clubs are not listed there; some players have no
+contract date, market value or 2025/26 minutes.
+
+- **AC1. Any club, any date.** Given a Premier League club (name or ID) and a snapshot date, the system returns the squad on that
+  date. An unknown or ambiguous club, a club outside the league that season, and a date after the data ends each give a clear error.
+- **AC2. Every player has a decision.** Each candidate is `included`, `excluded` or `review`, with a reason. Every player listed at
+  the club, moved to or from it that season, or fielded by it that season is a candidate: none disappears silently.
+- **AC3. Transfers are applied** up to and including the snapshot date (6 July 2026 by default), and never after it. Signings,
+  exits and loan returns are labelled. Moves between a club's own youth sides are not departures.
+- **AC4. Conflicts are recorded, not guessed.** Each disagreement between sources is a row with both values, how it was handled
+  and whether it is resolved. Players the data can't settle are `review`, never silently included.
+- **AC5. Traceable.** Each decision names its sources, and each applied transfer points to its row in `transfers.csv`.
+- **AC6. Missing data is flagged, never filled**: contract date, market value, minutes, role and birth date.
+- **AC7. No future leakage.** For a past date, nothing dated later changes the result, and the undated profile fields (listed
+  club, contract date, market value, position) are not used.
+- **AC8. The known issues reconcile.** Each of the 127 and the 77 has a decision, and the counts add up.
+- **AC9. Reproducible.** The same club and date give the same table, no player is in two squads, and the raw data is unchanged.
+- **AC10. Documented and tested.** Every column is in the dictionary, the report states the date of its data, a Brentford demo is
+  checked by hand, and the tests pass.
+- **Status: Done (2026-12-26), waiting for the product owner's review.** `notebooks/12_squad_snapshot.ipynb`: 788 squad players at 20
+  clubs, 62 players to review, 651 conflicts recorded. All of the 127 and the 77 have a decision. Docs:
+  `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`. Tests: `test_12` (69).
+
+---
+
 ## Ready (accepted, not yet in a sprint)
 
 | # | Story | Priority | Why |

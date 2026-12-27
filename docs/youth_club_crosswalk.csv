@@ -1,0 +1,65 @@
+club_id,club_name,youth_club_id,youth_name,linked_moves,accepted
+11,Arsenal,5679,Arsenal U18,118,True
+11,Arsenal,9249,Arsenal U21,84,True
+11,Arsenal,42232,Arsenal Academy,1,True
+11,Arsenal,50683,Arsenal Youth,48,True
+29,Everton,6920,Everton U18,61,True
+29,Everton,9261,Everton U21,42,True
+29,Everton,24422,Everton U21,0,False
+29,Everton,50769,Everton Youth,27,True
+31,Liverpool,6922,Liverpool U18,92,True
+31,Liverpool,9252,Liverpool U21,74,True
+31,Liverpool,20354,Liverpool U19,0,False
+31,Liverpool,50906,Liverpool Youth,29,True
+148,Tottenham,6928,Spurs U18,82,True
+148,Tottenham,9254,Tottenham U21,57,True
+148,Tottenham,51433,Tottenham Yth.,31,True
+281,Man City,6930,Man City U18,121,True
+281,Man City,9265,Man City U23,94,True
+281,Man City,50678,Man City Youth,43,True
+289,Sunderland,9264,Sunderland U21,15,True
+289,Sunderland,12797,Sunderland U18,20,True
+289,Sunderland,58235,Sunderland Yth.,4,True
+379,West Ham,9267,West Ham U21,40,True
+379,West Ham,9955,West Ham U18,54,True
+379,West Ham,52975,West Ham Yth.,23,True
+399,Leeds,10161,Leeds U18,19,True
+399,Leeds,20116,Leeds U21,14,True
+399,Leeds,84125,Leeds Youth,4,True
+405,Aston Villa,6933,Aston Villa U18,51,True
+405,Aston Villa,12124,Aston Villa U21,50,True
+405,Aston Villa,53183,A. Villa Yth.,16,True
+543,Wolves,12801,Wolves U18,39,True
+543,Wolves,24226,Wolves U21,30,True
+543,Wolves,54097,Wolves Yth.,14,True
+631,Chelsea,6918,Chelsea U18,125,True
+631,Chelsea,9250,Chelsea U23,93,True
+631,Chelsea,50677,Chelsea Youth,53,True
+703,Nott'm Forest,12799,Nottingham U18,28,True
+703,Nott'm Forest,38588,Nottingham U21,18,True
+703,Nott'm Forest,53108,Nottingham Yth.,3,True
+762,Newcastle,6943,Newcastle U18,38,True
+762,Newcastle,9253,Newcastle U21,35,True
+762,Newcastle,26208,Newcastle U21,0,False
+762,Newcastle,55899,Newcastle Yth.,11,True
+873,Crystal Palace,6945,Palace U21,26,True
+873,Crystal Palace,6950,Palace U18,31,True
+873,Crystal Palace,53100,C. Palace Yth.,10,True
+931,Fulham,6942,Fulham U18,57,True
+931,Fulham,9262,Fulham U21,43,True
+931,Fulham,32580,Fulham Youth,21,True
+985,Man Utd,5242,Man Utd U18,119,True
+985,Man Utd,9251,Man Utd U21,89,True
+985,Man Utd,50672,Man Utd Youth,43,True
+989,Bournemouth,14648,Bournemouth U18,16,True
+989,Bournemouth,38967,Bournemouth U21,22,True
+1132,Burnley,14466,Burnley U18,8,True
+1132,Burnley,24214,Burnley U21,8,True
+1132,Burnley,78412,Burnley Youth,1,True
+1148,Brentford,14997,Brentford U18,6,True
+1148,Brentford,46959,Brentford U21,1,True
+1148,Brentford,54704,Brentford B,18,True
+1148,Brentford,54705,Brentford Yth.,2,True
+1237,Brighton,9606,Brighton U18,44,True
+1237,Brighton,39336,Brighton U21,40,True
+1237,Brighton,54168,Brighton Yth.,15,True
