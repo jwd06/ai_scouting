@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1, the squad snapshot, is built.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1 (the squad snapshot) and Story 4.2 (depth, dependency and succession) are built.
 
 ## Data
 
@@ -51,17 +51,18 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `xg_estimate.ipynb` | 3.4 | season-level npxG models (baseline, Poisson GLM, XGBoost), metrics, calibration, Understat scale, `load_xg_estimates` |
 | `second_source_features.ipynb` | 3.5 | matched FBref stats per player-season, joined to the feature table: per 90, shrunk, percentiles, pressing-stand-in validation |
 | `squad_snapshot.ipynb` | 4.1 | a club's squad on a date: transfers applied, youth sides, inclusion decisions with reasons, conflicts, `squad_snapshot`, `load_squad_snapshot` |
+| `squad_depth.ipynb` | 4.2 | per club and role on a date: depth roles, minutes tiers, proven depth against a target, minutes concentration and departures, single points of failure, ageing and expiring key players with successors, findings with explanations, confidence flags, `squad_depth`, `load_depth` |
 
-Each one has a run notebook (`01_` … `12_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_12_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `13_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_13_`) that runs pytest with ipytest.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
-          08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot \
+          08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot 13_squad_depth \
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
-          test_11_second_source_features test_12_squad_snapshot; do
+          test_11_second_source_features test_12_squad_snapshot test_13_squad_depth; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -125,6 +126,17 @@ past, conflicts = squad_snapshot("Brentford", "2024-07-06")   # any club and dat
 
 Every candidate has a row with a `decision` (`included`, `excluded` or `review`) and a `reason`, so filter on `in_squad`. For a past date nothing later is used, and `contract_end` is empty, because the data only has today's contract dates.
 
+## Depth, dependency and succession
+
+```python
+%run ./squad_depth.ipynb                          # from notebooks/
+players, roles, findings, summary = load_depth()  # the 20 clubs on 2026-07-06
+data = load_depth_data()
+players, roles, findings, summary = squad_depth("Liverpool", "2024-07-06", data)   # any club and date
+```
+
+`roles` has 9 rows per club (GK, CB, FB-L, FB-R, CM, AM, W-L, W-R, CF). `findings` has one row per weakness found by a stated rule, with a severity, a certainty and an explanation built from the numbers. Unknown minutes are never counted as 0 or as proven, contract dates are never filled in, and a past date gives an age-only succession view marked `indicative`. Story 4.2 does not rank needs; that is Story 4.4.
+
 ## Documentation
 
 | File | What it holds |
@@ -144,5 +156,7 @@ Every candidate has a row with a `decision` (`included`, `excluded` or `review`)
 | `docs/xg_estimate_report.md`, `figures/xg_calibration.png` | the xG models compared on held-out seasons, calibration, what the estimate fills (Story 3.4) |
 | `docs/shrinkage_priors_second_source.csv`, `pressing_validation.csv` | the Sprint 3 priors, and the pressing stand-in's validation (Story 3.5) |
 | `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`, `youth_club_crosswalk.csv` | squads, decisions and open cases per club, the meaning of every column, every conflict, youth sides mapped to clubs (Story 4.1) |
+| `docs/squad_depth_report.md`, `squad_depth_dictionary.csv`, `squad_depth_findings.csv` | depth, dependency and succession per club and role, the settings and their evidence, demos, leakage and reconciliation checks, the meaning of every column, every finding (Story 4.2) |
+| `docs/squad_review_proposals.csv` | proposed status, evidence and source links for the 62 Story 4.1 `review` players; not applied until `approved_decision` is filled in by the product owner |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

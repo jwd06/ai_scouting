@@ -182,7 +182,7 @@ request can be scored.
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
 
-Only Story 4.1 is refined and built (product owner, 2026-12-26). Stories 4.2 to 4.6 are not started; they are
+Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26). Stories 4.3 to 4.6 are not started; they are
 described in `CLAUDE.md` and get their acceptance criteria here when the product owner starts them.
 
 ### 4.1 Squad snapshot — Must — Done
@@ -214,6 +214,38 @@ contract date, market value or 2025/26 minutes.
   clubs, 62 players to review, 651 conflicts recorded. All of the 127 and the 77 have a decision. Docs:
   `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`. Tests: `test_12` (69).
 
+### 4.2 Depth, dependency and succession — Must — Done
+
+As a sporting director, I want to see how many proven players cover each role, how much we rely on one player, and who is
+ageing or near the end of a contract, so that I can act before a gap opens.
+
+Product owner's decisions (2026-12-26): 9 depth roles (GK, CB, FB-L, FB-R, CM, AM, W-L, W-R, CF); proven = 900+ league minutes
+in any tracked league, with a league tier; unused Premier League substitutes have 0 known minutes; the data-grounded default
+thresholds are used and reviewed at the sprint review. Story 4.1's snapshot is the source of truth. No needs ranking or score
+(Story 4.4).
+
+- **AC1. Every club, every role.** 9 rows per club; a role with nobody is a row with `no_player`, never dropped. Club and date errors
+  are the same as in Story 4.1.
+- **AC2. Proven needs known minutes.** The threshold is in the settings cell. Unknown minutes, and minimum-only minutes below the
+  threshold, are never proven and never 0. Unused substitutes are labelled.
+- **AC3. Each squad player is counted once**, in one primary role or as `unassigned`. Excluded and review players are never in depth.
+- **AC4. Dependency is traceable.** Role minutes, including leavers and players in review, reconcile exactly with the club's
+  appearances. Shares are between 0 and 1, or empty.
+- **AC5. Succession.** Age risk, contract runway where known (unknowns counted, never filled) and successor status. A past date says
+  contracts are not available.
+- **AC6. Evidence and confidence.** Every finding has an explanation with names and numbers that equal the columns, a severity, a
+  certainty and data-quality flags.
+- **AC7. No future leakage, reproducible.** Data cut at the date, and invented future rows, leave a past result unchanged. The same
+  input gives the same output in any row order. One club equals its part of the whole.
+- **AC8. Documented and tested.** Every column is in the dictionary, the report states the date of its data, Brentford and Liverpool
+  demos are checked by hand, and the tests pass.
+- **Status: Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review.** Goalkeeper ages set to 34/36 by the
+  product owner (2026-12-28). `notebooks/13_squad_depth.ipynb`: 180 role rows, 788 squad
+  players, 183 findings (20 high, 129 medium, 34 low); 221 key players, 56 at risk (42 with a proven successor, 5 unverifiable only,
+  9 gaps).
+  Role minutes reconcile with the appearances (difference 0 at every club); three past dates give the same result on data cut at
+  the date. Docs: `docs/squad_depth_report.md`, `squad_depth_dictionary.csv`, `squad_depth_findings.csv`. Tests: `test_13` (109).
+
 ---
 
 ## Ready (accepted, not yet in a sprint)
@@ -231,6 +263,8 @@ contract date, market value or 2025/26 minutes.
 | P1 | As a recruitment analyst, I want players in the 17 leagues added in 2024/25 (Austria, Switzerland, Brazil, Argentina, MLS, Saudi Arabia, Poland, Czechia and others) in the feature table, so that the shortlist can include them. Rebuild their appearances from `game_lineups` and `game_events` (minutes from substitutions, goals, assists and cards from events). | Should | Found in Sprint 2: these leagues have games and lineups but **no appearance rows**, so their players are missing. See `docs/feature_gaps.md`. |
 | P4 | As an analyst, I want P3 widened to every player-season where Transfermarkt has no appearances but FBref has league minutes, so that those players get a feature row. | Should (merge into P3) | Found in Story 3.5: 134 matched FBref player-seasons (60,489 minutes, 0.25% of the matched minutes; 21 with ≥ 900 minutes) have no row in `player_season_features`, e.g. Benzema, Modrić, de Jong, Jordi Alba and ter Stegen in 2020/21, Costil 2019/20 and 2020/21. 113 of them are in 2021/22, mostly short spells. League totals don't show it. |
 | P5 | As an analyst, I want the 561 rows on `docs/player_match_review.csv` reviewed by a person (the `decision` column), so that the 308 medium matches are confirmed and the 253 weak or unmatched rows are fixed where possible. | Could | Story 3.3: medium matches are accepted now and flagged `fb_match_review`. Weak and unmatched rows have no FBref stats (0.29% of the minutes). |
+| P6 | As an analyst, I want red cards counted from `game_events` where `appearances.red_cards` misses them, so that card rates and suspensions aren't understated. | Should | Found in Story 4.2: `appearances.red_cards` is 0 for every 2025/26 Premier League row, while `game_events` records 44 red or second-yellow cards; 2024/25 has 26 against 52. The Sprint 2 card features are affected. |
+| P7 | As an analyst, I want two Story 4.1 details fixed: the "Demo: Brentford" cell of `12_squad_snapshot.ipynb` shows Manchester United, and "Leeds" on 2025-07-06 gives "unknown club" instead of "not in the Premier League in 2024/25". | Could | Found in Story 4.2's investigation. Neither changes a squad. |
 | P2 | As a sporting director, I want per-90 rates adjusted for league strength, so that 15 goals in the Eredivisie aren't valued like 15 in the Premier League. | Could | Percentiles within the league (`*_pct_league`) are the only adjustment now. |
 
 ### Later stories, from the project brief (to be refined and prioritised)
