@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1 (the squad snapshot), Story 4.2 (depth, dependency and succession) and Story 4.3 (quality against peers) are built.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1 (the squad snapshot), Story 4.2 (depth, dependency and succession), Story 4.3 (quality against peers) and Story 4.4 (ranked needs; weights confirmed by the product owner (2026-12-30)) are built.
 
 ## Data
 
@@ -53,18 +53,20 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `squad_snapshot.ipynb` | 4.1 | a club's squad on a date: transfers applied, youth sides, inclusion decisions with reasons, conflicts, `squad_snapshot`, `load_squad_snapshot` |
 | `squad_depth.ipynb` | 4.2 | per club and role on a date: depth roles, minutes tiers, proven depth against a target, minutes concentration and departures, single points of failure, ageing and expiring key players with successors, findings with explanations, confidence flags, `squad_depth`, `load_depth` |
 | `squad_quality.ipynb` | 4.3 | per club and role: last season's output against the other clubs and the 5 just above, noise-aware index and rank, the same for the players now in the squad, findings, `squad_quality`, `load_quality` |
+| `squad_needs.ipynb` | 4.4 | per club: 3 to 5 needs ranked by a score from quality, depth and succession, each with a type, reasons, a target profile (age, minutes, key stats) and a confidence, `squad_needs`, `load_needs` |
 
-Each one has a run notebook (`01_` … `14_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_14_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `15_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_15_`) that runs pytest with ipytest.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
           08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot 13_squad_depth \
-          14_squad_quality \
+          14_squad_quality 15_squad_needs \
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
-          test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality; do
+          test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
+          test_15_squad_needs; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -150,6 +152,16 @@ roles, metrics, findings = squad_quality("Brentford", "2024-07-06", data)   # an
 
 `roles` has 9 rows per club with the index and rank of the role's output, the gap to the 5 clubs just above, `p_bottom` (the chance that it is really in the bottom quarter), the same for the players now in the squad, flags and a confidence. `metrics` holds the numbers and weights behind each index. Output depends on the team as well as the players, so a weak role is a place to look, not a verdict on a player. A date before the Premier League season is over gives an error, because the season totals have no dates.
 
+## Ranked needs
+
+```python
+%run ./squad_needs.ipynb                       # from notebooks/
+needs, components, targets = load_needs()      # the 20 clubs on 2026-07-06
+needs, components, targets = squad_needs("Brentford")      # one club; an unknown name gives an error with suggestions
+```
+
+`needs` has 3 to 5 rows per club in rank order, each with a score, type (`starter_upgrade`, `depth`, `succession`), priority, reasons, data gaps, target profile and confidence. `components` shows how all 9 roles scored, and `targets` holds the key stats with their thresholds. **The weights are confirmed by the product owner (2026-12-30)**; they are in one cell (`NEED_SETTINGS`), each with its reason. A need describes a kind of player and never names one.
+
 ## Documentation
 
 | File | What it holds |
@@ -171,6 +183,7 @@ roles, metrics, findings = squad_quality("Brentford", "2024-07-06", data)   # an
 | `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`, `youth_club_crosswalk.csv` | squads, decisions and open cases per club, the meaning of every column, every conflict, youth sides mapped to clubs (Story 4.1) |
 | `docs/squad_depth_report.md`, `squad_depth_dictionary.csv`, `squad_depth_findings.csv` | depth, dependency and succession per club and role, the settings and their evidence, demos, leakage and reconciliation checks, the meaning of every column, every finding (Story 4.2) |
 | `docs/squad_quality_report.md`, `squad_quality_dictionary.csv`, `squad_quality_findings.csv` | rank of every role at every club, metrics, weights and settings, demos, evidence for the method, limitations, the meaning of every column, every finding (Story 4.3) |
+| `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv` | the ranked needs of every club with reasons and confidence, the weights and why, how much they matter, the Brentford demo, limitations, the meaning of every column (Story 4.4) |
 | `docs/squad_review_proposals.csv` | proposed status, evidence and source links for the 62 Story 4.1 `review` players; not applied until `approved_decision` is filled in by the product owner |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

@@ -1,0 +1,82 @@
+table,column,meaning,dtype,missing_pct
+needs,snapshot_date,The date the squad describes (Story 4.1).,datetime64[us],0.0
+needs,season,The season behind the minutes and the output (2025 = 2025/26).,int64,0.0
+needs,club_id,Transfermarkt ID of the club.,int64,0.0
+needs,club_name,Name of the club.,str,0.0
+needs,need_rank,Rank of the need within the club (1 = most urgent).,int64,0.0
+needs,depth_role,"Target role: one of GK, CB, FB-L, FB-R, CM, AM, W-L, W-R, CF (Story 4.2).",str,0.0
+needs,role_name,The role in words.,str,0.0
+needs,need_type,"'starter_upgrade' (a signing who starts: the role is weak or a starting place is open), 'depth' (a proven backup is missing) or 'succession' (a key player is ageing or has a contract that is ending).",str,0.0
+needs,score,"Priority score, 0 to 95 with the current settings: the largest of the three points columns + support_points. Rounded to 1 decimal.",float64,0.0
+needs,priority,"'high' (score 45+), 'medium' (25+) or 'low'.",str,0.0
+needs,lead,"Component with the most points: 'quality', 'depth' or 'succession' (ties: in this order).",str,0.0
+needs,quality_points,Points for weak output: 70 x quality.,float64,0.0
+needs,depth_points,Points for missing proven players: 60 x depth_score.,float64,0.0
+needs,succession_points,Points for the key player most at risk: 40 x urgency x exposure.,float64,0.0
+needs,support_points,25% of the points of the two components that don't lead.,float64,0.0
+needs,confidence,"'high', 'medium' or 'low': how good the evidence of the leading component is. Not how urgent the need is.",str,0.0
+needs,confidence_reason,Why.,str,0.0
+needs,reasons,"The evidence in sentences, separated by ' | ', the leading component first.",str,0.0
+needs,findings,"The Story 4.2 and 4.3 findings on the role that support the need, with their severity, worst first, separated by ';'. Empty when no finding rule covers it (e.g. a role that is weak only against the club's own other roles).",str,0.0
+needs,data_gaps,"What is missing or assumed behind the need, separated by ' | '.",str,0.0
+needs,target_age_min,"Youngest target age, in whole years on the snapshot date.",int64,0.0
+needs,target_age_max,Oldest target age.,int64,0.0
+needs,target_min_minutes,League minutes a target should have played last season.,int64,0.0
+needs,target_stats,"The key stats with their thresholds, in words, separated by '; ' (as numbers in the targets table).",str,0.0
+components,snapshot_date,The date the squad describes.,datetime64[us],0.0
+components,season,The season behind the numbers.,int64,0.0
+components,club_id,Transfermarkt ID of the club.,int64,0.0
+components,club_name,Name of the club.,str,0.0
+components,depth_role,The role.,str,0.0
+components,eligible,False for a role the club hardly uses: it can't be a need.,bool,0.0
+components,excluded_reason,Why it isn't eligible.,str,96.67
+components,order,"Order within the club, best score first (roles that aren't eligible last).",int64,0.0
+components,returned,True when the role is one of the club's needs.,bool,0.0
+components,index_now,"Output index of the role for the players now in the squad (Story 4.3 squad_index), or last season's played_index if they can't be compared.",float64,0.56
+components,rank_now,Its rank.,Int64,0.56
+components,index_view,'squad' or 'played': which of the two it is.,str,0.56
+components,league_part,"How far index_now is below the league average, as a share of 2 standard deviations (0 to 1).",float64,3.33
+components,peers_part,The same against the median of the clubs just above in the table (peer_index).,float64,3.33
+components,own_team_part,The same against the mean of the club's other roles last season.,float64,3.33
+components,quality_factor,"0.5 when Story 4.3's confidence is low, else 1.",float64,3.33
+components,quality,(0.40 league + 0.30 peers + 0.30 own team) x quality_factor; 0 for a role now in the top quarter; empty when the role has no index.,float64,3.33
+components,place_open,"True when proven depth is below the starting places, or players who left had 50%+ of the minutes and at least 1 proven player is missing.",bool,0.0
+components,cover_part,Share of the backup places (target - starters_needed) without a proven player.,float64,0.0
+components,departures_part,Share of the role's league minutes played by players who have left (Story 4.2 departure_gap).,float64,0.0
+components,reliance_part,"Load of the top squad player when no other proven player covers the role, else 0.",float64,0.0
+components,depth_factor,"0.5 when Story 4.2's confidence is low, else 1.",float64,0.0
+components,depth_score,(0.30 place open + 0.40 cover + 0.15 departures + 0.15 reliance) x depth_factor; 0 when the depth target is met.,float64,0.0
+components,succession_player_id,The at-risk key player with the highest urgency x exposure.,Int64,73.89
+components,succession_player,Name of that player.,str,73.89
+components,urgency,"Sum of 0.7 (high age), 0.4 (watch age) and 0.5 (contract ends within 12 months), at most 1.",float64,73.89
+components,exposure,"What is left without that player: 1.0 no successor, 0.8 unknown minutes, 0.6 emerging; with a proven successor 0.6 short, 0.3 starters only, 0.1 full.",float64,73.89
+components,exposure_status,Story 4.2 succession_status of that player.,str,73.89
+components,succession,urgency x exposure; 0 when nobody is at risk.,float64,0.0
+components,quality_points,70 x quality.,float64,0.0
+components,depth_points,60 x depth_score.,float64,0.0
+components,succession_points,40 x succession.,float64,0.0
+components,lead,Component with the most points.,str,0.0
+components,lead_points,Its points.,float64,0.0
+components,support_points,25% of the other two.,float64,0.0
+components,score,"lead_points + support_points, to 1 decimal.",float64,0.0
+components,priority,"'high' (45+), 'medium' (25+) or 'low'.",str,0.0
+components,need_type,Type the role has if it is returned.,str,0.0
+components,confidence,Confidence of the leading evidence.,str,0.0
+targets,snapshot_date,The date the squad describes.,datetime64[us],0.0
+targets,club_id,Transfermarkt ID of the club.,int64,0.0
+targets,club_name,Name of the club.,str,0.0
+targets,need_rank,Rank of the need.,int64,0.0
+targets,depth_role,Target role.,str,0.0
+targets,need_type,Type of the need.,str,0.0
+targets,stat_order,Order of the stat in the profile (1 = heaviest in Story 4.3).,int64,0.0
+targets,feature,Column of player_season_features to compare a player on.,str,0.0
+targets,label,The stat in words.,str,0.0
+targets,direction,'at least' or 'at most'.,str,0.0
+targets,threshold,The value asked of a target.,float64,0.0
+targets,basis,"'league_percentile', or 'current_squad' when the club's own players are already better than that (starter upgrades only).",str,0.0
+targets,percentile,"Percentile used among the reference players (for 'at most', counted from the best).",float64,0.0
+targets,league_value,The value at that percentile.,float64,0.0
+targets,current_squad_value,Minutes-weighted mean of the squad's players in the role (starter upgrades only; empty when none has the stat).,float64,48.76
+targets,reference_players,Premier League players behind the percentile.,int64,0.0
+squad_needs.csv only,target_stat_names,The key stats of the target profile (their thresholds are in the gitignored tables).,str,0.0
+squad_needs.csv only,target_stat_percentile,Percentile among Premier League players in the role that the thresholds are set at (a starter upgrade asks at least the current squad's level).,float64,0.0

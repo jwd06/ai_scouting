@@ -1,7 +1,7 @@
 # Sprint 4 — Club squad needs analysis
 
-**Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Stories 4.4 to 4.6 are not started (scope
-set by the product owner, 2026-12-26).
+**Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Story 4.4 is
+done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are not started (scope set by the product owner, 2026-12-26).
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
@@ -11,7 +11,8 @@ calculated in Python and the evidence behind it.
 | 4.1 | Squad snapshot | Must | Done (2026-12-26), waiting for review |
 | 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review |
 | 4.3 | Quality against peers | Must | Done, approved by the product owner (2026-12-30) |
-| 4.4 to 4.6 | Ranked needs, backtest, thin shortlist | Must / Should | Not started |
+| 4.4 | Ranked needs | Must | Done; weights confirmed by the product owner (2026-12-30) |
+| 4.5, 4.6 | Backtest, thin shortlist | Should | Not started |
 
 ## Story 4.1: squad snapshot
 
@@ -378,4 +379,127 @@ being shown. `estimated_xg_share` and the flag were added; no index, rank, statu
 ```bash
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/14_squad_quality.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_14_squad_quality.ipynb
+```
+
+## Story 4.4: ranked needs
+
+**Data as of 2026-07-06** (Transfermarkt version 679; FBref-derived tables of Sprint 3). Minutes and output are of the 2025/26 season.
+
+**Weights and thresholds: confirmed by the product owner (2026-12-30).**
+
+**Built**
+
+- `notebooks/squad_needs.ipynb` (module). `squad_needs("Brentford")` returns three tables: needs, components (all 9 roles) and targets.
+  It reads the saved tables of Stories 4.2 and 4.3 and measures nothing again. All 20 clubs take under a second.
+- `notebooks/15_squad_needs.ipynb` (run) and `notebooks/test_15_squad_needs.ipynb` (110 tests).
+- `data/clean/679/squad_needs.parquet` (71 needs), `squad_needs_components.parquet` (180 roles), `squad_needs_targets.parquet` (201 key
+  stats). All gitignored, read with `load_needs()`.
+- `docs/squad_needs_report.md`, `squad_needs_dictionary.csv` (every column), `squad_needs.csv`. The thresholds of the key stats are in the docs for
+  Brentford only, because the FBref licences allow no redistribution; the gitignored tables have them for every club.
+
+**Method in brief**
+
+- **One need per role**, so a club can't get the same need twice or two that contradict each other. Roles the club hardly uses are left out.
+- **Three components**, each 0 to 1 times its maximum points: quality (70), depth (60), succession (40).
+- **Score = the largest + 25% of the other two** (at most 95). The parts aren't simply added, because a weak role, a depth gap and a
+  departure are often the same hole.
+- **Type:** an open starting place is always a `starter_upgrade`; otherwise the leading component decides.
+- **Priority:** high from 45, medium from 25, else low. Every club gets 3 needs; a fourth and fifth only from medium up.
+- **Ties:** leading points, then confidence, then the weaker role, then a fixed role order.
+- **Confidence** is that of the story behind the leading component, and lower when the current squad can't be compared or the only
+  successor has unknown minutes.
+- **Target profile:** age band, minutes and up to 3 key stats, taken from this season's Premier League players in the role.
+
+**Weights and the reasoning** (every setting is in `NEED_SETTINGS`; the full list is in the report)
+
+| Setting | Value | Why |
+|---|---|---|
+| Most points | quality 70, depth 60, succession 40 | A weak starter costs points every week. A missing backup costs points only when someone is out. Succession usually leaves up to a year, and a new contract can solve part of it. |
+| Share of the other two | 25% | They often describe the same hole, but two problems should rank above one. |
+| Quality | league 40%, clubs just above 30%, own other roles 30% | The league average is the plainest sign of weakness. The other two show what it takes to climb and what to fix first. |
+| Full quality points | 2 standard deviations below | Close to the worst seen (-2.3 and -2.5), so only the weakest roles get them. |
+| Depth | open starting place 30%, backup cover 40%, minutes that left 15%, reliance on one player 15% | Cover is the basic question of depth. An open place is more serious but rarer. The last two add urgency to a gap; they aren't gaps by themselves. |
+| Succession urgency | high age 0.7, watch age 0.4, contract within 12 months 0.5 | A contract can be renewed, age can't. |
+| Succession exposure | no successor 1, unknown minutes 0.8, emerging 0.6; proven successor 0.6 / 0.3 / 0.1 by what is left | How much is lost if the player goes. |
+| Low confidence | quality or depth points halved | Weak evidence shouldn't top a ranking. |
+| Priority | high 45, medium 25 | 25 is about one missing backup (24 points); 45 is about an open starting place (42 points). |
+| Key stat level | starter 60th percentile, successor 50th, backup 40th | A starter must also be at least at the current squad's level. |
+
+**Results (2026-07-06)**
+
+- **71 needs at 20 clubs** (3 to 5 each): 16 high, 43 medium, 12 low priority. 38 starter upgrades, 25 depth, 8 succession. Confidence: 22 high,
+  45 medium, 4 low.
+- **Highest scores:** Burnley centre-back (60.1), Everton left wing (58.8), Fulham centre-forward (58.8), Sunderland right wing (58.1).
+- **No strong need:** Chelsea and Leeds get three needs that are all low priority.
+- **Brentford:**
+
+| # | Role | Type | Score | Priority | Confidence | Main evidence |
+|---|---|---|---|---|---|---|
+| 1 | Left-back | starter upgrade | 44.8 | medium | medium | 17th of 20, 1.61 standard deviations below the clubs just above. Three proven players, so numbers aren't the problem. |
+| 2 | Right-back | depth | 36.1 | medium | high | Kayode played 95% of the minutes; no other proven player in the role. |
+| 3 | Centre-back | starter upgrade | 16.7 | low | medium | 16th of 20; 3 proven against a target of 4. Listed because every club gets 3. |
+
+**Checks**
+
+- **Brentford by hand** (run notebook): ages, contracts and minutes of all 41 squad players equal the raw CSVs, and the three scores were worked
+  out again without the module's functions.
+- **All 180 roles:** the tests recompute every component and score from the 4.2 and 4.3 tables with the weights written out as numbers.
+- **29 of the 31 roles with a high-severity finding** in Story 4.2 or 4.3 are needs. The other two score below their club's needs: Wolves
+  centre-forward (4th) and Burnley right wing (8th).
+- **How much the weights matter:** under 10 other settings, 15 to 20 of the 20 clubs keep the same first need, and 54 to 60 of the 60 top-3
+  roles stay in the top 3. The top 3 is stable; the order inside it is less so.
+- **The profiles are realistic:** each is met on role, age and minutes by 45 or more of last season's big-5 players. All key stats as well: a
+  median of 10 for a starter upgrade, but only 1 for two of them (Bournemouth and Brentford centre-back).
+- **32 deliberate errors** were put in a copy of the module. The first version of the tests missed 2 (the age limit from the player to follow, and
+  leavers counted in the current squad's level); two tests were extended or added, and all 32 are now caught.
+- Regression: `test_12` (69), `test_13` (109) and `test_14` (83) still pass. No completed story was changed.
+
+**Acceptance criteria** (in `docs/backlog.md`)
+
+| Criterion | Evidence in `test_15` |
+|---|---|
+| AC1 every club, 3 to 5 needs | `test_every_club_has_three_to_five_ranked_needs`, `test_number_of_needs`, `test_unknown_club_errors_on_the_real_clubs`, `test_unknown_club_and_bad_inputs` |
+| AC2 traceable score | `test_scores_recompute_from_the_source_tables`, `test_points_add_up_to_the_score`, `test_quality`, `test_depth`, `test_succession`, `test_settings_are_consistent_documented_and_confirmed` |
+| AC3 deterministic, ties | `test_ties`, `test_order_and_ties_on_the_real_clubs`, `test_same_input_same_output_in_any_row_order`, `test_one_club_equals_its_part_of_the_whole_and_the_saved_tables` |
+| AC4 types, no duplicates or contradictions | `test_need_types`, `test_one_hole_is_one_need`, `test_an_open_starting_place_is_never_a_backup_or_succession_need`, `test_types_and_evidence_never_contradict` |
+| AC5 reasons from the data, no target named | `test_reasons_use_the_numbers`, `test_reasons_use_real_values_of_the_club`, `test_no_target_is_named` |
+| AC6 target profile | `test_age_band`, `test_target_stats`, `test_target_profiles_come_from_the_data`, `test_a_succession_target_is_younger_than_the_player_to_follow` |
+| AC7 confidence and missing data | `test_confidence_follows_the_leading_evidence`, `test_missing_data_is_disclosed`, `test_unknown_quality_adds_nothing_and_is_said`, `test_confidence_and_missing_data_on_the_real_clubs` |
+| AC8 weak needs labelled | `test_a_club_without_weaknesses_still_gets_three_low_needs`, `test_weak_needs_are_labelled_and_extra_needs_are_strong` |
+| AC9 earlier stories reused, unchanged | `test_the_inputs_are_not_changed`; input files hashed before and after in the run notebook |
+| AC10 documented and tested | `test_docs`, `test_no_fbref_thresholds_in_the_committed_files_except_the_demo`, `test_brentford_demo` |
+
+**Known limitations**
+
+- **The weights are judgement**, not fitted or tested. Story 4.5 will compare them with what clubs did.
+- **The data stops on 6 July 2026.** A need may already be solved, and later departures are missing.
+- **Quality can miss a hole that a leaver made.** Liverpool's right wing gets 0 quality points because last season's output, 58% of its minutes
+  from players who left, was strong and the current squad can't be compared. It is still their first need, through depth, and the need says so.
+- **Every role counts the same.** The score doesn't say that a centre-forward matters more than a left-back.
+- **Goalkeepers are hardly measured.** Their quality points are halved, and their profile has one stat, a team number.
+- **Players with unknown minutes can hide depth.** They never count as proven; the need says how many there are.
+- **A role just under half a starting place is left out** (Crystal Palace left wing: 1,701 of the 1,710 minutes needed).
+- **No injury, wage or contract-option data**, and nothing about a new coach's plans.
+- The profile isn't tactical fit (L4), has no price (L6) and no pressing stat.
+
+**Decided by the product owner (2026-12-30)**
+
+- **Weights:** kept as proposed, 70 / 60 / 40 for quality, depth and succession.
+- **Priority:** high from 45, medium from 25. Brentford's left-back (44.8) stays medium.
+- **An open starting place** is a starter upgrade, even when depth leads.
+
+No other setting was changed, so the ranking is the one shown above.
+
+**Retrospective**
+
+- *Went well:* a trial run on all 20 clubs before writing the tests showed that Manchester United's midfield and Liverpool's right wing ranked too
+  low, which led to the separate "open starting place" part.
+- *To improve:* this also means the weights were set while looking at these 20 clubs, so the result on them proves nothing. The backtest
+  must use other seasons. Reading the whole report found a wrong sentence (Crystal Palace's left wing) that no test had caught.
+
+**How to run** (from the repo root, after `13` and `14`)
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/15_squad_needs.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_15_squad_needs.ipynb
 ```

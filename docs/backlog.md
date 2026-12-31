@@ -183,7 +183,7 @@ request can be scored.
 calculated in Python and the evidence behind it.
 
 Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26), and Story 4.3 is built and approved
-(product owner, 2026-12-30). Stories 4.4 to 4.6 are not started; they are
+(product owner, 2026-12-30). Story 4.4 is built, with its weights confirmed (product owner, 2026-12-30). Stories 4.5 and 4.6 are not started; they are
 described in `CLAUDE.md` and get their acceptance criteria here when the product owner starts them.
 
 ### 4.1 Squad snapshot — Must — Done
@@ -278,6 +278,32 @@ It uses Story 4.2's 9 roles and Story 4.1's squads. No needs ranking or target p
 - **Status: Done, approved by the product owner (2026-12-30)** subject to the documented limitations. `notebooks/14_squad_quality.ipynb`:
   180 role rows (174 ranked, 6 thin), 68 findings (15 high, 31 medium, 22 low). Docs: `docs/squad_quality_report.md`,
   `squad_quality_dictionary.csv`, `squad_quality_findings.csv`. Tests: `test_14` (83).
+
+### 4.4 Ranked needs — Must — Done
+
+As a sporting director, I want needs ranked by score, each with a type (starter upgrade, depth or succession), reasons and a target
+profile (role, age band, key stats), so that I know what to buy first and what kind of player to look for.
+
+It reads the tables of Stories 4.2 and 4.3 and measures nothing again. No backtest (Story 4.5), no shortlist (Story 4.6).
+
+- **AC1. Every club, 3 to 5 needs.** Each has a rank, score, type, reasons, target profile and confidence. An unknown or ambiguous club name
+  gives a clear error.
+- **AC2. Traceable.** Every score can be recomputed in Python from its components, and they from the 4.2 and 4.3 tables. All weights and
+  thresholds are in one settings cell, each with its reason.
+- **AC3. Same input, same ranking**, in any row order, with a documented tie-break.
+- **AC4. Consistent.** One need per role. No depth need where the target is met, no succession need without a player at risk, no
+  quality-led upgrade for a role now in the top quarter.
+- **AC5. Evidence.** The reasons use the values of the tables. No transfer target is named and nothing is said about availability.
+- **AC6. Target profile.** Role, age band, minimum minutes and key stats, with thresholds computed from Premier League players in the role.
+- **AC7. Confidence and missing data.** Confidence is never better than that of the evidence that leads. Missing data and assumptions are
+  listed per need and never filled in.
+- **AC8. Weak needs are labelled.** A club with fewer than 3 strong needs still gets 3, the weak ones as low priority.
+- **AC9. Earlier stories are reused and unchanged.**
+- **AC10. Documented and tested.** Every column is in the dictionary, the report states the date of its data, and the Brentford demo is checked
+  against the squad.
+- **Status: Done (2026-12-30). Weights confirmed by the product owner (2026-12-30).** `notebooks/15_squad_needs.ipynb`: 71 needs at 20
+  clubs (16 high, 43 medium, 12 low priority). Docs: `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv`. Tests: `test_15`
+  (110).
 
 ---
 
