@@ -1,0 +1,53 @@
+table,column,meaning,dtype,missing_pct
+shortlists,snapshot_date,The date of the data. Later transfers and market values are not in it.,datetime64[us],0.0
+shortlists,season,Season of the minutes and stats (2025 = 2025/26).,int64,0.0
+shortlists,club_id,The club that has the need.,int64,0.0
+shortlists,club_name,Its name.,str,0.0
+shortlists,need_rank,Rank of the need at the club (Story 4.4).,int64,0.0
+shortlists,depth_role,The role to fill.,str,0.0
+shortlists,need_type,Type of the need (Story 4.4).,str,0.0
+shortlists,shortlist_rank,"Place on the shortlist. Highest score first; ties: more league minutes, then the lower player_id.",int64,0.0
+shortlists,player_id,Transfermarkt player ID.,int64,0.0
+shortlists,player_name,Player name.,str,0.0
+shortlists,player_role,The player's main role last season. Can be the other side only with either_side.,str,0.0
+shortlists,age,Age in whole years on snapshot_date.,int64,0.0
+shortlists,season_club_name,The club of the stats: where the player had the most league minutes in the season.,str,0.0
+shortlists,league_competition_id,"League of the player's stats row in the feature table (GB1 Premier League, ES1 La Liga, IT1 Serie A, L1 Bundesliga, FR1 Ligue 1, or another league for a player who also played outside the big 5).",str,0.0
+shortlists,latest_club_name,The club after the latest transfer up to snapshot_date; the same as season_club_name when there was no later move.,str,0.0
+shortlists,latest_move_date,Date of the transfer to latest_club_name. Empty when it is the club of the stats.,datetime64[us],93.24
+shortlists,minutes_league,"League minutes in the season, all leagues with data.",int64,0.0
+shortlists,market_value_eur,Latest dated Transfermarkt market value in euros on or before snapshot_date. Not a fee.,float64,0.0
+shortlists,market_value_date,Date of that market value.,datetime64[us],0.0
+shortlists,score,"0 to 100: the sum of the points_ columns. A comparison with last season's big-5 players of the role, not a prediction.",float64,0.0
+shortlists,coverage,Share of the role's usable weight for which the player has stats (1 = all).,float64,0.0
+shortlists,pct_npxg,"Percentile (100 = best) for non-penalty xG per 90, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,38.03
+shortlists,pct_goals,"Percentile (100 = best) for league goals per 90 (penalties included), among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,63.38
+shortlists,pct_xag,"Percentile (100 = best) for expected assists per 90, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,30.56
+shortlists,pct_prog_passes,"Percentile (100 = best) for progressive passes per 90, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,38.45
+shortlists,pct_prog_carries,"Percentile (100 = best) for progressive carries per 90, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,35.63
+shortlists,pct_aerials_won,"Percentile (100 = best) for aerial duels won per 90, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,84.51
+shortlists,pct_team_conceded,"Percentile (100 = best) for team goals conceded per 90 with the player on the pitch, among big-5 players of the role with 900+ league minutes. Empty: not part of the role's score, or missing.",float64,91.55
+shortlists,points_npxg,Points of the score that come from non-penalty xG per 90.,float64,38.03
+shortlists,points_goals,Points of the score that come from league goals per 90 (penalties included).,float64,63.38
+shortlists,points_xag,Points of the score that come from expected assists per 90.,float64,30.56
+shortlists,points_prog_passes,Points of the score that come from progressive passes per 90.,float64,38.45
+shortlists,points_prog_carries,Points of the score that come from progressive carries per 90.,float64,35.63
+shortlists,points_aerials_won,Points of the score that come from aerial duels won per 90.,float64,84.51
+shortlists,points_team_conceded,Points of the score that come from team goals conceded per 90 with the player on the pitch.,float64,91.55
+shortlists,key_stats_met,"How many key stats of the need's target profile the player reaches. Shown, not filtered on.",int64,0.0
+shortlists,key_stats_known,How many of them are known for the player.,int64,0.0
+shortlists,key_stats_total,How many key stats the need has.,int64,0.0
+shortlists,data_flags,"Notes on the data, separated by ';': partial_stats = at least one of the role's stats is missing; the score uses the others; low_minutes = fewer than 900 league minutes; compared with the reference group, but not part of it; small_sample = at least one of the role's FBref stats rests on fewer than 450 minutes (they cover the big-5 leagues only); estimated_xg = part or all of the player's xG is our own estimate (Story 3.4); match_review = the link between the player's two data sources is on the manual-review list (Story 3.3); no_market_value = no market value on or before the data date; old_market_value = the latest market value is more than 365 days old; moved = the latest transfer took the player to another club than the club of the stats (see latest_club_name); a loan return counts; no_club = the latest transfer entry says without club, retired or unknown; own_player = the stats were made at the club that has the need; the player is no longer in its squad.",str,0.0
+funnels,snapshot_date,The date of the data. Later transfers and market values are not in it.,datetime64[us],0.0
+funnels,club_id,The club that has the need.,int64,0.0
+funnels,club_name,Its name.,str,0.0
+funnels,need_rank,Rank of the need at the club (Story 4.4).,int64,0.0
+funnels,depth_role,The role to fill.,str,0.0
+funnels,need_type,Type of the need (Story 4.4).,str,0.0
+funnels,step_order,Order of the step.,int64,0.0
+funnels,step,Name of the step.,str,0.0
+funnels,rule,What a player must meet to stay.,str,0.0
+funnels,players_left,Players left after the step.,int64,0.0
+funnels,removed,Players the step removed.,int64,0.0
+funnels,unknown,"Players reaching the step who have no data for it. They are removed, except at market_value without a limit.",int64,0.0
+funnels,all_key_stats,How many of the players left also reach every key stat of the target profile.,int64,0.0
