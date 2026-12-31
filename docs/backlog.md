@@ -183,8 +183,8 @@ request can be scored.
 calculated in Python and the evidence behind it.
 
 Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26), and Story 4.3 is built and approved
-(product owner, 2026-12-30). Story 4.4 is built, with its weights confirmed (product owner, 2026-12-30). Stories 4.5 and 4.6 are not started; they are
-described in `CLAUDE.md` and get their acceptance criteria here when the product owner starts them.
+(product owner, 2026-12-30). Story 4.4 is built, with its weights confirmed (product owner, 2026-12-30). Stories 4.5 and 4.6 are
+built (2026-12-30) and wait for the product owner's review.
 
 ### 4.1 Squad snapshot — Must — Done
 
@@ -305,6 +305,46 @@ It reads the tables of Stories 4.2 and 4.3 and measures nothing again. No backte
   clubs (16 high, 43 medium, 12 low priority). Docs: `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv`. Tests: `test_15`
   (110).
 
+### 4.5 Backtest — Should — Done, waiting for review
+
+As an analyst, I want the needs flagged at the end of past seasons compared with the roles clubs then signed, so that I know whether the
+ranking is better than a simple baseline.
+
+It uses the Story 4.4 ranking with its confirmed weights and tunes nothing.
+
+- **AC1. Seasons and clubs.** Summers 2018 to 2025, the 17 clubs a year that stay in the league. What is left out is listed with a reason.
+- **AC2. No look-ahead.** Needs use data up to the needs date only, and popularity uses earlier summers only. Later data is used for outcomes only.
+- **AC3. Transparent matching.** Every arrival has one outcome and a role with its source, and the counts add up.
+- **AC4. A verdict by a rule fixed first.** Settings, rules and tests are committed before needs are first compared with signings.
+- **AC5. Everything is reported:** all baselines, metrics and sensitivity checks, whatever the result.
+- **AC6. The ranking is the confirmed one**, unchanged.
+- **AC7. Reproducible**, in any row order, with a fixed seed.
+- **AC8. Brentford demo** with its signings.
+- **AC9. Documented and tested.** The report states the date of its data and the limitations.
+- **Status: Done (2026-12-30), waiting for the product owner's review.** Result: **not shown to be better** than the popularity baseline
+  (48.5% against 54.4%; difference -5.9 points, 95% interval -11.5 to 0.0). Docs: `docs/squad_backtest_report.md`,
+  `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`. Tests: `test_16` (67).
+
+### 4.6 Thin shortlist — Should — Done, waiting for review
+
+As a recruitment analyst, I want a need turned into a basic top 10 (need → filter → score → shortlist), so that the whole flow can be
+demonstrated early.
+
+A first version of L2, with structured filters. No natural language (L1), tactical fit (L4), projection (L5) or budget check (L6).
+
+- **AC1. A club and a need give a ranked top 10.** With fewer matches the list is shorter and says so. No filter is loosened silently.
+- **AC2. Funnel.** The count after every filter is shown and agrees with Story 4.4's profile counts.
+- **AC3. Every listed player meets every filter:** role and side, age, minutes, market value, not in the club's squad.
+- **AC4. Traceable score** from the feature table and the approved role weights, computed in Python.
+- **AC5. Missing data is flagged or counted**, never filled.
+- **AC6. Clear errors** for an unknown club, need or filter value.
+- **AC7. Brentford demo**, checked by hand.
+- **AC8. Same input, same list**, in any row order.
+- **AC9. Documented and tested.** The report states the date of its data and the limitations.
+- **AC10. Earlier tables are reused and unchanged.**
+- **Status: Done (2026-12-30), waiting for the product owner's review.** 71 needs of 20 clubs, each with 10 players. Docs:
+  `docs/shortlist_report.md`, `shortlist_dictionary.csv`. Tests: `test_17` (95).
+
 ---
 
 ## Ready (accepted, not yet in a sprint)
@@ -332,7 +372,7 @@ It reads the tables of Stories 4.2 and 4.3 and measures nothing again. No backte
 | # | Story | Brief requirement |
 |---|---|---|
 | L1 | As a sporting director, I want a natural-language request ("a striker under £40m, under 25, who presses well") turned into validated filters (Pydantic), so that I can ask in plain English. | request interpretation |
-| L2 | As a recruitment analyst, I want a first end-to-end shortlist (request → filter → score → top 10) on the current features, so that the whole flow can be demonstrated early. | thin vertical slice |
+| L2 | As a recruitment analyst, I want a first end-to-end shortlist (request → filter → score → top 10) on the current features, so that the whole flow can be demonstrated early. | thin vertical slice (first version, with structured filters: Story 4.6) |
 | L3 | As a sporting director, I want to see the positions where my club needs reinforcement, so that searches start from real gaps. | squad need |
 | L4 | As a recruitment analyst, I want a tactical-fit score comparing a player's profile with the club's style, so that targets suit how we play. | tactical fit |
 | L5 | As a sporting director, I want next-season performance projected by a model (XGBoost with SHAP explanations), so that I buy future output, not past luck. | performance projection |

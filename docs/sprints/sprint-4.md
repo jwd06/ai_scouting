@@ -1,7 +1,8 @@
 # Sprint 4 — Club squad needs analysis
 
 **Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Story 4.4 is
-done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are not started (scope set by the product owner, 2026-12-26).
+done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are done (2026-12-30) and
+waiting for the product owner's review.
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
@@ -12,7 +13,8 @@ calculated in Python and the evidence behind it.
 | 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review |
 | 4.3 | Quality against peers | Must | Done, approved by the product owner (2026-12-30) |
 | 4.4 | Ranked needs | Must | Done; weights confirmed by the product owner (2026-12-30) |
-| 4.5, 4.6 | Backtest, thin shortlist | Should | Not started |
+| 4.5 | Backtest | Should | Done (2026-12-30), waiting for review. Result: not shown to be better than the baseline |
+| 4.6 | Thin shortlist | Should | Done (2026-12-30), waiting for review |
 
 ## Story 4.1: squad snapshot
 
@@ -502,4 +504,182 @@ No other setting was changed, so the ranking is the one shown above.
 ```bash
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/15_squad_needs.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_15_squad_needs.ipynb
+```
+
+## Story 4.5: backtest
+
+**Data as of 2026-07-06** (Transfermarkt version 679; FBref-derived tables of Sprint 3). Summers 2018 to 2025.
+
+**Answer: not shown to be better.** The needs ranking doesn't beat simply naming the three roles clubs sign most often. If anything it did worse.
+
+**Built**
+
+- `notebooks/squad_backtest.ipynb` (module), `16_squad_backtest.ipynb` (run, 2 to 3 minutes) and `test_16_squad_backtest.ipynb` (67 tests).
+- `data/clean/679/squad_backtest_{needs,signings,results,summary}.parquet` (gitignored), read with `load_backtest()`.
+- `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`.
+
+**Method in brief**
+
+- **Needs:** all 9 roles of each club by the Story 4.4 order, on 30 June (26 July in 2020), with the confirmed weights.
+- **Clubs:** the 17 a year that stay in the league: 136 club-seasons of 24 clubs. 2025/26 is left out, because its window isn't in the data and
+  the weights were set while looking at it.
+- **Outcome:** senior signings (21 or older, or worth 5 million euros or more) after that date and up to 10 October. Loans in count. Loan returns
+  and moves from the club's own youth side don't.
+- **Main metric:** precision@3, the share of the top 3 roles in which the club then signed someone.
+- **Main baseline:** popularity, the roles clubs signed most often in earlier summers.
+- **Verdict:** `better` only if the 95% interval of the difference is entirely above 0 (bootstrap by club).
+- **Rules first:** the design and its unit tests were committed (`844684e`) before the first comparison (`9199313`). The later commits changed no
+  rule, metric or seed, only descriptions, tests and a column type.
+
+**Results**
+
+| Precision@3 | Value | Ranking minus this (points) | 95% interval | Reading |
+|---|---|---|---|---|
+| **Needs ranking** | **48.5%** | | | |
+| Popularity (main baseline) | 54.4% | -5.9 | -11.5 to 0.0 | not shown to be better |
+| Headcount (fewest players per place) | 46.3% | +2.2 | -2.7 to +7.3 | not shown to be better |
+| Random | 43.1% | +5.4 | +1.1 to +9.7 | better |
+
+- **It is a close call between "not shown" and "worse".** With 20 other seeds the rule gives `worse` 8 times and `better` never. On the two secondary
+  metrics, recall@3 and AUC, the ranking is worse than popularity and better than random.
+- **No sensitivity check turns it around:** the difference is -0.5 to -7.1 points in all five.
+- **By summer** it runs from -19.6 (2023) to +9.8 (2025). 17 clubs a year are too few to read much into one summer.
+- **High-priority needs were followed by a signing in 76% of cases**, against 42% for the same roles at other clubs, but there are only 21 of them. Low-priority
+  needs (218 of the 408) say nothing: 43.1% against 43.5%. This is a description, not a test.
+- **Brentford, 2022 to 2025:** 5 of its 12 top-3 needs were followed by a signing; popularity got 6 of 12.
+- **Likely reason, not tested:** a team starts about two centre-backs and two central midfielders, so clubs buy more of them whatever their needs.
+  The score measures how weak a role is, not how many players it takes.
+
+**Checks**
+
+- **Separate recomputation:** a script without the backtest module classified every arrival from the raw CSVs again. It gives 222 hits for popularity, as here, and 201
+  instead of 198 for the ranking. It differs in 32 of 1,146 rows, all explained: 28 are moves to or from a youth side, which it doesn't recognise, and in 4 it started the season on
+  1 August instead of 1 July. With the project's rule for those, it gives 198 and 222 of 408. The past needs themselves were taken from the saved table.
+- **Leakage:** needs rebuilt from data cut at the date are the same, and invented later rows change nothing.
+- **Deliberate errors:** 6 of 6 tried in the review were caught (among them needs dated 60 days later, and popularity seeing the current summer).
+
+**Acceptance criteria** (in `docs/backlog.md`)
+
+| Criterion | Evidence in `test_16` |
+|---|---|
+| AC1 seasons and clubs | `test_eight_summers_of_17_clubs`, `test_staying_clubs`, `test_needs_dates` |
+| AC2 no look-ahead | `test_needs_use_only_data_up_to_the_date`, `test_invented_future_rows_do_not_change_past_needs`, `test_popularity_does_not_see_the_current_or_later_windows`, `test_every_signing_is_dated_in_its_window`, `test_features_and_estimates_do_not_feed_the_ranking` |
+| AC3 matching | `test_no_arrival_is_dropped_and_the_funnel_adds_up`, `test_outcomes`, `test_role_of_a_signing`, `test_signings_can_be_built_again` |
+| AC4 verdict rule | `test_the_verdict_follows_the_fixed_rule`, `test_verdict_rule`; the order of the commits |
+| AC5 all reported | `test_all_baselines_metrics_and_checks_are_reported` |
+| AC6 confirmed ranking | `test_the_ranking_is_the_confirmed_one`, `test_the_ranking_itself_is_not_changed_by_the_signings` |
+| AC7 reproducible | `test_same_results_in_any_row_order`, `test_compare_is_reproducible_in_any_row_order`, `test_docs_are_reproducible_and_complete` |
+| AC8 demo | `test_brentford_demo`; hand check in the run notebook |
+| AC9 documented and tested | `test_docs_are_reproducible_and_complete`, `test_every_column_has_a_meaning` |
+
+**Known limitations**
+
+- **Clubs don't always buy what they need**, so a signing shows what a club did, not what was right.
+- **The sample is small.** It could find a true difference of about 8 points; a smaller one would probably be missed.
+- **Past needs are poorer than today's:** no contract dates, no goalkeeper stats before 2024/25, and many squad players without a role.
+- **Hindsight in the design can't be removed.** The people who chose the thresholds of Stories 4.2 to 4.4 had seen these seasons' data.
+- **Matching isn't perfect.** Some free returns are read as loan returns (Gündoğan 2024), and a few senior players who joined a youth side count.
+
+## Story 4.6: thin shortlist
+
+**Data as of 2026-07-06** (Transfermarkt version 679; FBref-derived tables of Sprint 3). Stats are of the 2025/26 season.
+
+**Built**
+
+- `notebooks/shortlist.ipynb` (module). `shortlist("Brentford", need_rank=1, max_value_eur=40_000_000)` returns the need, the filters used, the count
+  after each filter, the players and a note.
+- `notebooks/17_shortlist.ipynb` (run) and `test_17_shortlist.ipynb` (95 tests).
+- `data/clean/679/squad_shortlists.parquet` and `squad_shortlist_funnels.parquet` (gitignored), read with `load_shortlists()`.
+- `docs/shortlist_report.md`, `shortlist_dictionary.csv`.
+
+**Method in brief**
+
+- **Need:** role, age band and minimum minutes come from Story 4.4. The caller can change them.
+- **Filters, in this order:** big-5 player with FBref stats, role and side, age, league minutes, not in the club's squad or under review, market value.
+- **Score (0 to 100):** the weighted mean of the player's percentiles on the role's stats, with the approved Story 4.3 weights. The comparison group is the big-5 players
+  of the role with 900 or more minutes.
+- **Missing stats** are left out and the other weights scaled up. Below 50% coverage a player gets no score and is counted.
+- **Fewer than 10 matches** give a shorter list. No filter is loosened.
+
+**Example: Brentford, need 1 (left-back, 22 to 28 years, 1,500 or more minutes), no budget**
+
+2,680 players → 141 left-backs → 76 in the age band → 41 with the minutes → 40 not already at Brentford → 39 scored.
+
+| # | Player | Club | Age | Market value | Score |
+|---|---|---|---|---|---|
+| 1 | David Raum | RB Leipzig | 28 | €25m | 87.6 |
+| 2 | Romain Perraud | Lille | 28 | €7m | 87.3 |
+| 3 | Pep Chavarría | Rayo Vallecano | 28 | €10m | 85.0 |
+| 4 | Alejandro Balde | Barcelona | 22 | €50m | 78.9 |
+| 5 | Quentin Merlin | Rennes | 24 | €15m | 78.1 |
+| 6 | Juan Miranda | Bologna | 26 | €15m | 75.9 |
+| 7 | Caio Henrique | Monaco | 28 | €12m | 74.0 |
+| 8 | Álvaro Carreras | Real Madrid | 23 | €50m | 71.9 |
+| 9 | Abner | Lyon | 26 | €10m | 70.3 |
+| 10 | Matteo Ruggeri | Atlético Madrid | 23 | €28m | 70.2 |
+
+With a limit of €40m, Balde and Carreras drop out, and Adrien Truffert (69.6) and Neco Williams (68.9) come in.
+
+**All 20 clubs:** 71 needs, each with 10 players (710 places, 124 different players). The smallest pool has 37 candidates (Fulham right-back).
+
+**Checks**
+
+- **Separate recomputation:** a script without the shortlist module took ages, minutes and values from the raw CSVs. It gives the same players, order and scores
+  for Brentford's three needs and the €40m list.
+- **Deliberate errors:** 4 of 4 tried in the review were caught (weights ignored, missing stats as 0, own squad not removed, another comparison group).
+
+**Acceptance criteria** (in `docs/backlog.md`)
+
+| Criterion | Evidence in `test_17` |
+|---|---|
+| AC1 ranked top 10 | `test_every_need_of_the_20_clubs_has_a_ranked_list`, `test_nobody_left_out_scores_higher`, `test_a_short_list_says_so_and_is_not_loosened` |
+| AC2 funnel | `test_the_funnels_add_up`, `test_reconciles_with_the_profile_pool_of_story_44` |
+| AC3 filters | `test_every_listed_player_meets_every_filter` |
+| AC4 traceable score | `test_scores_recompute_from_the_feature_table`, `test_points_add_up`, `test_weights_are_the_approved_ones_scaled_to_one` |
+| AC5 missing data | `test_missing_data_is_flagged`, `test_a_missing_stat_is_not_filled`, `test_too_few_stats_give_no_score_and_are_counted` |
+| AC6 errors | `test_unknown_club_or_need`, `test_bad_requests_give_a_clear_error` |
+| AC7 demo | `test_brentford_demo`; hand check in the run notebook |
+| AC8 deterministic | `test_row_order_does_not_matter`, `test_one_club_equals_its_part_of_the_whole_and_the_saved_tables` |
+| AC9 documented and tested | `test_the_docs_are_reproduced_exactly`, `test_the_report_and_dictionary`, `test_no_fbref_stat_values_in_the_committed_files` |
+| AC10 inputs unchanged | `test_a_shortlist_changes_no_input` |
+
+**Known limitations**
+
+- **A shortlist is a place to start looking, not a recommendation to buy.** Unlikely targets, such as Real Madrid starters, are not removed.
+- **Big-5 leagues only** (P1), with no adjustment for league strength (P2).
+- **Market value is not a fee**, and there are no wages (L6), tactical fit (L4), projection (L5) or injury data.
+- **Lists are hardly club-specific.** Two clubs that need the same role and age band get nearly the same names.
+- **Defending is not in the score.** Goalkeepers are ranked on one team number, 20% of their approved weight, so their lists mean little.
+- **A missing stat can lift a player** (João Mário, right-back: 67% coverage, flagged). Passing, carrying and aerial stats cover only the first half of 2025/26.
+- **One role per player.** Valverde started equally often at right-back, in central midfield and on the right of midfield, and is listed as a right-back.
+
+## Stories 4.5 and 4.6 together
+
+- They were built at the same time by two subagents (AI, not people) in separate worktrees, then reviewed and merged: 4.5 first, then 4.6. Both only added files, so there
+  were no merge conflicts.
+- **One clash was found after the merge and fixed:** both modules had a function called `latest_values`, so loading the shortlist after the backtest broke the
+  backtest's signings. The backtest's one is now `values_at_signing`, and `test_the_two_new_modules_share_no_names` in `test_17` guards against it. No result changed.
+- **The backtest tests which needs come first, not the shortlist.** No test shows yet that the listed players are good signings.
+- **Full test suite after the merge:** 810 tests in 16 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 110, 67 and 95 for Stories 4.1 to 4.6).
+
+**Open for the product owner**
+
+- Review both stories. Is the ranking good enough to go on with, given the backtest?
+- **Possible new story, not added to the backlog:** let the needs score take the number of starting places into account. It would need other data for a clean test,
+  because these eight summers have now been looked at.
+
+**Retrospective**
+
+- *Went well:* fixing the verdict rule before the first comparison left no room to explain the result away. Data copies per worktree kept the
+  two stories apart.
+- *To improve:* tests per story can't see a name clash between two modules, so a joint check belongs in every parallel build. Also, the main result is close to the line between two verdicts. The size of difference the sample can detect should be worked out while the test is
+  designed, not after.
+
+**How to run** (from the repo root, after `15`)
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/16_squad_backtest.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/17_shortlist.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_16_squad_backtest.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_17_shortlist.ipynb
 ```
