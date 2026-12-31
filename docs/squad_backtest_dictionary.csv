@@ -1,0 +1,91 @@
+table,column,meaning,dtype,missing_pct
+needs,scheme,How the needs date was chosen: 'june_30': needs on 30 June (or the last league game if later); 'last_game': needs on the day of the last Premier League game.,str,0.0
+needs,season,First year of the season that ended (2017 = 2017/18).,int64,0.0
+needs,summer,Year of the transfer window that follows.,int64,0.0
+needs,needs_date,The date the needs are computed for. Nothing later is used.,datetime64[us],0.0
+needs,club_id,Transfermarkt ID of the club.,int64,0.0
+needs,club_name,Name of the club.,str,0.0
+needs,staying,The club is in the Premier League the next season too.,bool,0.0
+needs,depth_role,One of the 9 roles of Story 4.2.,str,0.0
+needs,order,"Rank of the role at the club by Story 4.4 (1 = the greatest need), over all 9 roles.",int64,0.0
+needs,eligible,"False: the club hardly used the role (thin_role), so it is ranked last.",bool,0.0
+needs,score,"Story 4.4 score, with the confirmed weights.",float64,0.0
+needs,need_type,"starter_upgrade, depth or succession (Story 4.4).",str,0.0
+needs,lead,The component with the most points.,str,0.0
+needs,priority,"high, medium or low, by the score.",str,0.0
+needs,confidence,Confidence of the evidence that leads (Story 4.4).,str,0.0
+needs,quality_points,Points for weak output (0 to 70).,float64,0.0
+needs,depth_points,Points for missing depth (0 to 60).,float64,0.0
+needs,succession_points,Points for succession risk (0 to 40). On a past date by age only: old contract dates are not in the data.,float64,0.0
+needs,index_view,"Whose output the quality points use: 'squad' (the players then in the squad) or 'played' (last season, leavers included).",str,10.38
+needs,players,Squad players with this main role on the date.,int64,0.0
+needs,slots,Starters per league game in the role that season.,float64,0.0
+needs,club_unassigned,Squad players of the club whose role is unknown on the date.,int64,0.0
+signings,scheme,How the needs date was chosen (as in the needs table).,str,0.0
+signings,season,First year of the season before the window.,int64,0.0
+signings,summer,Year of the window.,int64,0.0
+signings,needs_date,The window starts the day after this date.,datetime64[us],0.0
+signings,window_end,Last day of the window that counts.,datetime64[us],0.0
+signings,club_id,Transfermarkt ID of the club joined (its youth sides count as the club).,int64,0.0
+signings,club_name,Name of the club.,str,0.0
+signings,staying,The club is in the Premier League the next season too.,bool,0.0
+signings,player_id,Transfermarkt ID of the player.,int64,0.0
+signings,player_name,Name in players.csv; missing if the player isn't there.,str,0.0
+signings,transfer_row,Row in the raw transfers.csv (0 = the first data row).,int64,0.0
+signings,transfer_date,Date of the transfer.,datetime64[us],0.0
+signings,from_club_name,"Club left, as in transfers.csv.",str,0.0
+signings,to_club_name,"Club joined, as in transfers.csv.",str,0.0
+signings,transfer_fee,"Fee in euros; 0 for a free move or a loan, missing if unknown.",float64,34.9
+signings,move_type,Type of move by Story 4.1 (order_transfers).,str,0.0
+signings,age,"Age on the transfer date, in whole years.",float64,0.03
+signings,market_value,Latest market value in euros on or before the transfer date.,float64,35.44
+signings,value_date,Date of that market value.,datetime64[us],35.44
+signings,senior_by,"Why the signing is senior: 'age' (21+), 'value' (5 million euros or more), both, or empty.",str,0.0
+signings,outcome,"What the row counts as, the first that applies: 'internal': Move between the club and its own youth side. 'loan_return': Free return to a former club: read as the end of a loan (Story 4.1). 'moved_on': No longer at the club at the end of the window (sold, released or loaned out again). 'repeated': The player already counts once for this club and window. 'age_unknown': No birth date, and no market value that makes the signing senior. 'not_senior': Under 21, with a market value below 5 million euros or none. 'counted': A senior signing.",str,0.0
+signings,depth_role,"Role of the player, or 'unassigned'.",str,0.0
+signings,role_source,"Where the role comes from: 'starts_before' (season before), 'starts_after' (at the new club in the season that follows), 'profile' (undated) or 'unassigned'.",str,0.0
+signings,role_starts,"Starts behind the role, in all roles; missing for 'profile' and 'unassigned'.",Int64,58.24
+results,check,"The test: 'main': The main test. 'last_game': Needs on the day of the last league game, signings from the day after. 'with_relegated': The 3 relegated clubs of each season are included. 'all_signings': Signings of any age and value count. 'paid_only': Only senior signings with a transfer fee above 0 count. 'sides_merged': Left and right merged: 7 roles (full-back and winger once each).",str,0.0
+results,season,First year of the season before the window.,int64,0.0
+results,summer,Year of the window.,int64,0.0
+results,club_id,Transfermarkt ID of the club.,int64,0.0
+results,club_name,Name of the club.,str,0.0
+results,signings,Signings with a role that the check counts.,int64,0.0
+results,signings_without_role,Signings with no known role: in no metric.,int64,0.0
+results,signed_roles,Roles with at least one signing.,int64,0.0
+results,roles,Roles that are ranked.,int64,0.0
+results,signed,"Those roles, separated by ';'.",str,0.0
+results,top_ranking,"The top 3 roles of the Story 4.4 ranking, in order.",str,0.0
+results,top_popularity,"The top 3 roles of the popularity baseline, in order.",str,0.0
+results,top_headcount,"The top 3 roles of the headcount baseline, in order.",str,0.0
+results,hits_ranking,Top 3 roles of the Story 4.4 ranking with a signing.,float64,0.0
+results,hits_popularity,Top 3 roles of the popularity baseline with a signing.,float64,0.0
+results,hits_headcount,Top 3 roles of the headcount baseline with a signing.,float64,0.0
+results,hits_random,Top 3 roles of a random choice (exact expectation) with a signing.,float64,0.0
+results,precision_ranking,Precision@3 of the Story 4.4 ranking: hits / 3.,float64,0.0
+results,precision_popularity,Precision@3 of the popularity baseline: hits / 3.,float64,0.0
+results,precision_headcount,Precision@3 of the headcount baseline: hits / 3.,float64,0.0
+results,precision_random,Precision@3 of a random choice (exact expectation): hits / 3.,float64,0.0
+results,recalled_ranking,Signings whose role is in the top 3 of the Story 4.4 ranking.,float64,0.0
+results,recalled_popularity,Signings whose role is in the top 3 of the popularity baseline.,float64,0.0
+results,recalled_headcount,Signings whose role is in the top 3 of the headcount baseline.,float64,0.0
+results,recalled_random,Signings whose role is in the top 3 of a random choice (exact expectation).,float64,0.0
+results,auc_ranking,AUC of the Story 4.4 ranking; missing when no role or every role got a signing.,float64,2.38
+results,auc_popularity,AUC of the popularity baseline; missing when no role or every role got a signing.,float64,2.38
+results,auc_headcount,AUC of the headcount baseline; missing when no role or every role got a signing.,float64,2.38
+results,auc_random,AUC of a random choice (exact expectation); missing when no role or every role got a signing.,float64,2.38
+summary,check,The test (as in the results table).,str,0.0
+summary,metric,"One of 'precision_at_3': share of the top 3 roles with a senior signing; 'recall_at_3': share of all signings whose role is in the top 3; 'auc': chance that a signed role is ranked above a role without a signing, within the club.",str,0.0
+summary,baseline,What the ranking is compared with.,str,0.0
+summary,role_of_test,"'primary' (the one test the verdict rests on), 'secondary' or 'sensitivity'.",str,0.0
+summary,club_seasons,Club-seasons in the check.,int64,0.0
+summary,used,Club-seasons that enter the metric.,int64,0.0
+summary,clubs,Different clubs (the unit the bootstrap draws).,int64,0.0
+summary,ranking,Value of the Story 4.4 ranking.,float64,0.0
+summary,baseline_value,Value of the baseline.,float64,0.0
+summary,difference,Ranking minus baseline.,float64,0.0
+summary,low,Lower end of the 95% bootstrap interval of the difference.,float64,0.0
+summary,high,Upper end.,float64,0.0
+summary,standard_error,Standard deviation of the bootstrap differences.,float64,0.0
+summary,detectable,Roughly the smallest true difference this sample would find in 80% of cases (2.8 standard errors).,float64,0.0
+summary,verdict,"'better' if the interval is entirely above 0, 'worse' if entirely below, else 'not shown to be better'.",str,0.0
