@@ -182,7 +182,8 @@ request can be scored.
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
 
-Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26). Stories 4.3 to 4.6 are not started; they are
+Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26), and Story 4.3 is built and approved
+(product owner, 2026-12-30). Stories 4.4 to 4.6 are not started; they are
 described in `CLAUDE.md` and get their acceptance criteria here when the product owner starts them.
 
 ### 4.1 Squad snapshot — Must — Done
@@ -246,6 +247,38 @@ thresholds are used and reviewed at the sprint review. Story 4.1's snapshot is t
   Role minutes reconcile with the appearances (difference 0 at every club); three past dates give the same result on data cut at
   the date. Docs: `docs/squad_depth_report.md`, `squad_depth_dictionary.csv`, `squad_depth_findings.csv`. Tests: `test_13` (109).
 
+### 4.3 Quality against peers — Must — Done
+
+As an analyst, I want each role's output compared with the same role at other Premier League clubs, especially those just above in
+the table, so that a weak position is measured and not guessed.
+
+It uses Story 4.2's 9 roles and Story 4.1's squads. No needs ranking or target profile (Story 4.4).
+
+- **AC1. Every club, every role.** 9 rows per club, each ranked or with a reason (`thin_role`, `not_measured`). Club and date errors are
+  the same as in Story 4.1, plus a clear error for a season that isn't over or starts before the FBref tables (2017/18).
+- **AC2. Traceable.** Every index can be recomputed from its metric rows: the weighted mean of the metrics that are available,
+  rescaled so that 0 is the league average. The weights are in one cell and add up to 100 per role. Role minutes equal Story 4.2's, and
+  the role totals add up to the source totals.
+- **AC3. Peers.** The 5 clubs just above in the official final table (points deductions included), named in every row. A club with
+  fewer than 5 above is also compared with the nearest clubs below, and is flagged.
+- **AC4. Fair and noise-aware.** Values are pulled toward the league mean by their noise, and each ranked role has a chance of really
+  being in the bottom quarter. An index that is mostly noise is low confidence. Defensive volume is shown but not scored, with the
+  evidence.
+- **AC5. Two views.** Last season's Premier League output, leavers included, and the same numbers for the players now in the squad, from
+  any big-5 league. The squad view is `not_measured` when players with stats fill less than half of the starting minutes.
+- **AC6. Missing data is flagged, never guessed.** Each metric has its coverage, and too little coverage leaves it out. Players without
+  stats are named. npxG that is Story 3.4's model estimate is shown as a share and flagged. Every row has a confidence.
+- **AC7. No future leakage, reproducible.** Data cut at the date, and invented future rows, leave a past result unchanged. The same
+  input gives the same output in any row order. One club equals its part of the whole.
+- **AC8. Findings.** Each weakness is a finding by a stated rule, with a severity, a certainty and an explanation whose numbers equal
+  the columns. A low-confidence role never gives more than a low severity. Findings are not ranked across roles (Story 4.4).
+- **AC9. Documented and tested.** Every column is in the dictionary, the report states the date of its data and the limitations,
+  Brentford and Liverpool demos are shown, one Brentford value is checked by hand (left-back minutes and expected assists), and the
+  tests pass.
+- **Status: Done, approved by the product owner (2026-12-30)** subject to the documented limitations. `notebooks/14_squad_quality.ipynb`:
+  180 role rows (174 ranked, 6 thin), 68 findings (15 high, 31 medium, 22 low). Docs: `docs/squad_quality_report.md`,
+  `squad_quality_dictionary.csv`, `squad_quality_findings.csv`. Tests: `test_14` (83).
+
 ---
 
 ## Ready (accepted, not yet in a sprint)
@@ -265,6 +298,7 @@ thresholds are used and reviewed at the sprint review. Story 4.1's snapshot is t
 | P5 | As an analyst, I want the 561 rows on `docs/player_match_review.csv` reviewed by a person (the `decision` column), so that the 308 medium matches are confirmed and the 253 weak or unmatched rows are fixed where possible. | Could | Story 3.3: medium matches are accepted now and flagged `fb_match_review`. Weak and unmatched rows have no FBref stats (0.29% of the minutes). |
 | P6 | As an analyst, I want red cards counted from `game_events` where `appearances.red_cards` misses them, so that card rates and suspensions aren't understated. | Should | Found in Story 4.2: `appearances.red_cards` is 0 for every 2025/26 Premier League row, while `game_events` records 44 red or second-yellow cards; 2024/25 has 26 against 52. The Sprint 2 card features are affected. |
 | P7 | As an analyst, I want two Story 4.1 details fixed: the "Demo: Brentford" cell of `12_squad_snapshot.ipynb` shows Manchester United, and "Leeds" on 2025-07-06 gives "unknown club" instead of "not in the Premier League in 2024/25". | Could | Found in Story 4.2's investigation. Neither changes a squad. |
+| P8 | As an analyst, I want goalkeeper stats (saves, post-shot xG) before 2024/25 from another source, so that goalkeepers can be compared over several seasons. | Could | Found in Story 4.3: the approved tables have them only from 2024/25, and one season of saves is mostly noise (about 6 to 9% signal). Without this the 4.5 backtest has no goalkeeper quality before 2024/25. `akshankrithick` (Kaggle) seems to cover 2017/18 to 2023/24; it is not an approved source, so it needs the product owner's decision. |
 | P2 | As a sporting director, I want per-90 rates adjusted for league strength, so that 15 goals in the Eredivisie aren't valued like 15 in the Premier League. | Could | Percentiles within the league (`*_pct_league`) are the only adjustment now. |
 
 ### Later stories, from the project brief (to be refined and prioritised)

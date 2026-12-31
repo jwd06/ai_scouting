@@ -1,6 +1,6 @@
 # Sprint 4 — Club squad needs analysis
 
-**Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Stories 4.3 to 4.6 are not started (scope
+**Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Stories 4.4 to 4.6 are not started (scope
 set by the product owner, 2026-12-26).
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
@@ -10,7 +10,8 @@ calculated in Python and the evidence behind it.
 |---|---|---|---|
 | 4.1 | Squad snapshot | Must | Done (2026-12-26), waiting for review |
 | 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review |
-| 4.3 to 4.6 | Quality against peers, ranked needs, backtest, thin shortlist | Must / Should | Not started |
+| 4.3 | Quality against peers | Must | Done, approved by the product owner (2026-12-30) |
+| 4.4 to 4.6 | Ranked needs, backtest, thin shortlist | Must / Should | Not started |
 
 ## Story 4.1: squad snapshot
 
@@ -273,4 +274,108 @@ entry per player.
 ```bash
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/13_squad_depth.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_13_squad_depth.ipynb
+```
+
+## Story 4.3: quality against peers
+
+**Data as of 2026-07-06** (Transfermarkt version 679; FBref-derived tables of Sprint 3). Output is of the 2025/26 season.
+
+**Built**
+
+- `notebooks/squad_quality.ipynb` (module). `squad_quality("Brentford", "2026-07-06", data)` returns three tables: roles, metrics and
+  findings. All 20 clubs take about 1 second once Story 4.2's squads are built.
+- `notebooks/14_squad_quality.ipynb` (run) and `notebooks/test_14_squad_quality.ipynb` (83 tests).
+- `data/clean/679/squad_quality_{roles,metrics,findings}.parquet` (gitignored), read with `load_quality()`.
+- `docs/squad_quality_report.md`, `squad_quality_dictionary.csv`, `squad_quality_findings.csv`. The metric values of all clubs stay in
+  the gitignored tables, because the FBref licences allow no redistribution; the docs hold ranks and indices, plus the role totals
+  of the two demo clubs.
+
+**Method in brief**
+
+- **Output of a role:** everyone who played it at the club last season. FBref has season totals only, so a player's stats are split
+  over his roles by minutes.
+- **Scored metrics** with fixed weights per role, e.g. centre-forward: npxG 40, non-penalty goals 30, expected assists 20,
+  progressive passes received 10.
+- **Noise:** each value is pulled toward the league mean by the Story 2.3 method. The index is 0 at the league average and 1 at one
+  standard deviation between clubs. `p_bottom` is the chance that the role is really in the bottom quarter (4,000 draws).
+- **Peers:** the 5 clubs just above in the official table. `gap_to_club` compares the role with the club's own other roles.
+- **Squad view:** the same numbers for the players now in the squad.
+- **Defensive volume isn't scored.** Better clubs make fewer tackles and interceptions, partly because they have the ball, and with
+  passing volume held constant no role shows a clear positive link. It is shown as context.
+
+**Results (2026-07-06)**
+
+- **Rows:** 180: 174 ranked, 6 `thin_role`. 44 weak, 19 below their peers, 67 level, 44 strong.
+- **Findings:** 68 (15 high, 31 medium, 22 low). High ones are at Burnley (5), West Ham (4), Everton (2: right-back and right wing), Wolves (2),
+  Sunderland (right wing) and Tottenham (central midfield).
+- **Brentford (9th):** left-back is the clear weak spot: 17th of 20, 1.61 below the clubs just above, 70% likely to be really in the
+  bottom quarter. Centre-back is 16th, but only 35% likely. The attack is 7th to 8th.
+- **Liverpool (5th):** 1st to 7th in every outfield role. Goalkeeper is 15th, but low confidence.
+- **Confidence:** 15 roles high, 122 medium, 43 low.
+
+**Checks**
+
+- Role minutes equal Story 4.2's at every club (difference 0).
+- A separate script, using none of the project's code, recomputed every raw value of the 9 FBref metrics and of goals conceded from the raw
+  Transfermarkt CSVs and Sprint 3's cleaned FBref tables: 1,059 checks, 0 differences. The goalkeeper metrics were not in it. It follows the same
+  rules, so it checks the code, not the rules.
+- Past dates give the same result on data cut at the date, including one when other leagues were still playing (30 May 2023).
+- **The index is stable:** the correlation with the same club's index a season later is 0.63 to 0.83 for outfield roles. A weak role is
+  weak again 43 to 62% of the time, against 10 to 14% for the others.
+- **It depends little on the judgement settings:** with equal weights, or without each role's heaviest metric, 42 and 38 of the 44
+  weak roles stay weak.
+- 18 deliberate errors were put in the module. The first version of the tests missed 6 of them; the tests were extended and now catch all 18.
+
+**Acceptance criteria** (in `docs/backlog.md`; worded to match the approved scope on 2026-12-30)
+
+| Criterion | Evidence in `test_14` |
+|---|---|
+| AC1 every club, every role | `test_every_club_has_every_role_ranked_or_with_a_reason`, `test_clear_errors` |
+| AC2 traceable | `test_the_index_is_the_weighted_sum_of_its_metrics`, `test_raw_values_reconcile_with_the_sources`, `test_keeper_stats_match_the_raw_file` |
+| AC3 peers | `test_peers_follow_the_official_table`, `test_gaps_recompute`, `test_points_deduction_counts` |
+| AC4 noise-aware | `test_values_are_pulled_toward_the_league_mean`, `test_noise_and_context`, `test_defensive_volume_never_moves_the_index`, `test_volume_evidence_supports_leaving_it_out` |
+| AC5 two views | `test_squad_view_uses_the_squad_only`, `test_named_squad_cases`, `test_squad_takes_the_most_used_players_until_the_places_are_filled` |
+| AC6 missing data | `test_missing_data_is_flagged_never_filled`, `test_goalkeepers_before_2024_are_not_measured`, `test_a_missing_metric_is_left_out_not_zero`, `test_estimated_xg_is_shown` |
+| AC7 no leakage | `test_the_future_cannot_change_a_past_result`, `test_an_unfinished_league_counts_for_minutes_only`, `test_later_games_of_a_running_season_change_nothing`, `test_invented_future_rows_change_nothing`, `test_any_row_order_gives_the_same_result`, `test_one_club_equals_its_part_of_the_whole` |
+| AC8 findings | `test_finding_rules`, `test_findings_are_exactly_what_the_rules_give`, `test_explanations_use_the_numbers_of_the_row`, `test_finding_text` |
+| AC9 documented and tested | `test_docs`, `test_brentford_demo`; hand check in the run notebook |
+
+**Known limitations**
+
+- **Output is not ability.** It also reflects the team. Relegated clubs are weak nearly everywhere, so read `gap_to_club` too.
+- **Defending is measured weakly.** Goals conceded is a team number, nearly the same for every defender at a club.
+- **Goalkeepers are hardly measured.** One season of saves can't be told from chance (6 to 9% signal), so they are always low confidence.
+  Before 2024/25 the approved tables have no goalkeeper stats, which matters for the 4.5 backtest.
+- The progressive, aerial and post-shot stats cover only the first half of 2025/26, so most roles are medium confidence.
+- The bottom quarter always holds 5 of 20 clubs. Use `p_bottom` and the gaps to judge how bad a role is.
+- **Some npxG is estimated.** For 82 player rows of 2025/26 (6% of the league's minutes) the source has no usable npxG, so Story 3.4's model
+  estimate stands in. 14 roles where it covers a quarter or more of the minutes are flagged `estimated_xg` (Arsenal attacking midfield:
+  48%). Leaving the estimates out would change the status of 2 of the 120 roles that score npxG (Fulham and Tottenham left wing).
+- The squad view isn't adjusted for league strength (P2), and signings bring the numbers of their old team.
+
+**Decided by the product owner (2026-12-30):** the implementation is approved as built, weights and settings included, subject to the
+limitations above. The 18 lines pasted with the original goal were never received and no longer count.
+
+**Final review (2026-12-30, after the approval):** checking the criteria against the code showed that the estimated npxG was used without
+being shown. `estimated_xg_share` and the flag were added; no index, rank, status, severity or confidence changed.
+
+**Open for the product owner**
+
+- Proposed story **P8**: goalkeeper stats before 2024/25, which needs a new approved source.
+
+**For Story 4.4:** a weak role here and a depth gap or departure in Story 4.2 can be the same hole, so don't add them up blindly.
+
+**Retrospective**
+
+- *Went well:* testing the obvious idea first (more tackles = better defender) showed that it points the wrong way, before it got
+  into a score.
+- *To improve:* the first leakage tests used only 6 July dates, when every league is over, so they could not see a leak from a league
+  still playing. Test dates should be chosen for the case they must catch. The criterion
+  "never filled" was also written without checking it against the xG estimate.
+
+**How to run** (from the repo root, after `05`, `06`, `08`, `09` and `10`)
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/14_squad_quality.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_14_squad_quality.ipynb
 ```

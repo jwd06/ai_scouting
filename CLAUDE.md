@@ -251,4 +251,4 @@ A story is done only when:
 
 **Out of scope:** Full tactical fit (L4), performance projection (L5), budget and affordability (L6), natural-language requests (L1) and the Streamlit app (L8).
 
-**Status:** In progress. Story 4.1 (squad snapshot, 69 tests) and Story 4.2 (depth, dependency and succession, 109 tests) are done and waiting for the product owner's review; 4.3 to 4.6 are not started. See `docs/sprints/sprint-4.md`.
+**Status:** In progress. Story 4.1 (squad snapshot, 69 tests) and Story 4.2 (depth, dependency and succession, 109 tests) are done and waiting for the product owner's review; Story 4.3 (quality against peers, 83 tests) is done and approved (2026-12-30); 4.4 to 4.6 are not started. See `docs/sprints/sprint-4.md`.

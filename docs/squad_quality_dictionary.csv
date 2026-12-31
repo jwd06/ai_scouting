@@ -1,0 +1,68 @@
+table,column,meaning,dtype,missing_pct
+roles,snapshot_date,The date the squad describes.,datetime64[us],0.0
+roles,season,The finished season the output refers to (2025 = 2025/26).,int64,0.0
+roles,club_id,Transfermarkt ID of the club.,int64,0.0
+roles,club_name,Name of the club.,str,0.0
+roles,position,"Final league position (official, points deductions included).",int64,0.0
+roles,depth_role,"One of GK, CB, FB-L, FB-R, CM, AM, W-L, W-R, CF (Story 4.2).",str,0.0
+roles,role_minutes,"Premier League minutes in the role at the club, by every player (as Story 4.2).",float64,0.0
+roles,thin_role,"True when that is less than half a starting place: the club hardly uses the role, so it isn't ranked.",bool,0.0
+roles,measured_weight,Share of the role's scored weight whose stats cover at least 25% of the minutes.,float64,0.0
+roles,ranked,True when the role is not thin and at least half its scored weight is measured.,bool,0.0
+roles,ranked_clubs,Clubs ranked in the role.,int64,0.0
+roles,played_index,"Output of the role last season: 0 = league average, 1 = one standard deviation between clubs. Higher is better.",float64,3.33
+roles,played_rank,Its rank (1 = best).,Int64,3.33
+roles,p_bottom,"Chance that the role is really in the bottom quarter, given the noise in the stats.",float64,3.33
+roles,peer_names,"The 5 clubs just above in the table, nearest first (then the nearest below, if fewer are above).",str,0.0
+roles,peers_above,How many of them are above.,int64,0.0
+roles,peers_ranked,How many of them are ranked in the role.,int64,0.0
+roles,peer_index,Median played_index of the ranked peers.,float64,0.0
+roles,gap_to_peers,played_index - peer_index (negative = worse than the clubs just above).,float64,3.33
+roles,gap_to_club,"played_index minus the mean of the club's other ranked roles (negative = a weak spot of this club, not only a weak club).",float64,3.33
+roles,status,"'weak', 'below_peers', 'level', 'strong', 'thin_role' or 'not_measured' (see the method).",str,0.0
+roles,squad_index,The same index for the players now in the squad. Empty when known players fill less than half the starting minutes.,float64,3.33
+roles,squad_rank,Where that index would rank against the other clubs' output last season.,Int64,3.33
+roles,squad_change,"'better', 'similar', 'worse' (0.5 or more from played_index) or 'not_measured'.",str,0.0
+roles,squad_players,"Those players, most minutes in the role first, separated by ';'.",str,0.0
+roles,squad_filled,"Share of the starting minutes that they played in the role last season, at any club.",float64,0.0
+roles,squad_measured,Share of the starting minutes covered by players with FBref stats.,float64,0.0
+roles,squad_elsewhere,Share of the starting minutes they earned at another club.,float64,0.0
+roles,squad_other_league,Share of the starting minutes they earned outside the Premier League (not adjusted for league strength).,float64,0.0
+roles,squad_unmeasured,"Those of the players who have no stats (league not covered, or no accepted match).",str,0.0
+roles,mixed_share,Share of the role's minutes by players for whom it was less than half of their minutes at the club.,float64,0.0
+roles,estimated_xg_share,"Share of the npxG minutes whose npxG is Story 3.4's model estimate, because the source has no usable value. Empty for a role that doesn't score npxG.",float64,33.33
+roles,partial_weight,Share of the scored weight from stats covering less than 80% of the minutes.,float64,0.0
+roles,signal_share,"Share of the index that is evidence, not the prior: the weighted mean of the metrics' data_share.",float64,0.0
+roles,team_weight,Share of the scored weight that is a team number (goals conceded).,float64,0.0
+roles,data_flags,"Data-quality flags, separated by ';' (see the method).",str,0.0
+roles,confidence,"'high', 'medium' or 'low' (see the method).",str,0.0
+metrics,snapshot_date,The date the squad describes.,datetime64[us],0.0
+metrics,season,The season of the output.,int64,0.0
+metrics,club_id,Transfermarkt ID of the club.,int64,0.0
+metrics,club_name,Name of the club.,str,0.0
+metrics,depth_role,The role.,str,0.0
+metrics,metric,Name of the metric (see the report).,str,0.0
+metrics,weight,"Weight in the role's index, out of 100. 0 = context only, not scored.",int64,0.0
+metrics,raw,The value from the totals: count / denominator.,float64,0.09
+metrics,played_value,That value pulled toward the league mean by the prior. Empty when it covers too little of the role.,float64,0.09
+metrics,league_mean,League mean of the role.,float64,0.0
+metrics,peer_value,Median played_value of the ranked peers.,float64,0.0
+metrics,played_z,Standard deviations better (+) or worse (-) than the league mean. For a context metric: more (+) or less (-).,float64,0.09
+metrics,rank,"Rank of played_z among the ranked clubs (1 = best; for a context metric, 1 = most).",Int64,3.82
+metrics,coverage,Share of the role's minutes that the stat covers.,float64,0.0
+metrics,data_share,How much of played_value is this club's data and how much the prior (1 = all data).,float64,0.09
+metrics,squad_value,The value for the players now in the squad.,float64,3.18
+metrics,squad_z,Its played_z equivalent.,float64,3.18
+findings,snapshot_date,The date the squad describes.,datetime64[us],0.0
+findings,season,The season of the output.,int64,0.0
+findings,club_id,Transfermarkt ID of the club.,int64,0.0
+findings,club_name,Name of the club.,str,0.0
+findings,depth_role,The role.,str,0.0
+findings,finding,"One of weak_output, below_peers, weaker_squad (rules in the report).",str,0.0
+findings,severity,"'high', 'medium' or 'low', by rule.",str,0.0
+findings,certainty,"'measured' for a role with high confidence, else 'partial'.",str,0.0
+findings,p_bottom,Chance that the role is really in the bottom quarter.,float64,0.0
+findings,metric,The column the rule tests.,str,0.0
+findings,value,Its value.,str,0.0
+findings,threshold,The rule's threshold.,str,0.0
+findings,explanation,"The finding in words, with the numbers used.",str,0.0
