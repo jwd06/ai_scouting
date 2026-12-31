@@ -42,7 +42,7 @@ signings,market_value,Latest market value in euros on or before the transfer dat
 signings,value_date,Date of that market value.,datetime64[us],35.44
 signings,senior_by,"Why the signing is senior: 'age' (21+), 'value' (5 million euros or more), both, or empty.",str,0.0
 signings,outcome,"What the row counts as, the first that applies: 'internal': Move between the club and its own youth side. 'loan_return': Free return to a former club: read as the end of a loan (Story 4.1). 'moved_on': No longer at the club at the end of the window (sold, released or loaned out again). 'repeated': The player already counts once for this club and window. 'age_unknown': No birth date, and no market value that makes the signing senior. 'not_senior': Under 21, with a market value below 5 million euros or none. 'counted': A senior signing.",str,0.0
-signings,depth_role,"Role of the player, or 'unassigned'.",object,0.0
+signings,depth_role,"Role of the player, or 'unassigned'.",str,0.0
 signings,role_source,"Where the role comes from: 'starts_before' (season before), 'starts_after' (at the new club in the season that follows), 'profile' (undated) or 'unassigned'.",str,0.0
 signings,role_starts,"Starts behind the role, in all roles; missing for 'profile' and 'unassigned'.",Int64,58.24
 results,check,"The test: 'main': The main test. 'last_game': Needs on the day of the last league game, signings from the day after. 'with_relegated': The 3 relegated clubs of each season are included. 'all_signings': Signings of any age and value count. 'paid_only': Only senior signings with a transfer fee above 0 count. 'sides_merged': Left and right merged: 7 roles (full-back and winger once each).",str,0.0
