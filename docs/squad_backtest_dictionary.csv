@@ -1,4 +1,5 @@
 table,column,meaning,dtype,missing_pct
+needs,version,"The rules used: 'original': The rules fixed before the first comparison. 'corrected': Post-review correction of 2026-12-31: a player whose loan was made permanent is in the squad and is no signing. 'strict': As corrected, but only deals dated within 7 days after the loan's end or the needs date (the later one) are treated so. 'second_striker': As corrected, with a Second Striker read as CF instead of AM, in the needs and in the signings.",str,0.0
 needs,scheme,How the needs date was chosen: 'june_30': needs on 30 June (or the last league game if later); 'last_game': needs on the day of the last Premier League game.,str,0.0
 needs,season,First year of the season that ended (2017 = 2017/18).,int64,0.0
 needs,summer,Year of the transfer window that follows.,int64,0.0
@@ -17,10 +18,11 @@ needs,confidence,Confidence of the evidence that leads (Story 4.4).,str,0.0
 needs,quality_points,Points for weak output (0 to 70).,float64,0.0
 needs,depth_points,Points for missing depth (0 to 60).,float64,0.0
 needs,succession_points,Points for succession risk (0 to 40). On a past date by age only: old contract dates are not in the data.,float64,0.0
-needs,index_view,"Whose output the quality points use: 'squad' (the players then in the squad) or 'played' (last season, leavers included).",str,10.38
+needs,index_view,"Whose output the quality points use: 'squad' (the players then in the squad) or 'played' (last season, leavers included).",str,10.45
 needs,players,Squad players with this main role on the date.,int64,0.0
 needs,slots,Starters per league game in the role that season.,float64,0.0
 needs,club_unassigned,Squad players of the club whose role is unknown on the date.,int64,0.0
+signings,version,"The rules used: 'original': The rules fixed before the first comparison. 'corrected': Post-review correction of 2026-12-31: a player whose loan was made permanent is in the squad and is no signing. 'strict': As corrected, but only deals dated within 7 days after the loan's end or the needs date (the later one) are treated so. 'second_striker': As corrected, with a Second Striker read as CF instead of AM, in the needs and in the signings.",str,0.0
 signings,scheme,How the needs date was chosen (as in the needs table).,str,0.0
 signings,season,First year of the season before the window.,int64,0.0
 signings,summer,Year of the window.,int64,0.0
@@ -35,16 +37,20 @@ signings,transfer_row,Row in the raw transfers.csv (0 = the first data row).,int
 signings,transfer_date,Date of the transfer.,datetime64[us],0.0
 signings,from_club_name,"Club left, as in transfers.csv.",str,0.0
 signings,to_club_name,"Club joined, as in transfers.csv.",str,0.0
-signings,transfer_fee,"Fee in euros; 0 for a free move or a loan, missing if unknown.",float64,34.9
+signings,transfer_fee,"Fee in euros; 0 for a free move or a loan, missing if unknown.",float64,37.64
 signings,move_type,Type of move by Story 4.1 (order_transfers).,str,0.0
-signings,age,"Age on the transfer date, in whole years.",float64,0.03
-signings,market_value,Latest market value in euros on or before the transfer date.,float64,35.44
-signings,value_date,Date of that market value.,datetime64[us],35.44
+signings,age,"Age on the transfer date, in whole years.",float64,0.04
+signings,market_value,Latest market value in euros on or before the transfer date.,float64,37.74
+signings,value_date,Date of that market value.,datetime64[us],37.74
 signings,senior_by,"Why the signing is senior: 'age' (21+), 'value' (5 million euros or more), both, or empty.",str,0.0
-signings,outcome,"What the row counts as, the first that applies: 'internal': Move between the club and its own youth side. 'loan_return': Free return to a former club: read as the end of a loan (Story 4.1). 'moved_on': No longer at the club at the end of the window (sold, released or loaned out again). 'repeated': The player already counts once for this club and window. 'age_unknown': No birth date, and no market value that makes the signing senior. 'not_senior': Under 21, with a market value below 5 million euros or none. 'counted': A senior signing.",str,0.0
+signings,outcome,"What the row counts as, the first that applies: 'internal': Move between the club and its own youth side. 'loan_made_permanent': Corrected version only. He was at the club on loan until that summer and came straight back from the same club: he never really left. 'loan_return': Free return to a former club: read as the end of a loan (Story 4.1). In the corrected version only for the club's own players. 'existing_player': Corrected version only. He was at the club on the needs date anyway, left after it and came back in the same window. 'moved_on': No longer at the club at the end of the window (sold, released or loaned out again). 'repeated': The player already counts once for this club and window. 'age_unknown': No birth date, and no market value that makes the signing senior. 'not_senior': Under 21, with a market value below 5 million euros or none. 'counted': A senior signing.",str,0.0
 signings,depth_role,"Role of the player, or 'unassigned'.",str,0.0
 signings,role_source,"Where the role comes from: 'starts_before' (season before), 'starts_after' (at the new club in the season that follows), 'profile' (undated) or 'unassigned'.",str,0.0
-signings,role_starts,"Starts behind the role, in all roles; missing for 'profile' and 'unassigned'.",Int64,58.24
+signings,role_starts,"Starts behind the role, in all roles; missing for 'profile' and 'unassigned'.",Int64,58.34
+signings,loan_link,"'continued': he had been at the club on loan from the same club until this summer. 're_signed': the same, but the loan ended in an earlier year. Else empty. Not used by the original version.",str,0.0
+signings,loan_ended,Date that loan ended; missing without a loan_link.,datetime64[ns],97.84
+signings,there_before,True: his transfers place him at the club on the needs date. Not used by the original version.,bool,0.0
+results,version,"The rules used: 'original': The rules fixed before the first comparison. 'corrected': Post-review correction of 2026-12-31: a player whose loan was made permanent is in the squad and is no signing. 'strict': As corrected, but only deals dated within 7 days after the loan's end or the needs date (the later one) are treated so. 'second_striker': As corrected, with a Second Striker read as CF instead of AM, in the needs and in the signings.",str,0.0
 results,check,"The test: 'main': The main test. 'last_game': Needs on the day of the last league game, signings from the day after. 'with_relegated': The 3 relegated clubs of each season are included. 'all_signings': Signings of any age and value count. 'paid_only': Only senior signings with a transfer fee above 0 count. 'sides_merged': Left and right merged: 7 roles (full-back and winger once each).",str,0.0
 results,season,First year of the season before the window.,int64,0.0
 results,summer,Year of the window.,int64,0.0
@@ -70,10 +76,11 @@ results,recalled_ranking,Signings whose role is in the top 3 of the Story 4.4 ra
 results,recalled_popularity,Signings whose role is in the top 3 of the popularity baseline.,float64,0.0
 results,recalled_headcount,Signings whose role is in the top 3 of the headcount baseline.,float64,0.0
 results,recalled_random,Signings whose role is in the top 3 of a random choice (exact expectation).,float64,0.0
-results,auc_ranking,AUC of the Story 4.4 ranking; missing when no role or every role got a signing.,float64,2.38
-results,auc_popularity,AUC of the popularity baseline; missing when no role or every role got a signing.,float64,2.38
-results,auc_headcount,AUC of the headcount baseline; missing when no role or every role got a signing.,float64,2.38
-results,auc_random,AUC of a random choice (exact expectation); missing when no role or every role got a signing.,float64,2.38
+results,auc_ranking,AUC of the Story 4.4 ranking; missing when no role or every role got a signing.,float64,3.1
+results,auc_popularity,AUC of the popularity baseline; missing when no role or every role got a signing.,float64,3.1
+results,auc_headcount,AUC of the headcount baseline; missing when no role or every role got a signing.,float64,3.1
+results,auc_random,AUC of a random choice (exact expectation); missing when no role or every role got a signing.,float64,3.1
+summary,version,"The rules used: 'original': The rules fixed before the first comparison. 'corrected': Post-review correction of 2026-12-31: a player whose loan was made permanent is in the squad and is no signing. 'strict': As corrected, but only deals dated within 7 days after the loan's end or the needs date (the later one) are treated so. 'second_striker': As corrected, with a Second Striker read as CF instead of AM, in the needs and in the signings.",str,0.0
 summary,check,The test (as in the results table).,str,0.0
 summary,metric,"One of 'precision_at_3': share of the top 3 roles with a senior signing; 'recall_at_3': share of all signings whose role is in the top 3; 'auc': chance that a signed role is ranked above a role without a signing, within the club.",str,0.0
 summary,baseline,What the ranking is compared with.,str,0.0
@@ -89,3 +96,14 @@ summary,high,Upper end.,float64,0.0
 summary,standard_error,Standard deviation of the bootstrap differences.,float64,0.0
 summary,detectable,Roughly the smallest true difference this sample would find in 80% of cases (2.8 standard errors).,float64,0.0
 summary,verdict,"'better' if the interval is entirely above 0, 'worse' if entirely below, else 'not shown to be better'.",str,0.0
+robustness,check,"Name of the case: 'corrected' is the result as reported, each other row changes one choice.",str,0.0
+robustness,change,What is changed.,str,0.0
+robustness,club_seasons,Club-seasons in the check.,int64,0.0
+robustness,clubs,Different clubs (the unit the bootstrap draws).,int64,0.0
+robustness,ranking,Value of the Story 4.4 ranking.,float64,0.0
+robustness,baseline_value,Value of the popularity baseline.,float64,0.0
+robustness,difference,Ranking minus baseline.,float64,0.0
+robustness,low,Lower end of the 95% bootstrap interval of the difference.,float64,0.0
+robustness,high,Upper end.,float64,0.0
+robustness,standard_error,Standard deviation of the bootstrap differences.,float64,0.0
+robustness,verdict,"'better' if the interval is entirely above 0, 'worse' if entirely below, else 'not shown to be better'.",str,0.0
