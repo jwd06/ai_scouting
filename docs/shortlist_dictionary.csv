@@ -9,12 +9,12 @@ shortlists,need_type,Type of the need (Story 4.4).,str,0.0
 shortlists,shortlist_rank,"Place on the shortlist. Highest score first; ties: more league minutes, then the lower player_id.",int64,0.0
 shortlists,player_id,Transfermarkt player ID.,int64,0.0
 shortlists,player_name,Player name.,str,0.0
-shortlists,player_role,The player's main role last season. Can be the other side only with either_side.,str,0.0
-shortlists,age,Age in whole years on snapshot_date.,int64,0.0
+shortlists,player_role,"The player's primary role last season by Story 4.2's rule: the role with the most starts in club games, Left and Right Midfield being full-back in a game with 3+ centre-backs. With fewer than 5 starts, the most frequent lineup position. Can be the other side only with either_side.",str,0.0
+shortlists,age,"Age in completed years on snapshot_date, from the date of birth.",int64,0.0
 shortlists,season_club_name,The club of the stats: where the player had the most league minutes in the season.,str,0.0
 shortlists,league_competition_id,"League of the player's stats row in the feature table (GB1 Premier League, ES1 La Liga, IT1 Serie A, L1 Bundesliga, FR1 Ligue 1, or another league for a player who also played outside the big 5).",str,0.0
-shortlists,latest_club_name,The club after the latest transfer up to snapshot_date; the same as season_club_name when there was no later move.,str,0.0
-shortlists,latest_move_date,Date of the transfer to latest_club_name. Empty when it is the club of the stats.,datetime64[us],93.24
+shortlists,latest_club_name,"The club after the latest transfer up to snapshot_date; the same as season_club_name when there was no later move, or only one to the club's own youth or second side.",str,0.0
+shortlists,latest_move_date,Date of the transfer to latest_club_name. Empty when it is the club of the stats.,datetime64[us],93.38
 shortlists,minutes_league,"League minutes in the season, all leagues with data.",int64,0.0
 shortlists,market_value_eur,Latest dated Transfermarkt market value in euros on or before snapshot_date. Not a fee.,float64,0.0
 shortlists,market_value_date,Date of that market value.,datetime64[us],0.0

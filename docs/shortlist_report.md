@@ -6,10 +6,12 @@ One recruitment need (Story 4.4) turned into a ranked top 10 with structured fil
 
 **A shortlist is a place to start looking, not a recommendation to buy.** It says nothing about price, wages, availability or tactical fit.
 
+**The needs ranking behind these lists is not proven.** Story 4.5 tested it on past summers, and it was not shown to beat a simple baseline: see `docs/squad_backtest_report.md`. The lists themselves have not been tested.
+
 ## How it works
 
 1. **Need:** role, age band and minimum minutes come from the club's need. They can be changed, and a maximum market value can be set.
-2. **Filters:** applied in a fixed order. The funnel shows how many players are left after each one.
+2. **Filters:** applied in a fixed order. The funnel shows how many players are left after each one. The role is Story 4.2's primary role: the role with the most starts in the season's club games. Left and Right Midfield count as full-back in a game with 3 or more centre-backs, and as wing otherwise. With fewer than 5 starts the most frequent lineup position decides.
 3. **Score:** the weighted mean of the player's percentiles on the role's stats. A percentile compares the player with the big-5 players of the same role with 900+ league minutes (left and right together); 100 is best. The group doesn't depend on the club or the filters.
 4. **Shortlist:** the 10 highest scores. Ties: more league minutes, then the lower player ID. With fewer matches the list is shorter; no filter is loosened.
 
@@ -27,19 +29,22 @@ The weights are the approved role weights of Story 4.3. Some of its measures exi
 
 - **Goals include penalties**, unlike in Story 4.3 (non-penalty goals).
 - **Aerial duels won per 90** stand in for the share of duels won. They also reward players who simply contest many duels.
-- **The per-90 stats are the shrunk ones** (Story 2.3): with few minutes, a player is pulled towards the average of the position.
+- **The per-90 stats of outfield players are the shrunk ones** (Story 2.3): with few minutes, a player is pulled towards the average of the position. The goalkeepers' number, team goals conceded per 90 with the player on the pitch, is a raw rate and is not shrunk.
+- **A missing stat is left out, not filled.** The weights of the player's other stats are scaled up to 100%, so the score rests on fewer stats. `coverage` shows how much of the usable weight is known, and the flag `partial_stats` marks the player.
+- **Below 50% coverage there is no score.** That is a share of the usable weight, the part of the approved weight that has a stat per player. Story 4.3 asks for 50% of the whole approved weight.
 - The defensive part of centre-backs, full-backs and midfielders is **not in the score**.
 
-Size of the reference groups: GK 114, CB 342, FB 198, CM 341, AM 122, W 311, CF 193.
+Size of the reference groups: GK 114, CB 340, FB 297, CM 345, AM 121, W 214, CF 190.
 
 ### Settings
 
 | setting | value | reason |
 |---|---|---|
 | size | 10 | The project brief asks for a shortlist of 10. |
-| min_coverage | 0.5 | A player needs stats for at least half of the role's usable weight to get a score. Same line as Story 4.3 (MIN_MEASURED_WEIGHT). |
+| min_coverage | 0.5 | A player needs stats for at least half of the role's usable weight (the part of the approved weight that has a stat per player) to get a score. Story 4.3 also uses 50% (MIN_MEASURED_WEIGHT), but of the whole approved weight, so the line here is lower. |
 | small_sample_minutes | 450 | Passing, carrying and aerial stats cover the first half of 2025/26 only, so half of the 900-minute proven line. Below it the player is flagged, not dropped. |
 | stale_value_days | 365 | Transfermarkt updates a big-5 player's value several times a year. A value older than a year is flagged. |
+| tiny_budget_eur | 1000 | No market value in the data is below 10,000 euros. A smaller limit is probably meant in millions (40 for €40m), so the result says so. The limit is used as given. |
 
 ## Demo: Brentford FC
 
@@ -47,10 +52,10 @@ Per stat the tables show the percentile, and in brackets the points it adds to t
 
 **Short reading**
 
-- **Need 1: left-back, no budget:** 39 candidates. David Raum (RB Leipzig, 28, €25m) scores highest with 87.6: strongest in expected assists per 90 (percentile 99), weakest in progressive carries per 90 (74). Number 10 scores 70.2. Players reaching all key stats: 1 of 10. Players with a flag to check: 0 of 10.
-- **Need 2: right-back, no budget:** 63 candidates. Ridle Baku (RB Leipzig, 28, €12m) scores highest with 91.1: strongest in progressive passes per 90 (percentile 97), weakest in progressive carries per 90 (84). Number 10 scores 73.7. Players reaching all key stats: 8 of 10. Players with a flag to check: 1 of 10.
-- **Need 3: centre-back, no budget:** 114 candidates. Jan Paul van Hecke (Brighton & Hove Albion, 26, €45m) scores highest with 89.4: strongest in progressive passes per 90 (percentile 98), weakest in aerial duels won per 90 (79). Number 10 scores 77.5. Players reaching all key stats: 1 of 10. Players with a flag to check: 2 of 10.
-- **Need 1: left-back, at most €40m:** 34 candidates. David Raum (RB Leipzig, 28, €25m) scores highest with 87.6: strongest in expected assists per 90 (percentile 99), weakest in progressive carries per 90 (74). Number 10 scores 68.9. Players reaching all key stats: 1 of 10. Players with a flag to check: 0 of 10.
+- **Need 1: left-back, no budget:** 62 candidates. David Raum (RB Leipzig, 28, €25m) scores highest with 85.4: strongest in expected assists per 90 (percentile 96), weakest in progressive carries per 90 (68). Number 10 scores 73.5. Players reaching all key stats: 1 of 10. Players with a flag to check: 0 of 10.
+- **Need 2: right-back, no budget:** 93 candidates. Aron Dønnum (FC Toulouse, 28, €5m) scores highest with 92.3: strongest in expected assists per 90 (percentile 97), weakest in progressive carries per 90 (86). Number 10 scores 78.4. Players reaching all key stats: 8 of 10. Players with a flag to check: 1 of 10.
+- **Need 3: centre-back, no budget:** 113 candidates. Jan Paul van Hecke (Brighton & Hove Albion, 26, €45m) scores highest with 89.4: strongest in progressive passes per 90 (percentile 98), weakest in aerial duels won per 90 (79). Number 10 scores 77.6. Players reaching all key stats: 1 of 10. Players with a flag to check: 2 of 10.
+- **Need 1: left-back, at most €40m:** 56 candidates. David Raum (RB Leipzig, 28, €25m) scores highest with 85.4: strongest in expected assists per 90 (percentile 96), weakest in progressive carries per 90 (68). Number 10 scores 72.9. Players reaching all key stats: 1 of 10. Players with a flag to check: 0 of 10.
 
 ### Need 1: left-back, no budget
 
@@ -61,26 +66,26 @@ Key stats of the target profile (shown, not filtered on): expected assists per 9
 | step | rule | players_left | removed | unknown | all_key_stats |
 |---|---|---|---|---|---|
 | big5_players | big-5 league players of 2025/26 with FBref stats | 2,680 | 0 | 0 | 206 |
-| role | left-back | 141 | 2,539 | 1 | 4 |
-| age | 22 to 28 years old on 2026-07-06 | 76 | 65 | 0 | 2 |
-| minutes | 1,500+ league minutes in 2025/26 | 41 | 35 | 0 | 1 |
-| not_in_squad | not in the squad of Brentford FC | 40 | 1 | 0 | 1 |
-| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 40 | 0 | 0 | 1 |
-| market_value | no market value limit | 40 | 0 | 0 | 1 |
-| scored | stats for at least 50% of the role's usable weight | 39 | 1 | 1 | 1 |
+| role | left-back | 204 | 2,476 | 0 | 5 |
+| age | 22 to 28 years old on 2026-07-06 | 118 | 86 | 0 | 2 |
+| minutes | 1,500+ league minutes in 2025/26 | 64 | 54 | 0 | 1 |
+| not_in_squad | not in the squad of Brentford FC | 63 | 1 | 0 | 1 |
+| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 63 | 0 | 0 | 1 |
+| market_value | no market value limit | 63 | 0 | 0 | 1 |
+| scored | stats for at least 50% of the role's usable weight | 62 | 1 | 1 | 1 |
 
 | rank | player | score | age | club of the stats | league | club now, if different | league minutes | market value | expected assists per 90 | progressive passes per 90 | progressive carries per 90 | coverage | key stats met | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | David Raum | 87.6 | 28 | RB Leipzig | L1 |  | 2,556 | €25m (2026-05-27) | 99 (33.2) | 89 (29.7) | 74 (24.7) | 100% | 3 of 3 |  |
-| 2 | Romain Perraud | 87.3 | 28 | LOSC Lille | FR1 |  | 2,250 | €7m (2026-06-01) | 83 (27.7) | 94 (31.4) | 84 (28.2) | 100% | 2 of 3 |  |
-| 3 | Pep Chavarría | 85.0 | 28 | Rayo Vallecano | ES1 |  | 2,681 | €10m (2026-06-05) | 74 (24.5) | 83 (27.8) | 98 (32.6) | 100% | 2 of 3 |  |
-| 4 | Alejandro Balde | 78.9 | 22 | FC Barcelona | ES1 |  | 1,875 | €50m (2026-06-05) | 70 (23.5) | 79 (26.4) | 87 (29.0) | 100% | 2 of 3 |  |
-| 5 | Quentin Merlin | 78.1 | 24 | Stade Rennais FC | FR1 |  | 2,532 | €15m (2026-06-01) | 86 (28.6) | 76 (25.4) | 73 (24.2) | 100% | 2 of 3 |  |
-| 6 | Juan Miranda | 75.9 | 26 | Bologna Football Club 1909 | IT1 |  | 2,573 | €15m (2026-05-29) | 85 (28.2) | 80 (26.6) | 63 (21.1) | 100% | 1 of 3 |  |
-| 7 | Caio Henrique | 74.0 | 28 | AS Monaco | FR1 |  | 1,533 | €12m (2026-06-01) | 82 (27.3) | 88 (29.4) | 52 (17.3) | 100% | 1 of 3 |  |
-| 8 | Álvaro Carreras | 71.9 | 23 | Real Madrid | ES1 |  | 2,334 | €50m (2026-06-05) | 34 (11.5) | 99 (33.0) | 82 (27.5) | 100% | 2 of 3 |  |
-| 9 | Abner | 70.3 | 26 | Olympique Lyon | FR1 |  | 2,157 | €10m (2026-06-01) | 69 (23.1) | 84 (28.2) | 57 (19.0) | 100% | 1 of 3 |  |
-| 10 | Matteo Ruggeri | 70.2 | 23 | Atlético de Madrid | ES1 |  | 1,775 | €28m (2026-06-05) | 88 (29.3) | 65 (21.6) | 58 (19.3) | 100% | 1 of 3 |  |
+| 1 | David Raum | 85.4 | 28 | RB Leipzig | L1 |  | 2,556 | €25m (2026-05-27) | 96 (32.1) | 92 (30.7) | 68 (22.7) | 100% | 3 of 3 |  |
+| 2 | Romain Perraud | 84.3 | 28 | LOSC Lille | FR1 |  | 2,250 | €7m (2026-06-01) | 76 (25.3) | 96 (32.1) | 81 (26.9) | 100% | 2 of 3 |  |
+| 3 | Pep Chavarría | 82.7 | 28 | Rayo Vallecano | ES1 |  | 2,681 | €10m (2026-06-05) | 65 (21.6) | 87 (29.0) | 96 (32.1) | 100% | 2 of 3 |  |
+| 4 | Miro Muheim | 80.5 | 28 | Hamburger SV | L1 |  | 2,437 | €5m (2026-05-27) | 64 (21.5) | 93 (31.0) | 84 (27.9) | 100% | 2 of 3 |  |
+| 5 | Andrea Cambiaso | 77.4 | 26 | Juventus FC | IT1 |  | 2,796 | €20m (2026-05-29) | 86 (28.8) | 54 (18.0) | 92 (30.6) | 100% | 2 of 3 |  |
+| 6 | Federico Dimarco | 77.3 | 28 | Inter Milan | IT1 |  | 2,704 | €50m (2026-05-29) | 100 (33.2) | 90 (29.9) | 43 (14.2) | 100% | 2 of 3 |  |
+| 7 | Alejandro Balde | 76.1 | 22 | FC Barcelona | ES1 |  | 1,875 | €50m (2026-06-05) | 62 (20.6) | 83 (27.7) | 84 (27.8) | 100% | 2 of 3 |  |
+| 8 | Quentin Merlin | 75.3 | 24 | Stade Rennais FC | FR1 |  | 2,532 | €15m (2026-06-01) | 78 (26.1) | 81 (27.0) | 66 (22.1) | 100% | 2 of 3 |  |
+| 9 | Wesley | 75.1 | 22 | Associazione Sportiva Roma | IT1 |  | 2,458 | €40m (2026-05-29) | 83 (27.8) | 55 (18.4) | 87 (28.9) | 100% | 2 of 3 |  |
+| 10 | Jens Castrop | 73.5 | 22 | Borussia Mönchengladbach | L1 |  | 1,594 | €10m (2026-05-27) | 90 (30.1) | 63 (21.1) | 67 (22.3) | 100% | 2 of 3 |  |
 
 ### Need 2: right-back, no budget
 
@@ -91,26 +96,26 @@ Key stats of the target profile (shown, not filtered on): expected assists per 9
 | step | rule | players_left | removed | unknown | all_key_stats |
 |---|---|---|---|---|---|
 | big5_players | big-5 league players of 2025/26 with FBref stats | 2,680 | 0 | 0 | 386 |
-| role | right-back | 166 | 2,514 | 1 | 19 |
-| age | 22 to 28 years old on 2026-07-06 | 84 | 82 | 0 | 15 |
-| minutes | 900+ league minutes in 2025/26 | 64 | 20 | 0 | 14 |
-| not_in_squad | not in the squad of Brentford FC | 64 | 0 | 0 | 14 |
-| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 64 | 0 | 0 | 14 |
-| market_value | no market value limit | 64 | 0 | 0 | 14 |
-| scored | stats for at least 50% of the role's usable weight | 63 | 1 | 1 | 14 |
+| role | right-back | 228 | 2,452 | 0 | 38 |
+| age | 22 to 28 years old on 2026-07-06 | 121 | 107 | 0 | 26 |
+| minutes | 900+ league minutes in 2025/26 | 94 | 27 | 0 | 24 |
+| not_in_squad | not in the squad of Brentford FC | 94 | 0 | 0 | 24 |
+| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 94 | 0 | 0 | 24 |
+| market_value | no market value limit | 94 | 0 | 0 | 24 |
+| scored | stats for at least 50% of the role's usable weight | 93 | 1 | 1 | 24 |
 
 | rank | player | score | age | club of the stats | league | club now, if different | league minutes | market value | expected assists per 90 | progressive passes per 90 | progressive carries per 90 | coverage | key stats met | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Ridle Baku | 91.1 | 28 | RB Leipzig | L1 |  | 2,514 | €12m (2026-05-27) | 93 (30.9) | 97 (32.3) | 84 (28.0) | 100% | 3 of 3 |  |
-| 2 | Josip Stanisic | 86.9 | 26 | Bayern Munich | L1 |  | 1,855 | €40m (2026-05-27) | 83 (27.5) | 95 (31.6) | 83 (27.8) | 100% | 3 of 3 |  |
-| 3 | João Mário | 82.1 | 26 | Bologna Football Club 1909 | IT1 | Juventus FC (2026-06-30) | 994 | €8m (2026-05-29) | missing | 73 (36.3) | 92 (45.9) | 67% | 2 of 3 (1 unknown) | partial_stats, small_sample, moved |
-| 4 | Andrei Rațiu | 82.0 | 28 | Rayo Vallecano | ES1 |  | 2,804 | €18m (2026-06-05) | 94 (31.2) | 55 (18.5) | 97 (32.3) | 100% | 3 of 3 |  |
-| 5 | Pedro Porro | 80.0 | 26 | Tottenham Hotspur | GB1 |  | 2,798 | €35m (2026-06-03) | 81 (27.0) | 87 (29.0) | 72 (24.0) | 100% | 3 of 3 |  |
-| 6 | Federico Valverde | 78.7 | 27 | Real Madrid | ES1 |  | 2,747 | €90m (2026-06-05) | 99 (33.0) | 93 (30.9) | 45 (14.9) | 100% | 2 of 3 |  |
-| 7 | Dodô | 78.7 | 27 | ACF Fiorentina | IT1 |  | 3,139 | €16m (2026-05-29) | 90 (30.0) | 46 (15.4) | 100 (33.3) | 100% | 3 of 3 |  |
-| 8 | Nadir Zortea | 74.9 | 27 | Bologna Football Club 1909 | IT1 |  | 1,811 | €7m (2026-05-29) | 70 (23.3) | 62 (20.7) | 93 (30.9) | 100% | 3 of 3 |  |
-| 9 | Matheus Nunes | 74.0 | 27 | Manchester City | GB1 |  | 2,865 | €50m (2026-06-03) | 60 (19.9) | 85 (28.5) | 77 (25.6) | 100% | 3 of 3 |  |
-| 10 | Achraf Hakimi | 73.7 | 27 | Paris Saint-Germain | FR1 |  | 1,374 | €80m (2026-06-01) | 47 (15.5) | 94 (31.3) | 81 (26.9) | 100% | 3 of 3 |  |
+| 1 | Aron Dønnum | 92.3 | 28 | FC Toulouse | FR1 |  | 2,424 | €5m (2026-06-01) | 97 (32.4) | 93 (31.2) | 86 (28.8) | 100% | 3 of 3 |  |
+| 2 | Julian Ryerson | 88.3 | 28 | Borussia Dortmund | L1 |  | 2,274 | €25m (2026-05-27) | 97 (32.3) | 77 (25.8) | 91 (30.2) | 100% | 3 of 3 |  |
+| 3 | Ridle Baku | 87.6 | 28 | RB Leipzig | L1 |  | 2,514 | €12m (2026-05-27) | 85 (28.2) | 98 (32.6) | 80 (26.7) | 100% | 3 of 3 |  |
+| 4 | João Mário | 84.4 | 26 | Bologna Football Club 1909 | IT1 | Juventus FC (2026-06-30) | 994 | €8m (2026-05-29) | missing | 79 (39.3) | 90 (45.0) | 67% | 2 of 3 (1 unknown) | partial_stats, small_sample, moved |
+| 5 | Josip Stanisic | 83.5 | 26 | Bayern Munich | L1 |  | 1,855 | €40m (2026-05-27) | 76 (25.2) | 97 (32.2) | 78 (26.1) | 100% | 3 of 3 |  |
+| 6 | Krépin Diatta | 82.9 | 27 | AS Monaco | FR1 |  | 1,011 | €6m (2026-06-01) | 92 (30.8) | 87 (28.9) | 70 (23.3) | 100% | 3 of 3 |  |
+| 7 | Andrei Rațiu | 82.1 | 28 | Rayo Vallecano | ES1 |  | 2,804 | €18m (2026-06-05) | 85 (28.5) | 65 (21.8) | 96 (31.8) | 100% | 3 of 3 |  |
+| 8 | Alexis Saelemaekers | 81.4 | 27 | AC Milan | IT1 |  | 2,802 | €20m (2026-05-29) | 94 (31.5) | 62 (20.7) | 88 (29.2) | 100% | 3 of 3 |  |
+| 9 | Luis Henrique | 80.7 | 24 | Inter Milan | IT1 |  | 1,621 | €22m (2026-05-29) | 91 (30.2) | 73 (24.3) | 79 (26.2) | 100% | 3 of 3 |  |
+| 10 | Weston McKennie | 78.4 | 27 | Juventus FC | IT1 |  | 2,841 | €30m (2026-05-29) | 96 (31.9) | 91 (30.2) | 49 (16.3) | 100% | 2 of 3 |  |
 
 ### Need 3: centre-back, no budget
 
@@ -121,26 +126,26 @@ Key stats of the target profile (shown, not filtered on): progressive passes per
 | step | rule | players_left | removed | unknown | all_key_stats |
 |---|---|---|---|---|---|
 | big5_players | big-5 league players of 2025/26 with FBref stats | 2,680 | 0 | 0 | 7 |
-| role | centre-back | 515 | 2,165 | 1 | 4 |
-| age | 24 to 28 years old on 2026-07-06 | 200 | 315 | 0 | 1 |
-| minutes | 1,500+ league minutes in 2025/26 | 119 | 81 | 0 | 1 |
-| not_in_squad | not in the squad of Brentford FC | 116 | 3 | 0 | 1 |
-| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 116 | 0 | 0 | 1 |
-| market_value | no market value limit | 116 | 0 | 0 | 1 |
-| scored | stats for at least 50% of the role's usable weight | 114 | 2 | 2 | 1 |
+| role | centre-back | 514 | 2,166 | 0 | 4 |
+| age | 24 to 28 years old on 2026-07-06 | 198 | 316 | 0 | 1 |
+| minutes | 1,500+ league minutes in 2025/26 | 118 | 80 | 0 | 1 |
+| not_in_squad | not in the squad of Brentford FC | 115 | 3 | 0 | 1 |
+| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 115 | 0 | 0 | 1 |
+| market_value | no market value limit | 115 | 0 | 0 | 1 |
+| scored | stats for at least 50% of the role's usable weight | 113 | 2 | 2 | 1 |
 
 | rank | player | score | age | club of the stats | league | club now, if different | league minutes | market value | non-penalty xG per 90 | progressive passes per 90 | aerial duels won per 90 | coverage | key stats met | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Jan Paul van Hecke | 89.4 | 26 | Brighton & Hove Albion | GB1 |  | 3,211 | €45m (2026-06-03) | 89 (22.2) | 98 (40.8) | 79 (26.4) | 100% | 2 of 3 |  |
-| 2 | Jeff Chabot | 87.0 | 28 | VfB Stuttgart | L1 |  | 2,296 | €15m (2026-05-27) | 64 (16.0) | 93 (38.6) | 97 (32.3) | 100% | 2 of 3 |  |
-| 3 | Malick Thiaw | 85.5 | 24 | Newcastle United | GB1 |  | 2,964 | €45m (2026-06-03) | 98 (24.6) | 72 (29.8) | 93 (31.1) | 100% | 3 of 3 |  |
-| 4 | Marc Guéhi | 83.6 | 25 | Crystal Palace | GB1 | Manchester City (2026-01-19) | 3,150 | €70m (2026-06-03) | 82 (20.5) | 93 (38.9) | 73 (24.3) | 100% | 2 of 3 | estimated_xg, moved |
-| 5 | Gabriel | 82.6 | 28 | Arsenal FC | GB1 |  | 2,751 | €75m (2026-06-03) | 97 (24.3) | 72 (30.0) | 85 (28.3) | 100% | 2 of 3 |  |
-| 6 | Carlos Augusto | 81.1 | 27 | Inter Milan | IT1 |  | 1,753 | €23m (2026-05-29) | 81 (20.2) | 75 (31.3) | 89 (29.5) | 100% | 2 of 3 |  |
-| 7 | Anthony Rouault | 80.4 | 25 | Stade Rennais FC | FR1 |  | 1,723 | €12m (2026-06-01) | 91 (22.7) | 92 (38.3) | 58 (19.4) | 100% | 2 of 3 |  |
-| 8 | Strahinja Pavlović | 79.0 | 25 | AC Milan | IT1 |  | 2,870 | €40m (2026-05-29) | 94 (23.6) | 82 (34.0) | 64 (21.4) | 100% | 2 of 3 |  |
-| 9 | Nico Schlotterbeck | 78.8 | 26 | Borussia Dortmund | L1 |  | 2,520 | €55m (2026-05-27) | 95 (23.8) | 97 (40.3) | 44 (14.8) | 100% | 2 of 3 |  |
-| 10 | Ibrahima Konaté | 77.5 | 27 | Liverpool FC | GB1 | Without Club (2026-07-01) | 3,100 | €45m (2026-06-03) | 59 (14.7) | 74 (31.0) | 95 (31.8) | 100% | 2 of 3 | no_club |
+| 1 | Jan Paul van Hecke | 89.4 | 26 | Brighton & Hove Albion | GB1 |  | 3,211 | €45m (2026-06-03) | 89 (22.3) | 98 (40.8) | 79 (26.3) | 100% | 2 of 3 |  |
+| 2 | Jeff Chabot | 87.2 | 28 | VfB Stuttgart | L1 |  | 2,296 | €15m (2026-05-27) | 64 (16.1) | 93 (38.8) | 97 (32.3) | 100% | 2 of 3 |  |
+| 3 | Malick Thiaw | 85.6 | 24 | Newcastle United | GB1 |  | 2,964 | €45m (2026-06-03) | 99 (24.6) | 72 (29.9) | 93 (31.1) | 100% | 3 of 3 |  |
+| 4 | Marc Guéhi | 83.8 | 25 | Crystal Palace | GB1 | Manchester City (2026-01-19) | 3,150 | €70m (2026-06-03) | 82 (20.6) | 94 (39.0) | 73 (24.2) | 100% | 2 of 3 | estimated_xg, moved |
+| 5 | Gabriel | 82.7 | 28 | Arsenal FC | GB1 |  | 2,751 | €75m (2026-06-03) | 98 (24.4) | 72 (30.0) | 85 (28.3) | 100% | 2 of 3 |  |
+| 6 | Carlos Augusto | 81.3 | 27 | Inter Milan | IT1 |  | 1,753 | €23m (2026-05-29) | 81 (20.4) | 75 (31.4) | 88 (29.5) | 100% | 2 of 3 |  |
+| 7 | Anthony Rouault | 80.5 | 25 | Stade Rennais FC | FR1 |  | 1,723 | €12m (2026-06-01) | 91 (22.8) | 92 (38.4) | 58 (19.4) | 100% | 2 of 3 |  |
+| 8 | Strahinja Pavlović | 79.1 | 25 | AC Milan | IT1 |  | 2,870 | €40m (2026-05-29) | 95 (23.7) | 82 (34.1) | 64 (21.3) | 100% | 2 of 3 |  |
+| 9 | Nico Schlotterbeck | 78.8 | 26 | Borussia Dortmund | L1 |  | 2,520 | €55m (2026-05-27) | 95 (23.8) | 97 (40.3) | 44 (14.7) | 100% | 2 of 3 |  |
+| 10 | Ibrahima Konaté | 77.6 | 27 | Liverpool FC | GB1 | Without Club (2026-07-01) | 3,100 | €45m (2026-06-03) | 59 (14.8) | 74 (31.0) | 95 (31.8) | 100% | 2 of 3 | no_club |
 
 ### Need 1: left-back, at most €40m
 
@@ -151,108 +156,108 @@ Key stats of the target profile (shown, not filtered on): expected assists per 9
 | step | rule | players_left | removed | unknown | all_key_stats |
 |---|---|---|---|---|---|
 | big5_players | big-5 league players of 2025/26 with FBref stats | 2,680 | 0 | 0 | 206 |
-| role | left-back | 141 | 2,539 | 1 | 4 |
-| age | 22 to 28 years old on 2026-07-06 | 76 | 65 | 0 | 2 |
-| minutes | 1,500+ league minutes in 2025/26 | 41 | 35 | 0 | 1 |
-| not_in_squad | not in the squad of Brentford FC | 40 | 1 | 0 | 1 |
-| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 40 | 0 | 0 | 1 |
-| market_value | market value known and at most €40m | 35 | 5 | 0 | 1 |
-| scored | stats for at least 50% of the role's usable weight | 34 | 1 | 1 | 1 |
+| role | left-back | 204 | 2,476 | 0 | 5 |
+| age | 22 to 28 years old on 2026-07-06 | 118 | 86 | 0 | 2 |
+| minutes | 1,500+ league minutes in 2025/26 | 64 | 54 | 0 | 1 |
+| not_in_squad | not in the squad of Brentford FC | 63 | 1 | 0 | 1 |
+| not_under_review | not under review at Brentford FC (Story 4.1 can't tell if the player is still there) | 63 | 0 | 0 | 1 |
+| market_value | market value known and at most €40m | 57 | 6 | 0 | 1 |
+| scored | stats for at least 50% of the role's usable weight | 56 | 1 | 1 | 1 |
 
 | rank | player | score | age | club of the stats | league | club now, if different | league minutes | market value | expected assists per 90 | progressive passes per 90 | progressive carries per 90 | coverage | key stats met | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | David Raum | 87.6 | 28 | RB Leipzig | L1 |  | 2,556 | €25m (2026-05-27) | 99 (33.2) | 89 (29.7) | 74 (24.7) | 100% | 3 of 3 |  |
-| 2 | Romain Perraud | 87.3 | 28 | LOSC Lille | FR1 |  | 2,250 | €7m (2026-06-01) | 83 (27.7) | 94 (31.4) | 84 (28.2) | 100% | 2 of 3 |  |
-| 3 | Pep Chavarría | 85.0 | 28 | Rayo Vallecano | ES1 |  | 2,681 | €10m (2026-06-05) | 74 (24.5) | 83 (27.8) | 98 (32.6) | 100% | 2 of 3 |  |
-| 4 | Quentin Merlin | 78.1 | 24 | Stade Rennais FC | FR1 |  | 2,532 | €15m (2026-06-01) | 86 (28.6) | 76 (25.4) | 73 (24.2) | 100% | 2 of 3 |  |
-| 5 | Juan Miranda | 75.9 | 26 | Bologna Football Club 1909 | IT1 |  | 2,573 | €15m (2026-05-29) | 85 (28.2) | 80 (26.6) | 63 (21.1) | 100% | 1 of 3 |  |
-| 6 | Caio Henrique | 74.0 | 28 | AS Monaco | FR1 |  | 1,533 | €12m (2026-06-01) | 82 (27.3) | 88 (29.4) | 52 (17.3) | 100% | 1 of 3 |  |
-| 7 | Abner | 70.3 | 26 | Olympique Lyon | FR1 |  | 2,157 | €10m (2026-06-01) | 69 (23.1) | 84 (28.2) | 57 (19.0) | 100% | 1 of 3 |  |
-| 8 | Matteo Ruggeri | 70.2 | 23 | Atlético de Madrid | ES1 |  | 1,775 | €28m (2026-06-05) | 88 (29.3) | 65 (21.6) | 58 (19.3) | 100% | 1 of 3 |  |
-| 9 | Adrien Truffert | 69.6 | 24 | AFC Bournemouth | GB1 |  | 3,380 | €30m (2026-06-03) | 75 (25.0) | 63 (20.9) | 71 (23.7) | 100% | 2 of 3 |  |
-| 10 | Neco Williams | 68.9 | 25 | Nottingham Forest | GB1 |  | 3,206 | €28m (2026-06-03) | 79 (26.3) | 68 (22.8) | 60 (19.9) | 100% | 1 of 3 |  |
+| 1 | David Raum | 85.4 | 28 | RB Leipzig | L1 |  | 2,556 | €25m (2026-05-27) | 96 (32.1) | 92 (30.7) | 68 (22.7) | 100% | 3 of 3 |  |
+| 2 | Romain Perraud | 84.3 | 28 | LOSC Lille | FR1 |  | 2,250 | €7m (2026-06-01) | 76 (25.3) | 96 (32.1) | 81 (26.9) | 100% | 2 of 3 |  |
+| 3 | Pep Chavarría | 82.7 | 28 | Rayo Vallecano | ES1 |  | 2,681 | €10m (2026-06-05) | 65 (21.6) | 87 (29.0) | 96 (32.1) | 100% | 2 of 3 |  |
+| 4 | Miro Muheim | 80.5 | 28 | Hamburger SV | L1 |  | 2,437 | €5m (2026-05-27) | 64 (21.5) | 93 (31.0) | 84 (27.9) | 100% | 2 of 3 |  |
+| 5 | Andrea Cambiaso | 77.4 | 26 | Juventus FC | IT1 |  | 2,796 | €20m (2026-05-29) | 86 (28.8) | 54 (18.0) | 92 (30.6) | 100% | 2 of 3 |  |
+| 6 | Quentin Merlin | 75.3 | 24 | Stade Rennais FC | FR1 |  | 2,532 | €15m (2026-06-01) | 78 (26.1) | 81 (27.0) | 66 (22.1) | 100% | 2 of 3 |  |
+| 7 | Wesley | 75.1 | 22 | Associazione Sportiva Roma | IT1 |  | 2,458 | €40m (2026-05-29) | 83 (27.8) | 55 (18.4) | 87 (28.9) | 100% | 2 of 3 |  |
+| 8 | Jens Castrop | 73.5 | 22 | Borussia Mönchengladbach | L1 |  | 1,594 | €10m (2026-05-27) | 90 (30.1) | 63 (21.1) | 67 (22.3) | 100% | 2 of 3 |  |
+| 9 | Juan Miranda | 73.1 | 26 | Bologna Football Club 1909 | IT1 |  | 2,573 | €15m (2026-05-29) | 78 (25.9) | 84 (27.8) | 58 (19.4) | 100% | 1 of 3 |  |
+| 10 | Lorenzo Bernasconi | 72.9 | 22 | Atalanta BC | IT1 |  | 1,569 | €20m (2026-05-29) | 94 (31.4) | 64 (21.2) | 61 (20.4) | 100% | 2 of 3 |  |
 
-**Hand check.** The 20 left-back and right-back scores were recomputed with plain pandas and agree. Age, league minutes, club, market value and its date, and latest club of these players agree with the raw CSV files (see the run notebook).
+**Hand check.** The roles of all 2,680 candidates, recomputed from the raw lineups with plain pandas, agree. So do the 20 left-back and right-back scores. Age, league minutes, club, market value and its date, and latest club of these players agree with the raw CSV files (see the run notebook).
 
 ## All 20 clubs
 
-Every need with its default filters and no value limit: 71 needs, 710 listed places, 124 different players. `candidates` are the players left after every filter.
+Every need with its default filters and no value limit: 71 needs, 710 listed places, 127 different players. `candidates` are the players left after every filter.
 
-Every need has at least 10 candidates (the fewest: 37).
+Every need has at least 10 candidates (the fewest: 34).
 
 | club_name | need_rank | depth_role | need_type | role, age and minutes | not at the club | candidates | with all key stats | listed |
 |---|---|---|---|---|---|---|---|---|
-| AFC Bournemouth | 1 | CB | starter_upgrade | 119 | 118 | 116 | 1 | 10 |
-| AFC Bournemouth | 2 | CF | starter_upgrade | 60 | 59 | 59 | 11 | 10 |
-| AFC Bournemouth | 3 | FB-L | depth | 58 | 57 | 55 | 14 | 10 |
-| Arsenal FC | 1 | W-L | succession | 69 | 68 | 68 | 9 | 10 |
-| Arsenal FC | 2 | FB-L | starter_upgrade | 41 | 39 | 38 | 6 | 10 |
-| Arsenal FC | 3 | FB-R | depth | 64 | 63 | 62 | 13 | 10 |
-| Aston Villa | 1 | W-R | starter_upgrade | 56 | 56 | 56 | 5 | 10 |
-| Aston Villa | 2 | FB-R | starter_upgrade | 47 | 46 | 46 | 4 | 10 |
-| Aston Villa | 3 | AM | starter_upgrade | 46 | 45 | 45 | 10 | 10 |
-| Brentford FC | 1 | FB-L | starter_upgrade | 41 | 40 | 39 | 1 | 10 |
-| Brentford FC | 2 | FB-R | depth | 64 | 64 | 63 | 14 | 10 |
-| Brentford FC | 3 | CB | starter_upgrade | 119 | 116 | 114 | 1 | 10 |
-| Brighton & Hove Albion | 1 | CF | succession | 78 | 78 | 78 | 15 | 10 |
-| Brighton & Hove Albion | 2 | FB-R | depth | 64 | 63 | 62 | 13 | 10 |
-| Brighton & Hove Albion | 3 | CB | depth | 184 | 183 | 175 | 26 | 10 |
-| Burnley FC | 1 | CB | starter_upgrade | 119 | 117 | 115 | 4 | 10 |
-| Burnley FC | 2 | GK | starter_upgrade | 58 | 58 | 58 | 25 | 10 |
-| Burnley FC | 3 | FB-L | starter_upgrade | 41 | 40 | 39 | 6 | 10 |
+| AFC Bournemouth | 1 | CB | starter_upgrade | 118 | 117 | 115 | 1 | 10 |
+| AFC Bournemouth | 2 | CF | starter_upgrade | 59 | 58 | 58 | 11 | 10 |
+| AFC Bournemouth | 3 | FB-L | depth | 93 | 92 | 89 | 21 | 10 |
+| Arsenal FC | 1 | W-L | succession | 55 | 54 | 54 | 9 | 10 |
+| Arsenal FC | 2 | FB-L | starter_upgrade | 64 | 62 | 61 | 7 | 10 |
+| Arsenal FC | 3 | FB-R | depth | 94 | 93 | 92 | 23 | 10 |
+| Aston Villa | 1 | W-R | starter_upgrade | 35 | 35 | 35 | 5 | 10 |
+| Aston Villa | 2 | FB-R | starter_upgrade | 66 | 65 | 65 | 7 | 10 |
+| Aston Villa | 3 | AM | starter_upgrade | 48 | 47 | 47 | 11 | 10 |
+| Brentford FC | 1 | FB-L | starter_upgrade | 64 | 63 | 62 | 1 | 10 |
+| Brentford FC | 2 | FB-R | depth | 94 | 94 | 93 | 24 | 10 |
+| Brentford FC | 3 | CB | starter_upgrade | 118 | 115 | 113 | 1 | 10 |
+| Brighton & Hove Albion | 1 | CF | succession | 76 | 76 | 76 | 15 | 10 |
+| Brighton & Hove Albion | 2 | FB-R | depth | 94 | 93 | 92 | 23 | 10 |
+| Brighton & Hove Albion | 3 | CB | depth | 182 | 181 | 173 | 26 | 10 |
+| Burnley FC | 1 | CB | starter_upgrade | 118 | 116 | 114 | 4 | 10 |
+| Burnley FC | 2 | GK | starter_upgrade | 57 | 57 | 57 | 24 | 10 |
+| Burnley FC | 3 | FB-L | starter_upgrade | 64 | 63 | 62 | 7 | 10 |
 | Burnley FC | 4 | CM | starter_upgrade | 140 | 139 | 136 | 16 | 10 |
-| Burnley FC | 5 | FB-R | starter_upgrade | 47 | 47 | 47 | 4 | 10 |
-| Chelsea FC | 1 | AM | depth | 72 | 71 | 71 | 25 | 10 |
-| Chelsea FC | 2 | W-R | depth | 101 | 100 | 100 | 13 | 10 |
-| Chelsea FC | 3 | W-L | depth | 107 | 107 | 107 | 29 | 10 |
-| Crystal Palace | 1 | FB-L | starter_upgrade | 41 | 41 | 40 | 6 | 10 |
-| Crystal Palace | 2 | CF | starter_upgrade | 60 | 59 | 59 | 11 | 10 |
-| Crystal Palace | 3 | CM | succession | 170 | 169 | 164 | 29 | 10 |
-| Crystal Palace | 4 | CB | depth | 184 | 182 | 174 | 27 | 10 |
-| Crystal Palace | 5 | AM | depth | 72 | 72 | 72 | 25 | 10 |
-| Everton FC | 1 | W-L | starter_upgrade | 58 | 58 | 58 | 4 | 10 |
-| Everton FC | 2 | FB-R | starter_upgrade | 47 | 46 | 46 | 4 | 10 |
-| Everton FC | 3 | W-R | starter_upgrade | 56 | 55 | 55 | 5 | 10 |
+| Burnley FC | 5 | FB-R | starter_upgrade | 66 | 66 | 66 | 7 | 10 |
+| Chelsea FC | 1 | AM | depth | 73 | 72 | 72 | 26 | 10 |
+| Chelsea FC | 2 | W-R | depth | 67 | 66 | 66 | 12 | 10 |
+| Chelsea FC | 3 | W-L | depth | 83 | 83 | 83 | 29 | 10 |
+| Crystal Palace | 1 | FB-L | starter_upgrade | 64 | 63 | 62 | 7 | 10 |
+| Crystal Palace | 2 | CF | starter_upgrade | 59 | 58 | 58 | 11 | 10 |
+| Crystal Palace | 3 | CM | succession | 170 | 169 | 164 | 30 | 10 |
+| Crystal Palace | 4 | CB | depth | 182 | 180 | 172 | 27 | 10 |
+| Crystal Palace | 5 | AM | depth | 73 | 73 | 73 | 26 | 10 |
+| Everton FC | 1 | W-L | starter_upgrade | 44 | 44 | 44 | 4 | 10 |
+| Everton FC | 2 | FB-R | starter_upgrade | 66 | 65 | 65 | 7 | 10 |
+| Everton FC | 3 | W-R | starter_upgrade | 35 | 34 | 34 | 5 | 10 |
 | Everton FC | 4 | CB | succession | 122 | 122 | 116 | 10 | 10 |
-| Everton FC | 5 | FB-L | depth | 58 | 57 | 55 | 15 | 10 |
-| Fulham FC | 1 | CF | starter_upgrade | 60 | 60 | 60 | 9 | 10 |
-| Fulham FC | 2 | FB-R | succession | 38 | 38 | 37 | 4 | 10 |
-| Fulham FC | 3 | GK | succession | 56 | 56 | 56 | 25 | 10 |
-| Fulham FC | 4 | W-L | starter_upgrade | 58 | 58 | 58 | 4 | 10 |
+| Everton FC | 5 | FB-L | depth | 93 | 92 | 89 | 22 | 10 |
+| Fulham FC | 1 | CF | starter_upgrade | 59 | 59 | 59 | 9 | 10 |
+| Fulham FC | 2 | FB-R | succession | 60 | 60 | 59 | 6 | 10 |
+| Fulham FC | 3 | GK | succession | 55 | 55 | 55 | 24 | 10 |
+| Fulham FC | 4 | W-L | starter_upgrade | 44 | 44 | 44 | 4 | 10 |
 | Leeds United | 1 | CM | starter_upgrade | 140 | 138 | 135 | 16 | 10 |
-| Leeds United | 2 | CB | depth | 184 | 180 | 172 | 25 | 10 |
-| Leeds United | 3 | FB-R | depth | 64 | 64 | 63 | 14 | 10 |
-| Liverpool FC | 1 | W-R | starter_upgrade | 56 | 56 | 56 | 1 | 10 |
-| Liverpool FC | 2 | FB-L | depth | 58 | 57 | 55 | 15 | 10 |
-| Liverpool FC | 3 | CB | depth | 184 | 184 | 176 | 27 | 10 |
-| Manchester City | 1 | CF | depth | 114 | 113 | 113 | 30 | 10 |
-| Manchester City | 2 | FB-R | depth | 64 | 63 | 62 | 13 | 10 |
-| Manchester City | 3 | W-R | depth | 101 | 100 | 100 | 13 | 10 |
+| Leeds United | 2 | CB | depth | 182 | 178 | 170 | 25 | 10 |
+| Leeds United | 3 | FB-R | depth | 94 | 93 | 92 | 24 | 10 |
+| Liverpool FC | 1 | W-R | starter_upgrade | 35 | 35 | 35 | 1 | 10 |
+| Liverpool FC | 2 | FB-L | depth | 93 | 92 | 89 | 22 | 10 |
+| Liverpool FC | 3 | CB | depth | 182 | 182 | 174 | 27 | 10 |
+| Manchester City | 1 | CF | depth | 112 | 111 | 111 | 30 | 10 |
+| Manchester City | 2 | FB-R | depth | 94 | 93 | 92 | 23 | 10 |
+| Manchester City | 3 | W-R | depth | 67 | 66 | 66 | 12 | 10 |
 | Manchester United | 1 | CM | starter_upgrade | 140 | 140 | 137 | 4 | 10 |
-| Manchester United | 2 | CB | starter_upgrade | 119 | 119 | 117 | 4 | 10 |
-| Manchester United | 3 | FB-L | succession | 42 | 42 | 41 | 8 | 10 |
-| Newcastle United | 1 | GK | succession | 56 | 56 | 56 | 25 | 10 |
-| Newcastle United | 2 | W-L | depth | 107 | 106 | 106 | 29 | 10 |
-| Newcastle United | 3 | CF | depth | 114 | 113 | 113 | 31 | 10 |
-| Nottingham Forest | 1 | CF | starter_upgrade | 60 | 58 | 58 | 11 | 10 |
-| Nottingham Forest | 2 | FB-R | starter_upgrade | 47 | 47 | 47 | 4 | 10 |
-| Nottingham Forest | 3 | AM | depth | 72 | 71 | 71 | 25 | 10 |
-| Sunderland AFC | 1 | W-R | starter_upgrade | 56 | 56 | 56 | 5 | 10 |
-| Sunderland AFC | 2 | FB-L | starter_upgrade | 41 | 41 | 40 | 6 | 10 |
-| Sunderland AFC | 3 | GK | depth | 82 | 82 | 82 | 44 | 10 |
-| Sunderland AFC | 4 | CF | starter_upgrade | 60 | 59 | 59 | 11 | 10 |
-| Sunderland AFC | 5 | W-L | starter_upgrade | 58 | 56 | 56 | 4 | 10 |
-| Tottenham Hotspur | 1 | GK | depth | 82 | 81 | 81 | 44 | 10 |
+| Manchester United | 2 | CB | starter_upgrade | 118 | 118 | 116 | 4 | 10 |
+| Manchester United | 3 | FB-L | succession | 67 | 67 | 65 | 13 | 10 |
+| Newcastle United | 1 | GK | succession | 55 | 55 | 55 | 24 | 10 |
+| Newcastle United | 2 | W-L | depth | 83 | 82 | 82 | 29 | 10 |
+| Newcastle United | 3 | CF | depth | 112 | 111 | 111 | 31 | 10 |
+| Nottingham Forest | 1 | CF | starter_upgrade | 59 | 57 | 57 | 11 | 10 |
+| Nottingham Forest | 2 | FB-R | starter_upgrade | 66 | 66 | 66 | 7 | 10 |
+| Nottingham Forest | 3 | AM | depth | 73 | 72 | 72 | 26 | 10 |
+| Sunderland AFC | 1 | W-R | starter_upgrade | 35 | 35 | 35 | 5 | 10 |
+| Sunderland AFC | 2 | FB-L | starter_upgrade | 64 | 64 | 63 | 7 | 10 |
+| Sunderland AFC | 3 | GK | depth | 81 | 81 | 81 | 43 | 10 |
+| Sunderland AFC | 4 | CF | starter_upgrade | 59 | 58 | 58 | 11 | 10 |
+| Sunderland AFC | 5 | W-L | starter_upgrade | 44 | 42 | 42 | 4 | 10 |
+| Tottenham Hotspur | 1 | GK | depth | 81 | 80 | 80 | 43 | 10 |
 | Tottenham Hotspur | 2 | CM | starter_upgrade | 140 | 139 | 136 | 14 | 10 |
-| Tottenham Hotspur | 3 | FB-R | depth | 64 | 63 | 62 | 13 | 10 |
-| West Ham United | 1 | FB-L | starter_upgrade | 41 | 41 | 40 | 6 | 10 |
-| West Ham United | 2 | AM | starter_upgrade | 46 | 46 | 46 | 11 | 10 |
-| West Ham United | 3 | CB | starter_upgrade | 119 | 117 | 115 | 4 | 10 |
-| West Ham United | 4 | W-L | depth | 107 | 106 | 106 | 29 | 10 |
+| Tottenham Hotspur | 3 | FB-R | depth | 94 | 93 | 92 | 23 | 10 |
+| West Ham United | 1 | FB-L | starter_upgrade | 64 | 64 | 63 | 7 | 10 |
+| West Ham United | 2 | AM | starter_upgrade | 48 | 48 | 48 | 12 | 10 |
+| West Ham United | 3 | CB | starter_upgrade | 118 | 116 | 114 | 4 | 10 |
+| West Ham United | 4 | W-L | depth | 83 | 82 | 82 | 29 | 10 |
 | West Ham United | 5 | CM | starter_upgrade | 140 | 140 | 137 | 16 | 10 |
 | Wolverhampton Wanderers | 1 | CM | starter_upgrade | 140 | 138 | 135 | 16 | 10 |
-| Wolverhampton Wanderers | 2 | CB | starter_upgrade | 119 | 116 | 114 | 4 | 10 |
-| Wolverhampton Wanderers | 3 | GK | starter_upgrade | 58 | 58 | 58 | 25 | 10 |
+| Wolverhampton Wanderers | 2 | CB | starter_upgrade | 118 | 115 | 113 | 4 | 10 |
+| Wolverhampton Wanderers | 3 | GK | starter_upgrade | 57 | 57 | 57 | 24 | 10 |
 
 ## Flags
 
@@ -262,12 +267,12 @@ How often each flag appears on the shortlists of the 20 clubs:
 |---|---|---|
 | partial_stats | at least one of the role's stats is missing; the score uses the others | 50 |
 | low_minutes | fewer than 900 league minutes; compared with the reference group, but not part of it | 0 |
-| small_sample | at least one of the role's FBref stats rests on fewer than 450 minutes (they cover the big-5 leagues only) | 17 |
+| small_sample | at least one of the role's FBref stats rests on fewer than 450 minutes (they cover the big-5 leagues only) | 18 |
 | estimated_xg | part or all of the player's xG is our own estimate (Story 3.4) | 51 |
 | match_review | the link between the player's two data sources is on the manual-review list (Story 3.3) | 0 |
 | no_market_value | no market value on or before the data date | 0 |
-| old_market_value | the latest market value is more than 365 days old | 0 |
-| moved | the latest transfer took the player to another club than the club of the stats (see latest_club_name); a loan return counts | 41 |
+| old_market_value | the latest market value is more than 365 days old | 1 |
+| moved | the latest transfer took the player to another club than the club of the stats (see latest_club_name); a loan return counts | 40 |
 | no_club | the latest transfer entry says without club, retired or unknown | 7 |
 | own_player | the stats were made at the club that has the need; the player is no longer in its squad | 1 |
 
@@ -281,7 +286,8 @@ How often each flag appears on the shortlists of the 20 clubs:
 - **No availability.** The data doesn't show new contracts, injuries, or whether a club would sell or a player would come.
 - **The score is relative.** It places last season's output among players of the role. It doesn't predict next season, and small differences between scores mean little.
 - **Passing, carrying and aerial stats cover the first half of 2025/26 only.** xG is partly our own estimate; the flag says where.
-- **The role is the player's most frequent position last season.** The stats cover every position played.
-- **The lists are hardly club-specific.** The 710 places name only 124 different players: clubs with the same need see nearly the same names. Only the age band, the minutes and the club's own squad differ. That is what tactical fit and budget must add.
+- **One role per player,** the one with the most starts last season. The stats cover every position played, and wing-backs share one comparison group with the full-backs of a back four.
+- **A missing stat can lift a player.** The score acts as if the unknown stat were as good as the known ones. Expected assists are missing for 41% (71 of 175) of the players with two or more clubs in the season, against 1% (13 of 992) with one club (900+ league minutes, roles that use the stat). Over all needs, players with a missing stat are 4% (261 of 6,036) of the candidates and 7% (50 of 710) of the listed places. They are 1% (3 of 213) of the first three places and 1% (1 of 71) of the number ones. Read their score with the coverage.
+- **The lists are hardly club-specific.** The 710 places name only 127 different players: clubs with the same need see nearly the same names. Only the age band, the minutes and the club's own squad differ. That is what tactical fit and budget must add.
 - **Rivals and unlikely moves are not removed.** A shortlist can name a player of a bigger club.
 - **The data stops on 2026-07-06**, early in the summer window. A listed player may have moved since.

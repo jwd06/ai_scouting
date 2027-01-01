@@ -174,13 +174,13 @@ The ranking recomputed with other settings: at how many of the 20 clubs the firs
 
 - **Age band:** from the Premier League regulars in the role (1,500+ minutes), oldest age limited to 2 years below the watch age (1 for depth).
 - **Key stats:** the role's heaviest Story 4.3 metrics that the feature table has per player, on its shrunk per-90 columns. The threshold is a percentile of the league's 900-minute players in the role: 60th for a starter, 50th for a successor, 40th for a backup.
-- **They are targets, not filters.** The table shows how many of last season's big-5 players would meet the role, age and minutes, and all key stats as well (a count to show that the profile is realistic, not a statement about who is available):
+- **They are targets, not filters.** The table shows how many of last season's big-5 players would meet the role (Story 4.2's rule, so wing-backs are full-backs), age and minutes, and all key stats as well (a count to show that the profile is realistic, not a statement about who is available):
 
 | need_type | needs | median_role_age_minutes | fewest_role_age_minutes | median_all_stats | fewest_all_stats |
 |---|---|---|---|---|---|
-| starter_upgrade | 38 | 100 | 45 | 10 | 1 |
-| depth | 25 | 120 | 71 | 28 | 25 |
-| succession | 8 | 79 | 56 | 15 | 10 |
+| starter_upgrade | 38 | 116 | 47 | 11 | 1 |
+| depth | 25 | 178 | 72 | 41 | 25 |
+| succession | 8 | 106 | 55 | 18 | 10 |
 
 ## High-severity findings that are not a need
 
@@ -790,7 +790,7 @@ The club hardly used them last season (less than half a starting place, 1,710 of
 ## Known limitations
 
 - **The data stops on 2026-07-06**, early in the summer window. A need may already be solved, and a departure after that date is missing.
-- **The weights are judgement.** They are not tested against what clubs did; that is Story 4.5.
+- **The weights are judgement.** Story 4.5 compared the ranking with what clubs did in past summers. It was **not shown to be better than a simple baseline**: see `docs/squad_backtest_report.md`.
 - **Every role counts the same.** The score doesn't say that a centre-forward matters more than a left-back.
 - **Output is not ability** (Story 4.3). At a relegated club nearly every role is weak, so its needs are close together.
 - **Goalkeepers are hardly measured.** Their quality points are halved, and their target profile has only a team number (goals conceded).
