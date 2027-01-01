@@ -1,20 +1,19 @@
 # Sprint 4 — Club squad needs analysis
 
-**Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Story 4.4 is
-done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are done (2026-12-30),
-corrected after an independent review (2026-12-31) and waiting for the product owner's review.
+**Status:** Done (2026-12-31), marked done by the product owner. All six stories are built and tested. The product owner approved Story 4.3 and
+confirmed the weights of Story 4.4 on 2026-12-30. Stories 4.5 and 4.6 were corrected after an independent review (2026-12-31).
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
 
 | # | Story | Priority | Status |
 |---|---|---|---|
-| 4.1 | Squad snapshot | Must | Done (2026-12-26), waiting for review |
-| 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review |
+| 4.1 | Squad snapshot | Must | Done (2026-12-26) |
+| 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review) |
 | 4.3 | Quality against peers | Must | Done, approved by the product owner (2026-12-30) |
 | 4.4 | Ranked needs | Must | Done; weights confirmed by the product owner (2026-12-30) |
-| 4.5 | Backtest | Should | Done (2026-12-30), corrected (2026-12-31), waiting for review. Result: worse than the baseline (original: not shown to be better) |
-| 4.6 | Thin shortlist | Should | Done (2026-12-30), corrected (2026-12-31), waiting for review |
+| 4.5 | Backtest | Should | Done (2026-12-30), corrected (2026-12-31). Result: worse than the baseline (original: not shown to be better) |
+| 4.6 | Thin shortlist | Should | Done (2026-12-30), corrected (2026-12-31) |
 
 ## Story 4.1: squad snapshot
 
@@ -688,7 +687,7 @@ With a limit of €40m, Dimarco and Balde drop out, and Juan Miranda (73.1) and 
 
 ### Review fixes (2026-12-31)
 
-An independent review of both stories asked for changes. They are on the branch `sprint-4-review-fixes`, not merged.
+An independent review of both stories asked for changes. They were made on the branch `sprint-4-review-fixes`.
 
 | Finding | Fix |
 |---|---|
@@ -703,7 +702,7 @@ An independent review of both stories asked for changes. They are on the branch 
 
 **Full test suite:** 948 tests in 17 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 122, 133 and 142 for Stories 4.1 to 4.6, and 13 across stories).
 Added up, all 33 notebooks take about 39 minutes on the development machine (measured with several running at once), against a limit of 60 in CI. GitHub's machines may be
-slower, and the branch has not been pushed, so this is not confirmed there. Run the notebooks one after the other: the backtest stops if another one rewrites a table meanwhile.
+slower. Run the notebooks one after the other: the backtest stops if another one rewrites a table meanwhile.
 
 **Not fixed:**
 
@@ -714,7 +713,7 @@ slower, and the branch has not been pushed, so this is not confirmed there. Run 
 
 **Open for the product owner**
 
-- Review both stories. Is the ranking good enough to go on with, now that the corrected backtest says it does worse than a simple baseline?
+- Is the ranking good enough to go on with, now that the corrected backtest says it does worse than a simple baseline?
 - **Possible new story, not added to the backlog:** let the needs score take the number of starting places into account. It would need other data for a clean test,
   because these eight summers have now been looked at.
 

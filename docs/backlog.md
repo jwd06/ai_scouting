@@ -177,14 +177,14 @@ request can be scored.
 
 ---
 
-## Sprint 4 — Club squad needs analysis (In sprint)
+## Sprint 4 — Club squad needs analysis (Done)
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
 
 Stories 4.1 and 4.2 are refined and built (product owner, 2026-12-26), and Story 4.3 is built and approved
 (product owner, 2026-12-30). Story 4.4 is built, with its weights confirmed (product owner, 2026-12-30). Stories 4.5 and 4.6 are
-built (2026-12-30) and wait for the product owner's review.
+built (2026-12-30) and corrected after a review (2026-12-31). The product owner marked the sprint done on 2026-12-31.
 
 ### 4.1 Squad snapshot — Must — Done
 
@@ -211,7 +211,7 @@ contract date, market value or 2025/26 minutes.
 - **AC9. Reproducible.** The same club and date give the same table, no player is in two squads, and the raw data is unchanged.
 - **AC10. Documented and tested.** Every column is in the dictionary, the report states the date of its data, a Brentford demo is
   checked by hand, and the tests pass.
-- **Status: Done (2026-12-26), waiting for the product owner's review.** `notebooks/12_squad_snapshot.ipynb`: 788 squad players at 20
+- **Status: Done (2026-12-26), marked done by the product owner (2026-12-31).** `notebooks/12_squad_snapshot.ipynb`: 788 squad players at 20
   clubs, 62 players to review, 651 conflicts recorded. All of the 127 and the 77 have a decision. Docs:
   `docs/squad_snapshot_report.md`, `squad_snapshot_dictionary.csv`, `squad_snapshot_conflicts.csv`. Tests: `test_12` (69).
 
@@ -240,7 +240,7 @@ thresholds are used and reviewed at the sprint review. Story 4.1's snapshot is t
   input gives the same output in any row order. One club equals its part of the whole.
 - **AC8. Documented and tested.** Every column is in the dictionary, the report states the date of its data, Brentford and Liverpool
   demos are checked by hand, and the tests pass.
-- **Status: Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review.** Goalkeeper ages set to 34/36 by the
+- **Status: Done (2026-12-26, revised 2026-12-28 after an independent review), marked done by the product owner (2026-12-31).** Goalkeeper ages set to 34/36 by the
   product owner (2026-12-28). `notebooks/13_squad_depth.ipynb`: 180 role rows, 788 squad
   players, 183 findings (20 high, 129 medium, 34 low); 221 key players, 56 at risk (42 with a proven successor, 5 unverifiable only,
   9 gaps).
@@ -305,7 +305,7 @@ It reads the tables of Stories 4.2 and 4.3 and measures nothing again. No backte
   clubs (16 high, 43 medium, 12 low priority). Docs: `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv`. Tests: `test_15`
   (122).
 
-### 4.5 Backtest — Should — Done, waiting for review
+### 4.5 Backtest — Should — Done
 
 As an analyst, I want the needs flagged at the end of past seasons compared with the roles clubs then signed, so that I know whether the
 ranking is better than a simple baseline.
@@ -322,12 +322,12 @@ It uses the Story 4.4 ranking with its confirmed weights and tunes nothing.
 - **AC7. Reproducible**, in any row order, with a fixed seed.
 - **AC8. Brentford demo** with its signings.
 - **AC9. Documented and tested.** The report states the date of its data and the limitations.
-- **Status: Done (2026-12-30), corrected after a review (2026-12-31), waiting for the product owner's review.** Corrected result: **worse**
+- **Status: Done (2026-12-30), corrected after a review (2026-12-31), marked done by the product owner (2026-12-31).** Corrected result: **worse**
   than the popularity baseline (45.1% against 54.2%; difference -9.1 points, 95% interval -15.4 to -2.5). Original result: not shown to be
   better (48.5% against 54.4%; -5.9, -11.5 to 0.0). The correction was made after the original result was known. Docs: `docs/squad_backtest_report.md`,
   `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`. Tests: `test_16` (133), `test_18` (13, with Story 4.6).
 
-### 4.6 Thin shortlist — Should — Done, waiting for review
+### 4.6 Thin shortlist — Should — Done
 
 As a recruitment analyst, I want a need turned into a basic top 10 (need → filter → score → shortlist), so that the whole flow can be
 demonstrated early.
@@ -344,8 +344,8 @@ A first version of L2, with structured filters. No natural language (L1), tactic
 - **AC8. Same input, same list**, in any row order.
 - **AC9. Documented and tested.** The report states the date of its data and the limitations.
 - **AC10. Earlier tables are reused and unchanged.**
-- **Status: Done (2026-12-30), corrected after a review (2026-12-31: wing-backs are full-backs, as in Story 4.2), waiting for the product
-  owner's review.** 71 needs of 20 clubs, each with 10 players. Docs:
+- **Status: Done (2026-12-30), corrected after a review (2026-12-31: wing-backs are full-backs, as in Story 4.2), marked done by the product
+  owner (2026-12-31).** 71 needs of 20 clubs, each with 10 players. Docs:
   `docs/shortlist_report.md`, `shortlist_dictionary.csv`. Tests: `test_17` (142).
 
 ---
