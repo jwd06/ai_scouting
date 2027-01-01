@@ -6,7 +6,7 @@ One recruitment need (Story 4.4) turned into a ranked top 10 with structured fil
 
 **A shortlist is a place to start looking, not a recommendation to buy.** It says nothing about price, wages, availability or tactical fit.
 
-**The needs ranking behind these lists is not proven.** Story 4.5 tested it on past summers, and it was not shown to beat a simple baseline: see `docs/squad_backtest_report.md`. The lists themselves have not been tested.
+**The needs ranking behind these lists is not proven.** Story 4.5 tested it on past summers, and it did worse than a simple baseline (corrected result of 2026-12-31): see `docs/squad_backtest_report.md`. The lists themselves have not been tested.
 
 ## How it works
 

@@ -107,7 +107,7 @@ jobs:
                     test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
                     test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
                     test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
-                    test_15_squad_needs test_16_squad_backtest test_17_shortlist; do
+                    test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story; do
             echo "::group::$nb"
             start=$(date +%s)
             jupyter nbconvert --to notebook --execute --allow-errors "notebooks/$nb.ipynb" --output-dir "$out"

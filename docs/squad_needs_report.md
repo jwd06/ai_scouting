@@ -790,7 +790,7 @@ The club hardly used them last season (less than half a starting place, 1,710 of
 ## Known limitations
 
 - **The data stops on 2026-07-06**, early in the summer window. A need may already be solved, and a departure after that date is missing.
-- **The weights are judgement.** Story 4.5 compared the ranking with what clubs did in past summers. It was **not shown to be better than a simple baseline**: see `docs/squad_backtest_report.md`.
+- **The weights are judgement.** Story 4.5 compared the ranking with what clubs did in past summers. It did **worse than a simple baseline** (corrected result of 2026-12-31): see `docs/squad_backtest_report.md`.
 - **Every role counts the same.** The score doesn't say that a centre-forward matters more than a left-back.
 - **Output is not ability** (Story 4.3). At a relegated club nearly every role is weak, so its needs are close together.
 - **Goalkeepers are hardly measured.** Their quality points are halved, and their target profile has only a team number (goals conceded).
