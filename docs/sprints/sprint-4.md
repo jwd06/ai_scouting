@@ -701,8 +701,13 @@ An independent review of both stories asked for changes. They were made on the b
 **Unchanged:** the raw data, the tables of Stories 4.1 to 4.4, the needs ranking and its weights.
 
 **Full test suite:** 948 tests in 17 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 122, 133 and 142 for Stories 4.1 to 4.6, and 13 across stories).
-Added up, all 33 notebooks take about 39 minutes on the development machine (measured with several running at once), against a limit of 60 in CI. GitHub's machines may be
+Added up, all 33 notebooks take about 39 minutes on the development machine (measured with several running at once), against a limit of 90 in CI (raised from 60 on 2026-12-31). GitHub's machines may be
 slower. Run the notebooks one after the other: the backtest stops if another one rewrites a table meanwhile.
+
+**Need scores can differ slightly between computers (found in CI on 2026-12-31).** The xG model (Story 3.4) trains on random samples, and the same seed can
+draw other samples on another operating system. Its estimates fill gaps in 2025/26, so they reach the need scores. With 20 other seeds, no club's needs or their
+order changed and no score moved by more than 0.4 points. Two tests of Story 4.4 compared the scores to one decimal, and failed in the same way when the model was
+trained with another seed. They now check the needs and their order exactly, and the scores within 0.5 points.
 
 **Not fixed:**
 
