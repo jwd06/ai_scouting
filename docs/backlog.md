@@ -303,7 +303,7 @@ It reads the tables of Stories 4.2 and 4.3 and measures nothing again. No backte
   against the squad.
 - **Status: Done (2026-12-30). Weights confirmed by the product owner (2026-12-30).** `notebooks/15_squad_needs.ipynb`: 71 needs at 20
   clubs (16 high, 43 medium, 12 low priority). Docs: `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv`. Tests: `test_15`
-  (110).
+  (122).
 
 ### 4.5 Backtest — Should — Done, waiting for review
 
@@ -314,6 +314,7 @@ It uses the Story 4.4 ranking with its confirmed weights and tunes nothing.
 
 - **AC1. Seasons and clubs.** Summers 2018 to 2025, the 17 clubs a year that stay in the league. What is left out is listed with a reason.
 - **AC2. No look-ahead.** Needs use data up to the needs date only, and popularity uses earlier summers only. Later data is used for outcomes only.
+  One documented exception since 2026-12-31: a player whose loan was made permanent stays in the squad on the needs date.
 - **AC3. Transparent matching.** Every arrival has one outcome and a role with its source, and the counts add up.
 - **AC4. A verdict by a rule fixed first.** Settings, rules and tests are committed before needs are first compared with signings.
 - **AC5. Everything is reported:** all baselines, metrics and sensitivity checks, whatever the result.
@@ -321,9 +322,10 @@ It uses the Story 4.4 ranking with its confirmed weights and tunes nothing.
 - **AC7. Reproducible**, in any row order, with a fixed seed.
 - **AC8. Brentford demo** with its signings.
 - **AC9. Documented and tested.** The report states the date of its data and the limitations.
-- **Status: Done (2026-12-30), waiting for the product owner's review.** Result: **not shown to be better** than the popularity baseline
-  (48.5% against 54.4%; difference -5.9 points, 95% interval -11.5 to 0.0). Docs: `docs/squad_backtest_report.md`,
-  `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`. Tests: `test_16` (67).
+- **Status: Done (2026-12-30), corrected after a review (2026-12-31), waiting for the product owner's review.** Corrected result: **worse**
+  than the popularity baseline (45.1% against 54.2%; difference -9.1 points, 95% interval -15.4 to -2.5). Original result: not shown to be
+  better (48.5% against 54.4%; -5.9, -11.5 to 0.0). The correction was made after the original result was known. Docs: `docs/squad_backtest_report.md`,
+  `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`. Tests: `test_16` (133), `test_18` (13, with Story 4.6).
 
 ### 4.6 Thin shortlist — Should — Done, waiting for review
 
@@ -342,8 +344,9 @@ A first version of L2, with structured filters. No natural language (L1), tactic
 - **AC8. Same input, same list**, in any row order.
 - **AC9. Documented and tested.** The report states the date of its data and the limitations.
 - **AC10. Earlier tables are reused and unchanged.**
-- **Status: Done (2026-12-30), waiting for the product owner's review.** 71 needs of 20 clubs, each with 10 players. Docs:
-  `docs/shortlist_report.md`, `shortlist_dictionary.csv`. Tests: `test_17` (95).
+- **Status: Done (2026-12-30), corrected after a review (2026-12-31: wing-backs are full-backs, as in Story 4.2), waiting for the product
+  owner's review.** 71 needs of 20 clubs, each with 10 players. Docs:
+  `docs/shortlist_report.md`, `shortlist_dictionary.csv`. Tests: `test_17` (142).
 
 ---
 

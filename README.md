@@ -2,7 +2,7 @@
 
 A scouting and transfer-recommendation system for Premier League clubs. Given a request such as *"Find Brentford a striker under £40 million, aged under 25, who presses well"*, it will return a ranked shortlist of 10 players with evidence-based explanations. Every score is calculated in Python from the data. The LLM only interprets requests and explains results.
 
-The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1 (the squad snapshot), Story 4.2 (depth, dependency and succession), Story 4.3 (quality against peers) and Story 4.4 (ranked needs; weights confirmed by the product owner (2026-12-30)) are built. Story 4.5 (backtest) and Story 4.6 (thin shortlist) are built and wait for the product owner's review. The backtest does **not** show that the needs ranking beats a simple baseline.
+The project is built in sprints (see `CLAUDE.md`, `docs/backlog.md` and `docs/sprints/`). **Status:** Sprints 1 (data acquisition and exploration), 2 (data cleaning and feature engineering) and 3 (second data source) are complete. Sprint 3 added FBref-derived stats (xG, shooting, passing, defending and a labelled pressing stand-in) for the big-5 leagues, matched to Transfermarkt and added to the feature table. See `docs/sprints/sprint-3.md`. Sprint 4 (squad needs) has started: Story 4.1 (the squad snapshot), Story 4.2 (depth, dependency and succession), Story 4.3 (quality against peers) and Story 4.4 (ranked needs; weights confirmed by the product owner (2026-12-30)) are built. Story 4.5 (backtest) and Story 4.6 (thin shortlist) are built and wait for the product owner's review. Both were corrected on 2026-12-31 after an independent review. In the corrected backtest the needs ranking does **worse** than a simple baseline (the original result was "not shown to be better").
 
 ## Data
 
@@ -54,10 +54,10 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `squad_depth.ipynb` | 4.2 | per club and role on a date: depth roles, minutes tiers, proven depth against a target, minutes concentration and departures, single points of failure, ageing and expiring key players with successors, findings with explanations, confidence flags, `squad_depth`, `load_depth` |
 | `squad_quality.ipynb` | 4.3 | per club and role: last season's output against the other clubs and the 5 just above, noise-aware index and rank, the same for the players now in the squad, findings, `squad_quality`, `load_quality` |
 | `squad_needs.ipynb` | 4.4 | per club: 3 to 5 needs ranked by a score from quality, depth and succession, each with a type, reasons, a target profile (age, minutes, key stats) and a confidence, `squad_needs`, `load_needs` |
-| `squad_backtest.ipynb` | 4.5 | the needs ranking of past seasons against the signings that followed and three baselines: matching rules, precision@3, recall@3, AUC, bootstrap by club, `run_backtest`, `load_backtest` |
+| `squad_backtest.ipynb` | 4.5 | the needs ranking of past seasons against the signings that followed and three baselines: matching rules, precision@3, recall@3, AUC, bootstrap by club, an original and a corrected version, `run_versions`, `robustness`, `load_backtest` |
 | `shortlist.ipynb` | 4.6 | one need to a ranked top 10: structured filters, a count per step, a score from the approved role weights, flags, `shortlist`, `load_shortlists` |
 
-Each one has a run notebook (`01_` … `17_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`) that runs pytest with ipytest.
+Each one has a run notebook (`01_` … `17_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`) that runs pytest with ipytest. `test_18_cross_story` checks Stories 4.2 to 4.6 together.
 
 ## Run everything (from the repo root)
 
@@ -68,7 +68,7 @@ for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dic
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
           test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
-          test_15_squad_needs test_16_squad_backtest test_17_shortlist; do
+          test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -168,10 +168,18 @@ needs, components, targets = squad_needs("Brentford")      # one club; an unknow
 
 ```python
 %run ./squad_backtest.ipynb                    # from notebooks/
-needs, signings, scores, summary = load_backtest()        # summers 2018 to 2025
+needs, signings, scores, summary = load_backtest()        # summers 2018 to 2025, the corrected version
+needs, signings, scores, summary = load_backtest("original")      # the version first published
 ```
 
-`summary` has one row per check, metric and baseline, with the difference, its 95% interval and the verdict. In the main test 48.5% of the ranking's top-3 roles got a senior signing, against 54.4% for the three most popular roles: **not shown to be better**. Read `docs/squad_backtest_report.md` before relying on the ranking. `16_squad_backtest` takes 2 to 3 minutes.
+`summary` has one row per check, metric and baseline, with the difference, its 95% interval and the verdict. Share of the top-3 roles that got a senior signing:
+
+| Version | Ranking | Three most popular roles | Difference (95% interval) | Verdict |
+|---|---|---|---|---|
+| Original (2026-12-30) | 48.5% | 54.4% | -5.9 (-11.5 to 0.0) | not shown to be better |
+| **Corrected (2026-12-31)** | 45.1% | 54.2% | -9.1 (-15.4 to -2.5) | **worse** |
+
+The correction came **after** the original result was known: players whose loan was made permanent had been counted as new signings and were missing from their squads. Read `docs/squad_backtest_report.md` before relying on the ranking. `16_squad_backtest` takes 8 to 10 minutes.
 
 ## Shortlist
 
@@ -181,7 +189,7 @@ s = shortlist("Brentford", need_rank=1, max_value_eur=40_000_000)
 s["players"]; s["funnel"]; s["filters"]
 ```
 
-Role, age band and minimum minutes come from the need and can be changed (`role`, `age_min`, `age_max`, `min_minutes`, `either_side`). It covers players of the big-5 leagues only. The score is a weighted mean of percentiles, with no adjustment for league strength. Market value is not a transfer fee, and tactical fit, wages and availability are not in it, so a shortlist is a place to start looking.
+A player's role follows Story 4.2, so wing-backs count as full-backs. Role, age band and minimum minutes come from the need and can be changed (`role`, `age_min`, `age_max`, `min_minutes`, `either_side`). It covers players of the big-5 leagues only. The score is a weighted mean of percentiles, with no adjustment for league strength. Market value is not a transfer fee, and tactical fit, wages and availability are not in it, so a shortlist is a place to start looking.
 
 ## Documentation
 
@@ -205,7 +213,7 @@ Role, age band and minimum minutes come from the need and can be changed (`role`
 | `docs/squad_depth_report.md`, `squad_depth_dictionary.csv`, `squad_depth_findings.csv` | depth, dependency and succession per club and role, the settings and their evidence, demos, leakage and reconciliation checks, the meaning of every column, every finding (Story 4.2) |
 | `docs/squad_quality_report.md`, `squad_quality_dictionary.csv`, `squad_quality_findings.csv` | rank of every role at every club, metrics, weights and settings, demos, evidence for the method, limitations, the meaning of every column, every finding (Story 4.3) |
 | `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv` | the ranked needs of every club with reasons and confidence, the weights and why, how much they matter, the Brentford demo, limitations, the meaning of every column (Story 4.4) |
-| `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv` | the backtest's answer, all comparisons, sensitivity, matching rules, leakage checks, limitations, the meaning of every column, one row per club and season (Story 4.5) |
+| `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv` | the backtest's answer, the original and the corrected result, all comparisons, robustness, sensitivity, matching rules, leakage checks, limitations, the meaning of every column, one row per club, season and version (Story 4.5) |
 | `docs/shortlist_report.md`, `shortlist_dictionary.csv` | how the shortlist works, the Brentford demo, results for the 20 clubs, limitations, the meaning of every column (Story 4.6) |
 | `docs/squad_review_proposals.csv` | proposed status, evidence and source links for the 62 Story 4.1 `review` players; not applied until `approved_decision` is filled in by the product owner |
 | `docs/backlog.md` | the product backlog |

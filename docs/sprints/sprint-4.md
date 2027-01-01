@@ -1,8 +1,8 @@
 # Sprint 4 — Club squad needs analysis
 
 **Status:** Stories 4.1 and 4.2 are done and waiting for the product owner's review. Story 4.3 is done and approved (2026-12-30). Story 4.4 is
-done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are done (2026-12-30) and
-waiting for the product owner's review.
+done; its weights are confirmed by the product owner (2026-12-30). Stories 4.5 and 4.6 are done (2026-12-30),
+corrected after an independent review (2026-12-31) and waiting for the product owner's review.
 
 **Sprint goal:** given a Premier League club, the system returns its top 3 to 5 recruitment needs, each with a type, a score
 calculated in Python and the evidence behind it.
@@ -13,8 +13,8 @@ calculated in Python and the evidence behind it.
 | 4.2 | Depth, dependency and succession | Must | Done (2026-12-26, revised 2026-12-28 after an independent review), waiting for the sprint review |
 | 4.3 | Quality against peers | Must | Done, approved by the product owner (2026-12-30) |
 | 4.4 | Ranked needs | Must | Done; weights confirmed by the product owner (2026-12-30) |
-| 4.5 | Backtest | Should | Done (2026-12-30), waiting for review. Result: not shown to be better than the baseline |
-| 4.6 | Thin shortlist | Should | Done (2026-12-30), waiting for review |
+| 4.5 | Backtest | Should | Done (2026-12-30), corrected (2026-12-31), waiting for review. Result: worse than the baseline (original: not shown to be better) |
+| 4.6 | Thin shortlist | Should | Done (2026-12-30), corrected (2026-12-31), waiting for review |
 
 ## Story 4.1: squad snapshot
 
@@ -393,7 +393,7 @@ being shown. `estimated_xg_share` and the flag were added; no index, rank, statu
 
 - `notebooks/squad_needs.ipynb` (module). `squad_needs("Brentford")` returns three tables: needs, components (all 9 roles) and targets.
   It reads the saved tables of Stories 4.2 and 4.3 and measures nothing again. All 20 clubs take under a second.
-- `notebooks/15_squad_needs.ipynb` (run) and `notebooks/test_15_squad_needs.ipynb` (110 tests).
+- `notebooks/15_squad_needs.ipynb` (run) and `notebooks/test_15_squad_needs.ipynb` (122 tests; 110 before the review fixes).
 - `data/clean/679/squad_needs.parquet` (71 needs), `squad_needs_components.parquet` (180 roles), `squad_needs_targets.parquet` (201 key
   stats). All gitignored, read with `load_needs()`.
 - `docs/squad_needs_report.md`, `squad_needs_dictionary.csv` (every column), `squad_needs.csv`. The thresholds of the key stats are in the docs for
@@ -450,8 +450,8 @@ being shown. `estimated_xg_share` and the flag were added; no index, rank, statu
   centre-forward (4th) and Burnley right wing (8th).
 - **How much the weights matter:** under 10 other settings, 15 to 20 of the 20 clubs keep the same first need, and 54 to 60 of the 60 top-3
   roles stay in the top 3. The top 3 is stable; the order inside it is less so.
-- **The profiles are realistic:** each is met on role, age and minutes by 45 or more of last season's big-5 players. All key stats as well: a
-  median of 10 for a starter upgrade, but only 1 for two of them (Bournemouth and Brentford centre-back).
+- **The profiles are realistic:** each is met on role, age and minutes by 47 or more of last season's big-5 players. All key stats as well: a
+  median of 11 for a starter upgrade, but only 1 for two of them (Bournemouth and Brentford centre-back).
 - **32 deliberate errors** were put in a copy of the module. The first version of the tests missed 2 (the age limit from the player to follow, and
   leavers counted in the current squad's level); two tests were extended or added, and all 32 are now caught.
 - Regression: `test_12` (69), `test_13` (109) and `test_14` (83) still pass. No completed story was changed.
@@ -473,7 +473,7 @@ being shown. `estimated_xg_share` and the flag were added; no index, rank, statu
 
 **Known limitations**
 
-- **The weights are judgement**, not fitted or tested. Story 4.5 will compare them with what clubs did.
+- **The weights are judgement**, not fitted. Story 4.5 compared the ranking with what clubs did: it did worse than a simple baseline.
 - **The data stops on 6 July 2026.** A need may already be solved, and later departures are missing.
 - **Quality can miss a hole that a leaver made.** Liverpool's right wing gets 0 quality points because last season's output, 58% of its minutes
   from players who left, was strong and the current squad can't be compared. It is still their first need, through depth, and the need says so.
@@ -510,12 +510,15 @@ No other setting was changed, so the ranking is the one shown above.
 
 **Data as of 2026-07-06** (Transfermarkt version 679; FBref-derived tables of Sprint 3). Summers 2018 to 2025.
 
-**Answer: not shown to be better.** The needs ranking doesn't beat simply naming the three roles clubs sign most often. If anything it did worse.
+**Answer: worse.** The needs ranking matches what clubs then signed less often than simply naming the three roles clubs sign most often. This is the corrected
+result of 2026-12-31. The original answer, of 2026-12-30, was "not shown to be better".
 
 **Built**
 
-- `notebooks/squad_backtest.ipynb` (module), `16_squad_backtest.ipynb` (run, 2 to 3 minutes) and `test_16_squad_backtest.ipynb` (67 tests).
-- `data/clean/679/squad_backtest_{needs,signings,results,summary}.parquet` (gitignored), read with `load_backtest()`.
+- `notebooks/squad_backtest.ipynb` (module), `16_squad_backtest.ipynb` (run, 8 to 10 minutes) and `test_16_squad_backtest.ipynb` (133 tests; 67 before the
+  review fixes).
+- `data/clean/679/squad_backtest_{needs,signings,results,summary,robustness}.parquet` (gitignored). `load_backtest()` gives the corrected version,
+  `load_backtest("original")` the first one.
 - `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv`.
 
 **Method in brief**
@@ -524,39 +527,52 @@ No other setting was changed, so the ranking is the one shown above.
 - **Clubs:** the 17 a year that stay in the league: 136 club-seasons of 24 clubs. 2025/26 is left out, because its window isn't in the data and
   the weights were set while looking at it.
 - **Outcome:** senior signings (21 or older, or worth 5 million euros or more) after that date and up to 10 October. Loans in count. Loan returns
-  and moves from the club's own youth side don't.
+  and moves from the club's own youth side don't. In the corrected version, loans made permanent and players who were at the club anyway don't either.
 - **Main metric:** precision@3, the share of the top 3 roles in which the club then signed someone.
 - **Main baseline:** popularity, the roles clubs signed most often in earlier summers.
 - **Verdict:** `better` only if the 95% interval of the difference is entirely above 0 (bootstrap by club).
-- **Rules first:** the design and its unit tests were committed (`844684e`) before the first comparison (`9199313`). The later commits changed no
-  rule, metric or seed, only descriptions, tests and a column type.
+- **Rules first:** the design and its unit tests were committed (`844684e`) before the first comparison (`9199313`). The later commits up to
+  `f06a7c3` changed no rule, metric or seed. The correction changed who counts as a signing and who is in the squad, after the result was known.
 
-**Results**
+**Results** (136 club-seasons, 408 top-3 roles)
 
-| Precision@3 | Value | Ranking minus this (points) | 95% interval | Reading |
+| Precision@3 | Original | Ranking minus this | Corrected | Ranking minus this |
 |---|---|---|---|---|
-| **Needs ranking** | **48.5%** | | | |
-| Popularity (main baseline) | 54.4% | -5.9 | -11.5 to 0.0 | not shown to be better |
-| Headcount (fewest players per place) | 46.3% | +2.2 | -2.7 to +7.3 | not shown to be better |
-| Random | 43.1% | +5.4 | +1.1 to +9.7 | better |
+| **Needs ranking** | 48.5% | | **45.1%** | |
+| Popularity (main baseline) | 54.4% | -5.9 (-11.5 to 0.0): not shown to be better | 54.2% | **-9.1 (-15.4 to -2.5): worse** |
+| Headcount (fewest players per place) | 46.3% | +2.2 (-2.7 to +7.3): not shown | 42.9% | +2.2 (-3.1 to +7.6): not shown |
+| Random | 43.1% | +5.4 (+1.1 to +9.7): better | 41.4% | +3.7 (-1.0 to +8.5): **not shown** |
 
-- **It is a close call between "not shown" and "worse".** With 20 other seeds the rule gives `worse` 8 times and `better` never. On the two secondary
-  metrics, recall@3 and AUC, the ranking is worse than popularity and better than random.
-- **No sensitivity check turns it around:** the difference is -0.5 to -7.1 points in all five.
-- **By summer** it runs from -19.6 (2023) to +9.8 (2025). 17 clubs a year are too few to read much into one summer.
-- **High-priority needs were followed by a signing in 76% of cases**, against 42% for the same roles at other clubs, but there are only 21 of them. Low-priority
-  needs (218 of the 408) say nothing: 43.1% against 43.5%. This is a description, not a test.
-- **Brentford, 2022 to 2025:** 5 of its 12 top-3 needs were followed by a signing; popularity got 6 of 12.
+**What was wrong.** Transfermarkt ends a loan on 30 June and dates the purchase 1 July or later. So a player on loan who was then bought (Cunha, Wolves 2023) was missing
+from the squad on the needs date, which made up a need, and his purchase then "filled" it. 43 of the 633 counted signings drop out and 4 genuine re-signings that had been read as
+loan returns come in. 47 players are put back into their squads, and the top 3 differs in 22 of the 136 club-seasons. Nothing else changed.
+
+**How far to trust the correction.** Its rules were written down before the corrected result was computed, but a reviewer had already tried a rough version
+(44.1% against 53.4%), so the direction was known. It isn't a test fixed in advance.
+
+In the corrected version:
+
+- **The verdict no longer depends on the seed:** `worse` with all 20 other seeds (original: 8 of 20).
+- **The ranking is no longer shown to beat a random choice** on precision@3 or recall@3, only on AUC.
+- **18 of 19 variations also say `worse`.** With left and right merged it is +1.5 (-4.3 to +7.3), not shown to be better, so part of the gap comes from asking for the right side.
+- **By summer** it runs from -19.6 (2022) to +13.7 (2025). 17 clubs a year are too few to read much into one summer.
+- **High-priority needs were followed by a signing in 64% of cases**, against 38% for the same roles at other clubs, but there are only 14 of them. Low-priority
+  needs (225 of the 408) say nothing: 41.3% against 41.7%. This is a description, not a test.
+- **Brentford, 2022 to 2025:** 4 of its 12 top-3 needs were followed by a signing (original: 5); popularity got 6 of 12.
 - **Likely reason, not tested:** a team starts about two centre-backs and two central midfielders, so clubs buy more of them whatever their needs.
   The score measures how weak a role is, not how many players it takes.
 
 **Checks**
 
-- **Separate recomputation:** a script without the backtest module classified every arrival from the raw CSVs again. It gives 222 hits for popularity, as here, and 201
+- **Corrected version, recomputed twice without the backtest module:** by the agent that built it and by the session that merged it. Both give 184 hits for the ranking, 221 for
+  popularity, 175 for headcount and 169 expected for random. The second check also rebuilt the needs of all eight summers from its own list of loans.
+- **The original is kept:** its saved tables equal those published on 2026-12-30.
+- **Original version, separate recomputation:** a script without the backtest module classified every arrival from the raw CSVs again. It gives 222 hits for popularity, as here, and 201
   instead of 198 for the ranking. It differs in 32 of 1,146 rows, all explained: 28 are moves to or from a youth side, which it doesn't recognise, and in 4 it started the season on
   1 August instead of 1 July. With the project's rule for those, it gives 198 and 222 of 408. The past needs themselves were taken from the saved table.
 - **Leakage:** needs rebuilt from data cut at the date are the same, and invented later rows change nothing.
-- **Deliberate errors:** 6 of 6 tried in the review were caught (among them needs dated 60 days later, and popularity seeing the current summer).
+- **Deliberate errors:** 6 of 6 tried in the review were caught (among them needs dated 60 days later, and popularity seeing the current summer). 4 of 4 tried on the
+  correction were caught too (today's profiles leaking in, youth sides ignored, no loan rule, loan players not put back).
 
 **Acceptance criteria** (in `docs/backlog.md`)
 
@@ -575,10 +591,13 @@ No other setting was changed, so the ranking is the one shown above.
 **Known limitations**
 
 - **Clubs don't always buy what they need**, so a signing shows what a club did, not what was right.
-- **The sample is small.** It could find a true difference of about 8 points; a smaller one would probably be missed.
+- **The sample is small.** It could find a true difference of about 9 points; a smaller one would probably be missed.
 - **Past needs are poorer than today's:** no contract dates, no goalkeeper stats before 2024/25, and many squad players without a role.
 - **Hindsight in the design can't be removed.** The people who chose the thresholds of Stories 4.2 to 4.4 had seen these seasons' data.
-- **Matching isn't perfect.** Some free returns are read as loan returns (Gündoğan 2024), and a few senior players who joined a youth side count.
+- **The data has no loan flag.** Loans are inferred from the pattern of moves, and a loan with a fee isn't recognised. Gündoğan and Begović (both 2024) look the same as loan
+  returns; they are listed by hand, with public evidence. A few senior players who joined a youth side count.
+- **Keeping a loan player in the squad uses later knowledge:** that he stayed. It can only spare the ranking a false need, and it still does worse. A strict variant (only deals
+  within 7 days) gives the same verdict.
 
 ## Story 4.6: thin shortlist
 
@@ -588,13 +607,15 @@ No other setting was changed, so the ranking is the one shown above.
 
 - `notebooks/shortlist.ipynb` (module). `shortlist("Brentford", need_rank=1, max_value_eur=40_000_000)` returns the need, the filters used, the count
   after each filter, the players and a note.
-- `notebooks/17_shortlist.ipynb` (run) and `test_17_shortlist.ipynb` (95 tests).
+- `notebooks/17_shortlist.ipynb` (run) and `test_17_shortlist.ipynb` (142 tests; 95 before the review fixes).
 - `data/clean/679/squad_shortlists.parquet` and `squad_shortlist_funnels.parquet` (gitignored), read with `load_shortlists()`.
 - `docs/shortlist_report.md`, `shortlist_dictionary.csv`.
 
 **Method in brief**
 
 - **Need:** role, age band and minimum minutes come from Story 4.4. The caller can change them.
+- **Role of a player:** Story 4.2's primary role, from the season's starts in club games. Left and Right Midfield count as full-back in a game with three or
+  more centre-backs (corrected after the review, see below).
 - **Filters, in this order:** big-5 player with FBref stats, role and side, age, league minutes, not in the club's squad or under review, market value.
 - **Score (0 to 100):** the weighted mean of the player's percentiles on the role's stats, with the approved Story 4.3 weights. The comparison group is the big-5 players
   of the role with 900 or more minutes.
@@ -603,30 +624,31 @@ No other setting was changed, so the ranking is the one shown above.
 
 **Example: Brentford, need 1 (left-back, 22 to 28 years, 1,500 or more minutes), no budget**
 
-2,680 players → 141 left-backs → 76 in the age band → 41 with the minutes → 40 not already at Brentford → 39 scored.
+2,680 players → 204 left-backs → 118 in the age band → 64 with the minutes → 63 not already at Brentford → 62 scored.
 
 | # | Player | Club | Age | Market value | Score |
 |---|---|---|---|---|---|
-| 1 | David Raum | RB Leipzig | 28 | €25m | 87.6 |
-| 2 | Romain Perraud | Lille | 28 | €7m | 87.3 |
-| 3 | Pep Chavarría | Rayo Vallecano | 28 | €10m | 85.0 |
-| 4 | Alejandro Balde | Barcelona | 22 | €50m | 78.9 |
-| 5 | Quentin Merlin | Rennes | 24 | €15m | 78.1 |
-| 6 | Juan Miranda | Bologna | 26 | €15m | 75.9 |
-| 7 | Caio Henrique | Monaco | 28 | €12m | 74.0 |
-| 8 | Álvaro Carreras | Real Madrid | 23 | €50m | 71.9 |
-| 9 | Abner | Lyon | 26 | €10m | 70.3 |
-| 10 | Matteo Ruggeri | Atlético Madrid | 23 | €28m | 70.2 |
+| 1 | David Raum | RB Leipzig | 28 | €25m | 85.4 |
+| 2 | Romain Perraud | Lille | 28 | €7m | 84.3 |
+| 3 | Pep Chavarría | Rayo Vallecano | 28 | €10m | 82.7 |
+| 4 | Miro Muheim | Hamburger SV | 28 | €5m | 80.5 |
+| 5 | Andrea Cambiaso | Juventus | 26 | €20m | 77.4 |
+| 6 | Federico Dimarco | Inter | 28 | €50m | 77.3 |
+| 7 | Alejandro Balde | Barcelona | 22 | €50m | 76.1 |
+| 8 | Quentin Merlin | Rennes | 24 | €15m | 75.3 |
+| 9 | Wesley | Roma | 22 | €40m | 75.1 |
+| 10 | Jens Castrop | Mönchengladbach | 22 | €10m | 73.5 |
 
-With a limit of €40m, Balde and Carreras drop out, and Adrien Truffert (69.6) and Neco Williams (68.9) come in.
+With a limit of €40m, Dimarco and Balde drop out, and Juan Miranda (73.1) and Lorenzo Bernasconi (72.9) come in.
 
-**All 20 clubs:** 71 needs, each with 10 players (710 places, 124 different players). The smallest pool has 37 candidates (Fulham right-back).
+**All 20 clubs:** 71 needs, each with 10 players (710 places, 127 different players). The smallest pool has 34 candidates (Everton right wing).
 
 **Checks**
 
-- **Separate recomputation:** a script without the shortlist module took ages, minutes and values from the raw CSVs. It gives the same players, order and scores
-  for Brentford's three needs and the €40m list.
-- **Deliberate errors:** 4 of 4 tried in the review were caught (weights ignored, missing stats as 0, own squad not removed, another comparison group).
+- **Separate recomputation:** a script without the project's modules took roles, ages, minutes and values from the raw CSVs. It gives the same players, order and
+  scores for all 65 outfield needs. The 6 goalkeeper needs were not in it.
+- **Same role everywhere:** all 448 Premier League squad players with a role based on starts have the same role here as in Story 4.2. Before the fix 24 didn't.
+- **Deliberate errors:** 8 of 8 put back after the review were caught, among them the old role mapping (24 tests fail).
 
 **Acceptance criteria** (in `docs/backlog.md`)
 
@@ -650,21 +672,49 @@ With a limit of €40m, Balde and Carreras drop out, and Adrien Truffert (69.6) 
 - **Market value is not a fee**, and there are no wages (L6), tactical fit (L4), projection (L5) or injury data.
 - **Lists are hardly club-specific.** Two clubs that need the same role and age band get nearly the same names.
 - **Defending is not in the score.** Goalkeepers are ranked on one team number, 20% of their approved weight, so their lists mean little.
-- **A missing stat can lift a player** (João Mário, right-back: 67% coverage, flagged). Passing, carrying and aerial stats cover only the first half of 2025/26.
-- **One role per player.** Valverde started equally often at right-back, in central midfield and on the right of midfield, and is listed as a right-back.
+- **A missing stat can lift a player** (João Mário, right-back: 67% coverage, flagged). Expected assists are missing for 41% of the regular players with two or more
+  clubs in the season, against 1% with one club. 50 of the 710 places go to a player with a missing stat. Passing, carrying and aerial stats cover only the first half of 2025/26.
+- **One role per player.** Valverde started 18 games on the right wing, 17 at right-back and 15 in central midfield, and is listed as a right winger. Wing-backs and
+  the full-backs of a back four share one comparison group.
 
 ## Stories 4.5 and 4.6 together
 
 - They were built at the same time by two subagents (AI, not people) in separate worktrees, then reviewed and merged: 4.5 first, then 4.6. Both only added files, so there
   were no merge conflicts.
 - **One clash was found after the merge and fixed:** both modules had a function called `latest_values`, so loading the shortlist after the backtest broke the
-  backtest's signings. The backtest's one is now `values_at_signing`, and `test_the_two_new_modules_share_no_names` in `test_17` guards against it. No result changed.
+  backtest's signings. The backtest's one is now `values_at_signing`, and `test_no_two_modules_share_a_name` in `test_17` guards against it, since the review for all 16 modules. No result changed.
 - **The backtest tests which needs come first, not the shortlist.** No test shows yet that the listed players are good signings.
-- **Full test suite after the merge:** 810 tests in 16 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 110, 67 and 95 for Stories 4.1 to 4.6).
+- **Full test suite after the merge (before the review fixes):** 810 tests in 16 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 110, 67 and 95 for Stories 4.1 to 4.6).
+
+### Review fixes (2026-12-31)
+
+An independent review of both stories asked for changes. They are on the branch `sprint-4-review-fixes`, not merged.
+
+| Finding | Fix |
+|---|---|
+| **4.6:** wing-backs were read as wingers, against Story 4.2 | One shared function, `player_season_role`, for Stories 4.4 and 4.6. All 21 full-back lists changed, 33 of the 71 lists in all; 11 have a new first name |
+| **4.5:** loans made permanent counted as new signings and as gaps in the squad | The corrected version above, next to the original |
+| **4.5:** some genuine re-signings were read as loan returns | 4 now count (Batshuayi, Tuanzebe, Gündoğan, Begović) |
+| **4.6:** 12 players were a year too old; an unclear request or budget passed silently | Ages in completed years; an error when rank and role disagree; a note on a limit under €1,000 |
+| **All:** nothing checked the stories against each other | `test_18_cross_story` (13 tests): the same role, age, value and latest move in Stories 4.1 to 4.6, both modules in one session in either order, and the Story 4.4 ranking unchanged. Three deliberate errors were caught |
+| **All:** the name check covered two modules | It now covers all 16. It led to two renames in Sprint 3 modules and one duplicate function removed |
+
+**Unchanged:** the raw data, the tables of Stories 4.1 to 4.4, the needs ranking and its weights.
+
+**Full test suite:** 948 tests in 17 notebooks pass (277 from Sprints 1 to 3, then 69, 109, 83, 122, 133 and 142 for Stories 4.1 to 4.6, and 13 across stories).
+Added up, all 33 notebooks take about 39 minutes on the development machine (measured with several running at once), against a limit of 60 in CI. GitHub's machines may be
+slower, and the branch has not been pushed, so this is not confirmed there. Run the notebooks one after the other: the backtest stops if another one rewrites a table meanwhile.
+
+**Not fixed:**
+
+- A missing stat can still lift a player's score. It is disclosed; changing the score is the product owner's decision.
+- 11 of the squad players with too few starts for a role have another role in the shortlist than in Story 4.2, which falls back on the profile.
+- `assign_roles` (Story 4.2) fails when no player has 5 starts, very early in a season. Stories 4.4 and 4.6 guard against it.
+- The ages in the tables of Sprint 2 and Stories 4.1 and 4.2 are rounded to 2 decimals, so a player a day or two before a birthday can look a year older.
 
 **Open for the product owner**
 
-- Review both stories. Is the ranking good enough to go on with, given the backtest?
+- Review both stories. Is the ranking good enough to go on with, now that the corrected backtest says it does worse than a simple baseline?
 - **Possible new story, not added to the backlog:** let the needs score take the number of starting places into account. It would need other data for a clean test,
   because these eight summers have now been looked at.
 
@@ -672,7 +722,7 @@ With a limit of €40m, Balde and Carreras drop out, and Adrien Truffert (69.6) 
 
 - *Went well:* fixing the verdict rule before the first comparison left no room to explain the result away. Data copies per worktree kept the
   two stories apart.
-- *To improve:* tests per story can't see a name clash between two modules, so a joint check belongs in every parallel build. Also, the main result is close to the line between two verdicts. The size of difference the sample can detect should be worked out while the test is
+- *To improve:* tests per story can't see a name clash between two modules, so a joint check belongs in every parallel build. Also, the original result was close to the line between two verdicts. The size of difference the sample can detect should be worked out while the test is
   designed, not after.
 
 **How to run** (from the repo root, after `15`)
@@ -682,4 +732,5 @@ With a limit of €40m, Balde and Carreras drop out, and Adrien Truffert (69.6) 
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/17_shortlist.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_16_squad_backtest.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_17_shortlist.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/test_18_cross_story.ipynb
 ```
