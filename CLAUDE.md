@@ -252,3 +252,36 @@ A story is done only when:
 **Out of scope:** Full tactical fit (L4), performance projection (L5), budget and affordability (L6), natural-language requests (L1) and the Streamlit app (L8).
 
 **Status:** Done (2026-12-31), marked done by the product owner. 6 of 6 stories finished, 671 new tests pass (948 in total): Story 4.1 (squad snapshot, 69 tests), Story 4.2 (depth, dependency and succession, 109), Story 4.3 (quality against peers, 83), Story 4.4 (ranked needs, 122; weights confirmed by the product owner on 2026-12-30), Story 4.5 (backtest, 133), Story 4.6 (thin shortlist, 142), and 13 tests across stories. Stories 4.5 and 4.6 were corrected on 2026-12-31 after an independent review. Corrected backtest verdict: the needs ranking does **worse** than the popularity baseline (original: not shown to be better). See `docs/sprints/sprint-4.md`.
+
+### Sprint 5 — Next-season performance projection
+
+**Sprint goal:** For any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, shows how large its errors were on past seasons, and explains each projection.
+
+**Why:** Performance projection is the third of the four core dimensions. The Story 4.6 shortlist ranks players on last season only, but a club buys next season's output.
+
+**Scope:** Big-5 league players with 450 or more league minutes. Features from 2017/18 to 2025/26, projections for 2026/27. Goalkeepers get a minutes projection only. Players in other leagues get no projection, and the report says how many there are.
+
+**User stories:**
+
+- **5.1 Projection dataset (Must):** As an analyst, I want one row per player per season with only what was known at the end of that season, next to the player's results the season after, so that models learn from the past without seeing the future.
+- **5.2 Baselines (Must):** As an analyst, I want simple projections (last season, position average, weighted average of two seasons), so that a model has to prove it is worth using.
+- **5.3 XGBoost models (Must):** As a sporting director, I want next season's minutes, goals, assists, xG and xA projected by trained models, so that I buy future output and not past luck.
+- **5.4 Evaluation (Must):** As an analyst, I want MAE and RMSE on seasons the models never saw, compared with the baselines, so that I know how far to trust a projection.
+- **5.5 Explanations (Must):** As a sporting director, I want the main factors behind each projection (SHAP), so that I can question it.
+- **5.6 Prediction pipeline (Must):** As a recruitment analyst, I want a player's projection by name, or the reason there is none, so that I can use it when judging a target.
+- **5.7 Projections beside the shortlist (Should):** As a recruitment analyst, I want the projections shown next to each shortlisted player, so that I can compare last season with what is expected. The shortlist's scores and order don't change.
+
+**Deliverables:** Projection dataset, trained models, prediction pipeline, 2026/27 projections, evaluation report (`docs/projection_report.md`) with SHAP plots, documentation for every new column, tests for each step, and `docs/sprints/sprint-5.md`.
+
+**Acceptance criteria:**
+
+- Train, validation and test seasons are in chronological order, and no feature uses data from after its season.
+- Every metric has MAE and RMSE for XGBoost and the baselines, reported whatever the result.
+- The method for each metric (XGBoost or baseline) is chosen on the validation season, before the test seasons are used, and every projection says which method made it.
+- Every projection can be explained by its main factors.
+- Every player in scope has a projection or a stated reason. Missing data is flagged, never filled with a guess.
+- A Brentford demo is shown.
+- The tests pass.
+- No projection or statistic comes from an LLM.
+
+**Status:** Planned.
