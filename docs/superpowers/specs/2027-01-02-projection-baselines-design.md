@@ -1,6 +1,6 @@
 # Design: projection baselines (Sprint 5, Story 5.2)
 
-Status: waiting for the product owner's approval. Data: the Story 5.1 table (Transfermarkt version 679, Sprint 3 FBref tables).
+Status: approved by the product owner on 2027-01-02. Data: the Story 5.1 table (Transfermarkt version 679, Sprint 3 FBref tables).
 Figures marked "train" were measured on the train seasons only while this was prepared. The build recomputes them.
 
 ## Intent
