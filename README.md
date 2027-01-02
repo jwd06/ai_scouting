@@ -57,20 +57,21 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `squad_backtest.ipynb` | 4.5 | the needs ranking of past seasons against the signings that followed and three baselines: matching rules, precision@3, recall@3, AUC, bootstrap by club, an original and a corrected version, `run_versions`, `robustness`, `load_backtest` |
 | `shortlist.ipynb` | 4.6 | one need to a ranked top 10: structured filters, a count per step, a score from the approved role weights, flags, `shortlist`, `load_shortlists` |
 | `projection_data.ipynb` | 5.1 | one row per big-5 player-season: what was known at the end of the season and what happened the season after, cut-offs, splits, xG on one scale, `build_projection_data`, `load_projection_data`, `model_input_columns` |
+| `projection_baselines.ipynb` | 5.2 | four simple rules that project next season, with averages learned from the train seasons only, their errors on the validation season, the Brentford demo, `baseline_projections`, `baseline_errors`, `load_projection_baselines` |
 
-Each one has a run notebook (`01_` … `17_`, and `19_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`, and `test_19_`) that runs pytest with ipytest. `test_18_cross_story` checks Stories 4.2 to 4.6 together.
+Each one has a run notebook (`01_` … `17_`, `19_` and `20_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`, `test_19_` and `test_20_`) that runs pytest with ipytest. `test_18_cross_story` checks Stories 4.2 to 4.6 together.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
           08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot 13_squad_depth \
-          14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist 19_projection_data \
+          14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist 19_projection_data 20_projection_baselines \
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
           test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
           test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story \
-          test_19_projection_data; do
+          test_19_projection_data test_20_projection_baselines; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -214,6 +215,27 @@ The splits are in time order, by the season of the features:
 
 Take the inputs of a model from `model_input_columns()`, never the whole table: it leaves out the keys, the labels (names and the club), the `result` columns (the answers) and the `scale` columns (the providers' own xG and xA values, the factors, the estimated share and the minutes with an xA). An empty result means unknown, never 0. Read `docs/projection_dataset_report.md` before using it.
 
+## Projection baselines
+
+```python
+%run ./projection_baselines.ipynb           # from notebooks/
+projections = load_projection_baselines()   # one row per player, season, stat and rule
+baseline_errors(projections, load_projection_data())   # how far each rule misses, validation season only
+```
+
+Simple rules that project a player's next season. The models of Story 5.3 have to beat them to be worth using. They are built by `notebooks/20_projection_baselines.ipynb` into `data/clean/679/projection_baselines.parquet` (gitignored).
+
+| Rule (`baseline`) | Minutes, goals, assists, xG and xA | Chance of staying in the big 5 |
+|---|---|---|
+| `last_season` | the same total as this season | 100% for everyone |
+| `position_average` | what players in that position averaged the season after | the share of that position who stayed |
+| `two_seasons` | 70% of this season plus 30% of the season before | 100% if they played in the big 5 in both seasons, otherwise 70% |
+| `league_place` | not used | the share who stayed from clubs that finished in the same place, counted from the bottom |
+
+The averages come from the `train` seasons only. Goalkeepers get minutes and the chance of staying only. An empty projection always has a `reason`, and is never 0.
+
+**The test seasons are locked.** The error functions measure the `validation` season and refuse `test`, unless they are called with `open_test=True`. Leave that to Story 5.4. Read `docs/projection_baselines_report.md` before using the projections.
+
 ## Documentation
 
 | File | What it holds |
@@ -239,6 +261,7 @@ Take the inputs of a model from `model_input_columns()`, never the whole table: 
 | `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv` | the backtest's answer, the original and the corrected result, all comparisons, robustness, sensitivity, matching rules, leakage checks, limitations, the meaning of every column, one row per club, season and version (Story 4.5) |
 | `docs/shortlist_report.md`, `shortlist_dictionary.csv` | how the shortlist works, the Brentford demo, results for the 20 clubs, limitations, the meaning of every column (Story 4.6) |
 | `docs/projection_dataset_report.md`, `projection_dataset_dictionary.csv` | who is in the projection dataset and who is left out, what happened next, the 2025/26 scale factors, missing data, the Brentford demo, limitations, the meaning of every column (Story 5.1) |
+| `docs/projection_baselines_report.md`, `projection_baselines_dictionary.csv` | the four rules, how far each one misses on the validation season, the averages behind them, who has no projection and why, the Brentford demo, limitations, the meaning of every column (Story 5.2) |
 | `docs/squad_review_proposals.csv` | proposed status, evidence and source links for the 62 Story 4.1 `review` players; not applied until `approved_decision` is filled in by the product owner |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |

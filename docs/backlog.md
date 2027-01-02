@@ -352,7 +352,7 @@ A first version of L2, with structured filters. No natural language (L1), tactic
 
 ## Sprint 5 — Next-season performance projection (In sprint)
 
-Until each of Stories 5.2 to 5.7 is refined, the sprint-level acceptance criteria in `CLAUDE.md` apply to it.
+Until each of Stories 5.3 to 5.7 is refined, the sprint-level acceptance criteria in `CLAUDE.md` apply to it.
 
 **Goal:** for any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, and the chance that
 he is still in a big-5 league. It shows how large its errors were on past seasons and explains each projection.
@@ -386,10 +386,29 @@ after, so that models learn from the past without seeing the future.
   `docs/superpowers/specs/2027-01-01-projection-dataset-design.md`. Docs: `docs/projection_dataset_report.md`,
   `projection_dataset_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_19` (73).
 
-### 5.2 Baselines — Must — Ready
+### 5.2 Baselines — Must — Built, waiting for review
 
 As an analyst, I want simple projections (last season, position average, weighted average of two seasons), so that a model has to prove it is worth
 using.
+
+**Decided by the product owner (2027-01-02):**
+
+- **One extra baseline for staying:** the share who stayed by the club's league place. The three in the story barely test a model there.
+- **The two-season average is a fixed 70/30** for every metric: 70% this season, 30% the season before.
+
+**Acceptance criteria:**
+
+- **AC1.** Every row of the 5.1 table has, for each metric and baseline, a projection or a stated reason. The counts add up.
+- **AC2.** Each projection equals its rule, recomputed by a separate check.
+- **AC3.** Averages come from the `train` seasons only: changing any validation, test or project result changes no projection.
+- **AC4.** Goalkeepers have minutes and staying only. A missing value is never 0.
+- **AC5.** MAE and RMSE are reported for every metric and baseline on the validation season, on the same players, whatever the result. No
+  test-season error is computed.
+- **AC6.** Brentford is shown: 2022/23 with its 2023/24 results, and 2025/26 projected to 2026/27. One player is checked by hand.
+- **AC7.** Every column is documented, tables of earlier stories are unchanged (hashes compared), and all tests pass, old ones included.
+- **Status: Built (2027-01-02), waiting for the product owner's review.** Design (approved 2027-01-02):
+  `docs/superpowers/specs/2027-01-02-projection-baselines-design.md`. Docs: `docs/projection_baselines_report.md`,
+  `projection_baselines_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_20` (58).
 
 ### 5.3 XGBoost models — Must — Ready
 

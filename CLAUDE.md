@@ -284,4 +284,4 @@ A story is done only when:
 - The tests pass.
 - No projection or statistic comes from an LLM.
 
-**Status:** In progress. Story 5.1 done (2027-01-01), approved by the product owner: 73 new tests pass (1,021 in total). Stories 5.2 to 5.7 not started. See `docs/sprints/sprint-5.md`.
+**Status:** In progress. Story 5.1 done (2027-01-01), approved by the product owner: 73 new tests pass (1,021 in total). Story 5.2 built (2027-01-02), waiting for the product owner's review: 58 new tests pass (1,084 in total, with 5 added to older notebooks on 2027-01-01, see `docs/sprints/sprint-3.md`). Stories 5.3 to 5.7 not started. See `docs/sprints/sprint-5.md`.
