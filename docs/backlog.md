@@ -386,7 +386,7 @@ after, so that models learn from the past without seeing the future.
   `docs/superpowers/specs/2027-01-01-projection-dataset-design.md`. Docs: `docs/projection_dataset_report.md`,
   `projection_dataset_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_19` (73).
 
-### 5.2 Baselines — Must — Built, waiting for review
+### 5.2 Baselines — Must — Done
 
 As an analyst, I want simple projections (last season, position average, weighted average of two seasons), so that a model has to prove it is worth
 using.
@@ -406,7 +406,8 @@ using.
   test-season error is computed.
 - **AC6.** Brentford is shown: 2022/23 with its 2023/24 results, and 2025/26 projected to 2026/27. One player is checked by hand.
 - **AC7.** Every column is documented, tables of earlier stories are unchanged (hashes compared), and all tests pass, old ones included.
-- **Status: Built (2027-01-02), waiting for the product owner's review.** Design (approved 2027-01-02):
+- **Known limitation, accepted by the product owner (2027-01-02):** simple baselines can underestimate breakout performances and overlook league-specific differences.
+- **Status: Done (2027-01-02), approved by the product owner.** Design (approved 2027-01-02):
   `docs/superpowers/specs/2027-01-02-projection-baselines-design.md`. Docs: `docs/projection_baselines_report.md`,
   `projection_baselines_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_20` (64).
 

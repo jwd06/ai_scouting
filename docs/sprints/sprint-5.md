@@ -1,7 +1,7 @@
 # Sprint 5 — Next-season performance projection
 
-**Status:** In progress. Story 5.1 is done, approved by the product owner on 2027-01-01. Story 5.2 is built and waiting for the
-product owner's review. Stories 5.3 to 5.7 have not started.
+**Status:** In progress. Story 5.1 is done, approved by the product owner on 2027-01-01. Story 5.2 is done, approved by the
+product owner on 2027-01-02. Stories 5.3 to 5.7 have not started.
 
 **Sprint goal:** for any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, and the chance
 that he is still in a big-5 league. It shows how large its errors were on past seasons and explains each projection.
@@ -9,7 +9,7 @@ that he is still in a big-5 league. It shows how large its errors were on past s
 | # | Story | Priority | Status |
 |---|---|---|---|
 | 5.1 | Projection dataset | Must | Done (2027-01-01) |
-| 5.2 | Baselines | Must | Built (2027-01-02), waiting for review |
+| 5.2 | Baselines | Must | Done (2027-01-02) |
 | 5.3 | XGBoost models | Must | Not started |
 | 5.4 | Evaluation | Must | Not started |
 | 5.5 | Explanations | Must | Not started |
@@ -143,7 +143,7 @@ that he is still in a big-5 league. It shows how large its errors were on past s
 
 ## Story 5.2: baselines
 
-**Status:** built, waiting for the product owner's review.
+**Status:** done, approved by the product owner on 2027-01-02 with a known limitation: simple baselines can underestimate breakout performances and overlook league-specific differences.
 
 **Data:** the Story 5.1 table (Transfermarkt version 679 and the FBref-derived tables of Sprint 3). The last season is 2025/26. Transfers after the
 season are not used.
@@ -254,11 +254,14 @@ Two errors were tried on made-up data only, so that no error on a test season co
 - 5 were added to older notebooks on 2027-01-01, when player values from the second source were limited to Brentford (`docs/sprints/sprint-3.md`).
 - 64 are new in this story (`test_20`).
 
-The last full run was on 2027-01-02, with 58 of the 64: 1,084 passed. The other 6 came with the fixes after the final review. Then only `test_20` and
-`test_17` were run again, and both passed: no other test uses this module. One line of `test_17` changed, from 17 modules to 18, because there is a new module.
+The last full run was on 2027-01-02, after the fixes of the final review: 1,090 passed, 0 failed. Later that day one sentence of the Story 5.1 report was
+corrected, with a check in `test_19`. Then `test_17`, `test_19` and `test_20` were run again, and all passed.
+One line of `test_17` changed, from 17 modules to 18, because there is a new module.
 
 **Known limitations**
 
+- **Accepted by the product owner (2027-01-02):** simple baselines can underestimate breakout performances and overlook league-specific differences.
+  The points on few minutes the season before and on `league_place` below are examples.
 - **One validation season.** Small gaps between rules may not repeat.
 - **Age, injuries and transfers are ignored.** That is the point of a baseline.
 - **The length of a season is ignored.** Ligue 1 went from 38 to 34 games in 2023/24, which affects 406 of the 2,006 validation players.
@@ -289,8 +292,8 @@ The last full run was on 2027-01-02, with 58 of the 64: 1,084 passed. The other 
 - *To improve:* the final review found that `league_place` mixes leagues with different relegation rules. The design had missed it.
 - *Note:* the Story 5.1 table is not in git and was missing on this checkout. Running `19_projection_data` built it again, and it matched the
   Story 5.1 report.
-- **Open point for the product owner:** `docs/projection_dataset_report.md` (Story 5.1, approved) says "later transfers are not in the data". That is
-  not right, for the same reason. The report was not changed. Should it be corrected?
+- *Corrected at the review:* `docs/projection_dataset_report.md` (Story 5.1) said "later transfers are not in the data", which was not right for the same
+  reason. At the product owner's request it now says that transfers after the season are not used. No number changed.
 - **Questions for Story 5.3:**
   - How much better than `two_seasons` must a model be? If it wins by no more than the pull towards the average does, it may have learned only that.
   - Which measure decides, MAE or RMSE? For assists and for staying they pick different rules. This should be settled before any model is compared.
