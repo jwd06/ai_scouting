@@ -350,6 +350,71 @@ A first version of L2, with structured filters. No natural language (L1), tactic
 
 ---
 
+## Sprint 5 — Next-season performance projection (In sprint)
+
+Until each of Stories 5.2 to 5.7 is refined, the sprint-level acceptance criteria in `CLAUDE.md` apply to it.
+
+**Goal:** for any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, and the chance that
+he is still in a big-5 league. It shows how large its errors were on past seasons and explains each projection.
+
+**Scope:** big-5 players with 450 or more league minutes. Features from 2017/18 to 2025/26, projections for 2026/27. The output is projected *if he
+plays in the big 5*. Goalkeepers get minutes and the chance of staying only. Players in other leagues get no projection, and are counted.
+
+**Decided by the product owner (2027-01-01):**
+
+- **Players who leave the big 5 (option C):** project both the output if he plays in the big 5 and the chance that he is still there. This adds a
+  sixth projection to the sprint.
+- **A separate table** for the projection dataset, reusing the Sprint 2 and 3 functions. Nothing from Sprints 1 to 4 changes.
+
+### 5.1 Projection dataset — Must — Done
+
+As an analyst, I want one row per player per season with only what was known at the end of that season, next to the player's results the season
+after, so that models learn from the past without seeing the future.
+
+- **AC1.** One row per player and season. Rows in scope plus rows left out add up to every player-season with big-5 league minutes in either source.
+- **AC2. No look-ahead:** features rebuilt from data cut at the cut-off date are identical, for at least a past summer, the late 2020 one and 2024.
+  Invented later rows change nothing.
+- **AC3.** Each result equals the next season's totals recomputed from the cleaned tables by a separate check.
+- **AC4.** Players who left have empty results, never 0. Bench players have 0. 2025/26 rows have no result at all.
+- **AC5.** Splits are in chronological order and every row has one.
+- **AC6.** Missing data is flagged and counted per column and season.
+- **AC7.** 2025/26 xG and xA are on Opta's scale, and the report shows the factors with their intervals.
+- **AC8.** The report gives the share of players who stayed by season, age group, position and place in the table.
+- **AC9.** Brentford 2024/25 is shown with its 2025/26 results and checked by hand.
+- **AC10.** Every column is documented. Tables of Sprints 1 to 4 are unchanged (hashes compared). All tests pass, old ones included.
+- **Status: Done (2027-01-01), approved by the product owner.** Design:
+  `docs/superpowers/specs/2027-01-01-projection-dataset-design.md`. Docs: `docs/projection_dataset_report.md`,
+  `projection_dataset_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_19` (73).
+
+### 5.2 Baselines — Must — Ready
+
+As an analyst, I want simple projections (last season, position average, weighted average of two seasons), so that a model has to prove it is worth
+using.
+
+### 5.3 XGBoost models — Must — Ready
+
+As a sporting director, I want next season's minutes, goals, assists, xG and xA, and the chance of still being in a big-5 league, projected by
+trained models, so that I buy future output and not past luck.
+
+### 5.4 Evaluation — Must — Ready
+
+As an analyst, I want MAE and RMSE on seasons the models never saw, compared with the baselines, so that I know how far to trust a projection.
+
+### 5.5 Explanations — Must — Ready
+
+As a sporting director, I want the main factors behind each projection (SHAP), so that I can question it.
+
+### 5.6 Prediction pipeline — Must — Ready
+
+As a recruitment analyst, I want a player's projection by name, or the reason there is none, so that I can use it when judging a target.
+
+### 5.7 Projections beside the shortlist — Should — Ready
+
+As a recruitment analyst, I want the projections shown next to each shortlisted player, so that I can compare last season with what is expected.
+The shortlist's scores and order don't change.
+
+---
+
 ## Ready (accepted, not yet in a sprint)
 
 | # | Story | Priority | Why |
@@ -369,6 +434,7 @@ A first version of L2, with structured filters. No natural language (L1), tactic
 | P7 | As an analyst, I want two Story 4.1 details fixed: the "Demo: Brentford" cell of `12_squad_snapshot.ipynb` shows Manchester United, and "Leeds" on 2025-07-06 gives "unknown club" instead of "not in the Premier League in 2024/25". | Could | Found in Story 4.2's investigation. Neither changes a squad. |
 | P8 | As an analyst, I want goalkeeper stats (saves, post-shot xG) before 2024/25 from another source, so that goalkeepers can be compared over several seasons. | Could | Found in Story 4.3: the approved tables have them only from 2024/25, and one season of saves is mostly noise (about 6 to 9% signal). Without this the 4.5 backtest has no goalkeeper quality before 2024/25. `akshankrithick` (Kaggle) seems to cover 2017/18 to 2023/24; it is not an approved source, so it needs the product owner's decision. |
 | P2 | As a sporting director, I want per-90 rates adjusted for league strength, so that 15 goals in the Eredivisie aren't valued like 15 in the Premier League. | Could | Percentiles within the league (`*_pct_league`) are the only adjustment now. |
+| P9 | As an analyst, I want the 2018/19 appearances that carry the opponent's club corrected from the lineups, so that a player's club, share of minutes and on-pitch goal difference are right. | Could | Found in Story 5.1: 109 big-5 appearances of 2018/19 have the opponent as the player's club. This affects 7 rows of the projection dataset (`n_clubs`, `minutes_share`, `onpitch_gd_p90`). The lineups have the right club. |
 
 ### Later stories, from the project brief (to be refined and prioritised)
 

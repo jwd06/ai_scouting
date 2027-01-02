@@ -103,11 +103,12 @@ jobs:
           out="$RUNNER_TEMP/executed"
           for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
                     08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot 13_squad_depth \
-                    14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist \
+                    14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist 19_projection_data \
                     test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
                     test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
                     test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
-                    test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story; do
+                    test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story \
+                    test_19_projection_data; do
             echo "::group::$nb"
             start=$(date +%s)
             jupyter nbconvert --to notebook --execute --allow-errors "notebooks/$nb.ipynb" --output-dir "$out"

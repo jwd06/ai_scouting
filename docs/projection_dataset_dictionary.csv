@@ -1,0 +1,85 @@
+column,group,meaning,unit,dtype,missing_pct
+player_id,key,Transfermarkt ID of the player.,ID,Int64,0.0
+season,key,"Season of the features, by its start year (2024 is 2024/25).",year,int64,0.0
+as_of_date,key,"Cut-off of the season: 30 June, or the last big-5 league game if later. No feature uses later data.",date,datetime64[us],0.0
+split,key,"train, validation, test or project, by season.",text,str,0.0
+player_name,label,Name of the player (a label).,text,str,0.0
+position_group,player,"Goalkeeper, Defender, Midfield or Attack, from that season's lineups; empty without a lineup.",text,str,0.0
+lineup_position,player,"Position he lined up in most often that season, in all club games.",text,str,0.0
+is_goalkeeper,player,True if the position group is Goalkeeper.,flag,bool,0.0
+age,player,Age on the cut-off date.,years,float64,0.02
+minutes,season,Big-5 league minutes this season (Transfermarkt).,minutes,int64,0.0
+apps,season,Big-5 league appearances this season.,games,int64,0.0
+starts,season,Big-5 league starts this season.,games,int64,0.0
+start_rate,season,Starts divided by the appearances that have a lineup.,share 0-1,float64,0.0
+minutes_share,season,His minutes at his club divided by the club's league games times 90.,share 0-1,float64,0.0
+league_games,season,Most games any club played this season in his big-5 league (competition_id).,games,float64,0.0
+fb_minutes,season,Big-5 league minutes in the FBref tables; empty without an accepted match.,minutes,float64,0.18
+xa_minutes,scale,The FBref minutes that have an xA value. 0 in 2025/26 if Understat has none for the player.,minutes,float64,0.18
+goals,season,Big-5 league goals (Transfermarkt).,goals,int64,0.0
+goals_p90,season,Goals per 90 Transfermarkt minutes.,per 90,float64,0.0
+goals_p90_adj,season,"Goals per 90, shrunk toward the position average of seasons up to this one.",per 90,float64,0.0
+assists,season,Big-5 league assists (Transfermarkt).,assists,int64,0.0
+assists_p90,season,Assists per 90 Transfermarkt minutes.,per 90,float64,0.0
+assists_p90_adj,season,"Assists per 90, shrunk toward the position average of seasons up to this one.",per 90,float64,0.0
+xg,season,"Expected goals on Opta's scale, including estimates (2025/26); empty if part of the minutes lack it.",goals,float64,0.18
+xg_p90,season,Expected goals per 90 FBref minutes.,per 90,float64,0.18
+xg_p90_adj,season,"Expected goals per 90, shrunk toward the position average of seasons up to this one.",per 90,float64,0.18
+npxg,season,"Non-penalty expected goals on Opta's scale, including estimates (2025/26).",goals,float64,0.18
+npxg_p90,season,Non-penalty expected goals per 90 FBref minutes.,per 90,float64,0.18
+npxg_p90_adj,season,"Non-penalty xG per 90, shrunk toward the position average of seasons up to this one.",per 90,float64,0.18
+xa,season,Expected assists on Opta's scale; empty if part of the FBref minutes lack it. Never estimated.,assists,float64,1.28
+xa_p90,season,"Expected assists per 90, over the minutes that have an xA (xa_minutes).",per 90,float64,1.16
+xa_p90_adj,season,"Expected assists per 90 of xa_minutes, shrunk toward the position average so far.",per 90,float64,1.16
+shots,season,Big-5 league shots (FBref).,shots,float64,0.18
+shots_p90,season,Shots per 90 FBref minutes.,per 90,float64,0.18
+shots_p90_adj,season,"Shots per 90, shrunk toward the position average of seasons up to this one.",per 90,float64,0.18
+shots_on_target,season,Big-5 league shots on target (FBref).,shots,float64,0.18
+shots_on_target_p90,season,Shots on target per 90 FBref minutes.,per 90,float64,0.18
+shots_on_target_p90_adj,season,"Shots on target per 90, shrunk toward the position average so far.",per 90,float64,0.18
+xg_estimated_share,scale,Share of the FBref minutes whose xG is a Story 3.4 estimate.,share 0-1,float64,0.18
+xg_raw,scale,"The provider's own xG, before rescaling; empty if part of the minutes lack it.",goals,float64,1.28
+npxg_raw,scale,"The provider's own non-penalty xG, before rescaling.",goals,float64,1.28
+xa_raw,scale,"The provider's own xA, before rescaling.",assists,float64,1.28
+xg_factor,scale,"Factor that Understat xG was divided by: belongs to the season, not to the row (1 before 2025).",factor,float64,0.0
+npxg_factor,scale,"Factor that Understat npxG was divided by: belongs to the season, not to the row (1 before 2025).",factor,float64,0.0
+xa_factor,scale,"Factor that Understat xA was divided by: belongs to the season, not to the row (1 before 2025).",factor,float64,0.0
+cup_minutes,other_games,Domestic cup minutes up to the cut-off; later games (August 2020) are in neither season's column.,minutes,int64,0.0
+europe_minutes,other_games,UEFA club minutes up to the cut-off; later games (August 2020) are in neither season's column.,minutes,int64,0.0
+other_league_minutes,other_games,League minutes outside the big 5 this season.,minutes,int64,0.0
+prev_in_big5,season_before,True if he had big-5 league minutes the season before.,flag,bool,0.0
+prev_league_games,season_before,Most games any club played that season in the big-5 league he played most in; empty if none.,games,float64,22.21
+prev_minutes,season_before,Big-5 league minutes the season before; 0 if he had none.,minutes,float64,0.0
+prev_goals,season_before,Big-5 league goals the season before; empty without big-5 minutes.,goals,float64,22.21
+prev_assists,season_before,Big-5 league assists the season before; empty if he is known from FBref only.,assists,float64,22.39
+prev_xg,season_before,"Provider xG the season before, Opta's scale; empty for 2017 rows (FBref starts in 2017/18).",goals,float64,30.91
+prev_xa,season_before,"Provider xA the season before, Opta's scale; empty for 2017 rows (FBref starts in 2017/18).",assists,float64,30.91
+prev_other_league_minutes,season_before,League minutes outside the big 5 the season before.,minutes,float64,0.0
+career_minutes,experience,Minutes in all club games from 2012/13 up to the cut-off.,minutes,int64,0.0
+career_league_minutes,experience,Domestic league minutes from 2012/13 up to the cut-off.,minutes,int64,0.0
+career_europe_minutes,experience,UEFA club minutes from 2012/13 up to the cut-off.,minutes,int64,0.0
+career_seasons,experience,Seasons up to this one with any club minutes.,seasons,int64,0.0
+club_id,label,Club with most of his big-5 league minutes this season.,ID,Int64,0.0
+club_name,label,Name of that club (a label).,text,str,0.0
+competition_id,club,Big-5 league with most of his minutes.,ID,str,0.0
+club_rank,club,"Final league rank of the club from the results, without points deductions.",rank,Int64,0.0
+club_places_from_bottom,club,League size minus rank plus 1: 1 is last.,rank,Int64,0.0
+league_size,club,Number of clubs in the club's league.,clubs,Int64,0.0
+club_ppg,club,Club's league points per game.,points per game,float64,0.0
+club_gd_per_game,club,Club's league goal difference per game.,goals,float64,0.0
+onpitch_gd_p90,club,"Goal difference per 90 while he was on the pitch, in games with complete goal events.",per 90,float64,0.0
+n_clubs,club,Number of big-5 clubs he played for this season.,clubs,Int64,0.0
+market_value,market_value,Latest market value on or before the cut-off.,EUR,float64,0.06
+market_value_age_days,market_value,Days from that valuation to the cut-off.,days,float64,0.06
+next_status,result,"played, bench, other_league, not_seen or unknown (2025 rows).",text,str,0.0
+next_stayed,result,True if in the big 5 the season after (played or bench); empty if unknown.,flag,boolean,11.15
+next_minutes,result,"Big-5 minutes the season after (Transfermarkt, else FBref); 0 for bench, empty for leavers.",minutes,float64,27.95
+next_goals,result,Big-5 league goals the season after.,goals,float64,27.95
+next_assists,result,Big-5 league assists the season after; empty if he is known from FBref only.,assists,float64,28.26
+next_xg,result,"Provider xG the season after, over FBref minutes, which usually differ a little from next_minutes; gaps above 10% are mostly for players with few minutes.",goals,float64,28.97
+next_xa,result,"Provider xA the season after, over FBref minutes, which usually differ a little from next_minutes; gaps above 10% are mostly for players with few minutes.",assists,float64,28.97
+next_xg_raw,result,"The provider's own xG the season after, before rescaling.",goals,float64,28.97
+next_xa_raw,result,"The provider's own xA the season after, before rescaling.",assists,float64,28.97
+next_competition_id,result,"Big-5 league the season after: most minutes, or most matchday squads for bench.",ID,str,27.95
+next_league_games,result,Most games any club played in that league-season.,games,float64,27.95
+next_source,result,transfermarkt or fbref: where the result comes from.,text,str,27.95

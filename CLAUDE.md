@@ -255,17 +255,17 @@ A story is done only when:
 
 ### Sprint 5 — Next-season performance projection
 
-**Sprint goal:** For any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, shows how large its errors were on past seasons, and explains each projection.
+**Sprint goal:** For any big-5 league player with enough minutes, the system projects next season's minutes, goals, assists, xG and xA, and the chance of still being in a big-5 league, shows how large its errors were on past seasons, and explains each projection.
 
 **Why:** Performance projection is the third of the four core dimensions. The Story 4.6 shortlist ranks players on last season only, but a club buys next season's output.
 
-**Scope:** Big-5 league players with 450 or more league minutes. Features from 2017/18 to 2025/26, projections for 2026/27. Goalkeepers get a minutes projection only. Players in other leagues get no projection, and the report says how many there are.
+**Scope:** Big-5 league players with 450 or more league minutes. Features from 2017/18 to 2025/26, projections for 2026/27. Output is projected as if the player plays in the big 5. The chance of still being in a big-5 league is projected too, for goalkeepers as well. Goalkeepers otherwise get a minutes projection only. Players in other leagues get no projection, and the report says how many there are.
 
 **User stories:**
 
 - **5.1 Projection dataset (Must):** As an analyst, I want one row per player per season with only what was known at the end of that season, next to the player's results the season after, so that models learn from the past without seeing the future.
 - **5.2 Baselines (Must):** As an analyst, I want simple projections (last season, position average, weighted average of two seasons), so that a model has to prove it is worth using.
-- **5.3 XGBoost models (Must):** As a sporting director, I want next season's minutes, goals, assists, xG and xA projected by trained models, so that I buy future output and not past luck.
+- **5.3 XGBoost models (Must):** As a sporting director, I want next season's minutes, goals, assists, xG and xA, and the chance of still being in a big-5 league (for goalkeepers too), projected by trained models, so that I buy future output and not past luck.
 - **5.4 Evaluation (Must):** As an analyst, I want MAE and RMSE on seasons the models never saw, compared with the baselines, so that I know how far to trust a projection.
 - **5.5 Explanations (Must):** As a sporting director, I want the main factors behind each projection (SHAP), so that I can question it.
 - **5.6 Prediction pipeline (Must):** As a recruitment analyst, I want a player's projection by name, or the reason there is none, so that I can use it when judging a target.
@@ -284,4 +284,4 @@ A story is done only when:
 - The tests pass.
 - No projection or statistic comes from an LLM.
 
-**Status:** Planned.
+**Status:** In progress. Story 5.1 done (2027-01-01), approved by the product owner: 73 new tests pass (1,021 in total). Stories 5.2 to 5.7 not started. See `docs/sprints/sprint-5.md`.

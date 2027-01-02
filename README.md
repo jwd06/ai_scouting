@@ -56,19 +56,21 @@ All code is in Jupyter notebooks in `notebooks/`. Notebooks that hold only funct
 | `squad_needs.ipynb` | 4.4 | per club: 3 to 5 needs ranked by a score from quality, depth and succession, each with a type, reasons, a target profile (age, minutes, key stats) and a confidence, `squad_needs`, `load_needs` |
 | `squad_backtest.ipynb` | 4.5 | the needs ranking of past seasons against the signings that followed and three baselines: matching rules, precision@3, recall@3, AUC, bootstrap by club, an original and a corrected version, `run_versions`, `robustness`, `load_backtest` |
 | `shortlist.ipynb` | 4.6 | one need to a ranked top 10: structured filters, a count per step, a score from the approved role weights, flags, `shortlist`, `load_shortlists` |
+| `projection_data.ipynb` | 5.1 | one row per big-5 player-season: what was known at the end of the season and what happened the season after, cut-offs, splits, xG on one scale, `build_projection_data`, `load_projection_data`, `model_input_columns` |
 
-Each one has a run notebook (`01_` … `17_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`) that runs pytest with ipytest. `test_18_cross_story` checks Stories 4.2 to 4.6 together.
+Each one has a run notebook (`01_` … `17_`, and `19_`) that writes outputs to `docs/`, and a test notebook (`test_02_` … `test_17_`, and `test_19_`) that runs pytest with ipytest. `test_18_cross_story` checks Stories 4.2 to 4.6 together.
 
 ## Run everything (from the repo root)
 
 ```bash
 for nb in 01_data_exploration 02_data_quality 03_table_relationships 04_data_dictionary 05_ingestion 06_player_features \
           08_second_source_ingestion 09_player_matching 10_xg_estimate 11_second_source_features 12_squad_snapshot 13_squad_depth \
-          14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist \
+          14_squad_quality 15_squad_needs 16_squad_backtest 17_shortlist 19_projection_data \
           test_02_data_quality test_03_table_relationships test_04_data_dictionary test_05_ingestion test_06_player_features \
           test_07_second_source_spike test_08_second_source_ingestion test_09_player_matching test_10_xg_estimate \
           test_11_second_source_features test_12_squad_snapshot test_13_squad_depth test_14_squad_quality \
-          test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story; do
+          test_15_squad_needs test_16_squad_backtest test_17_shortlist test_18_cross_story \
+          test_19_projection_data; do
   .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/$nb.ipynb
 done
 ```
@@ -191,6 +193,27 @@ s["players"]; s["funnel"]; s["filters"]
 
 A player's role follows Story 4.2, so wing-backs count as full-backs. Role, age band and minimum minutes come from the need and can be changed (`role`, `age_min`, `age_max`, `min_minutes`, `either_side`). It covers players of the big-5 leagues only. The score is a weighted mean of percentiles, with no adjustment for league strength. Market value is not a transfer fee, and tactical fit, wages and availability are not in it, so a shortlist is a place to start looking.
 
+## Projection dataset
+
+```python
+%run ./projection_data.ipynb      # from notebooks/
+table = load_projection_data()    # one row per big-5 player and season, 2017/18 to 2025/26
+train = table[table["split"] == "train"]
+```
+
+One row for each player with 450 or more big-5 league minutes in a season. It holds what was known when the season ended and, in the `next_` columns, what he did the season after. It is built by `notebooks/19_projection_data.ipynb` into `data/clean/679/projection_dataset.parquet` (gitignored). It makes no projection yet.
+
+The splits are in time order, by the season of the features:
+
+| `split` | Features from | Use |
+|---|---|---|
+| `train` | 2017/18 to 2021/22 | models learn from these |
+| `validation` | 2022/23 | the method is chosen here |
+| `test` | 2023/24 and 2024/25 | errors are measured here |
+| `project` | 2025/26 | the season to project from; no results yet |
+
+Take the inputs of a model from `model_input_columns()`, never the whole table: it leaves out the keys, the labels (names and the club), the `result` columns (the answers) and the `scale` columns (the providers' own xG and xA values, the factors, the estimated share and the minutes with an xA). An empty result means unknown, never 0. Read `docs/projection_dataset_report.md` before using it.
+
 ## Documentation
 
 | File | What it holds |
@@ -215,6 +238,7 @@ A player's role follows Story 4.2, so wing-backs count as full-backs. Role, age 
 | `docs/squad_needs_report.md`, `squad_needs_dictionary.csv`, `squad_needs.csv` | the ranked needs of every club with reasons and confidence, the weights and why, how much they matter, the Brentford demo, limitations, the meaning of every column (Story 4.4) |
 | `docs/squad_backtest_report.md`, `squad_backtest_dictionary.csv`, `squad_backtest_results.csv` | the backtest's answer, the original and the corrected result, all comparisons, robustness, sensitivity, matching rules, leakage checks, limitations, the meaning of every column, one row per club, season and version (Story 4.5) |
 | `docs/shortlist_report.md`, `shortlist_dictionary.csv` | how the shortlist works, the Brentford demo, results for the 20 clubs, limitations, the meaning of every column (Story 4.6) |
+| `docs/projection_dataset_report.md`, `projection_dataset_dictionary.csv` | who is in the projection dataset and who is left out, what happened next, the 2025/26 scale factors, missing data, the Brentford demo, limitations, the meaning of every column (Story 5.1) |
 | `docs/squad_review_proposals.csv` | proposed status, evidence and source links for the 62 Story 4.1 `review` players; not applied until `approved_decision` is filled in by the product owner |
 | `docs/backlog.md` | the product backlog |
 | `docs/sprints/sprint-N.md` | the sprint records |
