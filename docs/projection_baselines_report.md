@@ -39,6 +39,7 @@ We checked the rules on one season they did not learn from. This is called the *
 - **MAE** is the average miss. A MAE of 2 for goals means the projections were 2 goals off on average, too high or too low.
 - **RMSE** is also a typical miss, but one large miss counts for more than several small ones. Lower is better for both.
 - All rules of a stat are checked on the same players: those with a known result and a projection from every rule. `left out` counts players with a known result who lack one of the projections.
+- `left out` does not count players who stayed in the big 5 but whose result is unknown: 2 for xG and 2 for xA.
 - A player who left the big 5 has no minutes, goals, assists, xG or xA to compare with. They count for staying only.
 
 The test seasons (projections from 2023/24 and 2024/25) stay closed until Story 5.4. Nothing here was measured on them. Story 5.3 picks the method for each stat, not this report.
@@ -413,4 +414,28 @@ Players with 450 or more big-5 league minutes whose main club was Brentford, mos
 - **The averages can go out of date.** They rest on the results of 2018/19 to 2022/23. If football changes, they stay the same.
 - **On train seasons, the averages include the player's own result.** So no error is reported there.
 - **The minutes, goals, assists, xG and xA errors say nothing about players who left the big 5**, because those have no result.
+- **`league_place` ignores the league,** and the validation season is unusual for it. See below.
 - The limits of the Story 5.1 table apply here too. They are listed in `docs/projection_dataset_report.md`.
+
+### `league_place` ignores the league
+
+The rule gives every player at a third-last club the same chance of staying, 51.6%. But the leagues have different rules for going down. In the Bundesliga and Ligue 1, the third-last club normally gets a play-off against a second-division club. In the other leagues it goes straight down. This is the share of players who stayed from third-last in the train seasons:
+
+| league | players | stayed | `league_place` says |
+|---|---|---|---|
+| Bundesliga | 103 | 78.6% | 51.6% |
+| Ligue 1 | 97 | 74.2% | 51.6% |
+| La Liga | 109 | 38.5% | 51.6% |
+| Serie A | 102 | 36.3% | 51.6% |
+| Premier League | 95 | 30.5% | 51.6% |
+
+**What it means for 2026/27.** Players of the third-last clubs of 2025/26 get a chance of 51.6%. Compared with their league's own past, that is too low in the Bundesliga and Ligue 1, and too high in La Liga, Serie A and the Premier League. This compares whole leagues and says nothing about a single player.
+
+**The validation season is unusual.** Ligue 1 went from 20 clubs in 2022/23 to 18 in 2023/24, so more clubs went down than came up. Of the Ligue 1 players of 2022/23:
+
+| place | players | stayed | `league_place` says |
+|---|---|---|---|
+| third-last | 22 | 0.0% | 51.6% |
+| fourth-last | 22 | 27.3% | 84.6% |
+
+Story 5.3 picks the method for staying on this one season, so it should look at the errors by league as well.

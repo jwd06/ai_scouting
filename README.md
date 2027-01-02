@@ -229,10 +229,12 @@ Simple rules that project a player's next season. The models of Story 5.3 have t
 |---|---|---|
 | `last_season` | the same total as this season | 100% for everyone |
 | `position_average` | what players in that position averaged the season after | the share of that position who stayed |
-| `two_seasons` | 70% of this season plus 30% of the season before | 100% if they played in the big 5 in both seasons, otherwise 70% |
+| `two_seasons` | 70% of this season plus 30% of the season before; this season alone if there was no season before or its value is missing (the `basis` column says which) | 100% if they played in the big 5 in both seasons, otherwise 70% |
 | `league_place` | not used | the share who stayed from clubs that finished in the same place, counted from the bottom |
 
 The averages come from the `train` seasons only. Goalkeepers get minutes and the chance of staying only. An empty projection always has a `reason`, and is never 0.
+
+To compare a model with the rules, append its rows to `projections` in the same columns, with a new name in `baseline`, and call `baseline_errors`. All rules are scored on the players that every rule has, so gaps in the model's rows also change the errors of the rules.
 
 **The test seasons are locked.** The error functions measure the `validation` season and refuse `test`, unless they are called with `open_test=True`. Leave that to Story 5.4. Read `docs/projection_baselines_report.md` before using the projections.
 

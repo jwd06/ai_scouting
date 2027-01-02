@@ -155,7 +155,7 @@ fixed 70/30 for every stat. They approved the design the same day.
 
 - `notebooks/projection_baselines.ipynb` (module). `baseline_projections()` applies the rules, `baseline_errors()` measures them, and
   `load_projection_baselines()` reads the saved file.
-- `notebooks/20_projection_baselines.ipynb` (run) and `notebooks/test_20_projection_baselines.ipynb` (58 tests).
+- `notebooks/20_projection_baselines.ipynb` (run) and `notebooks/test_20_projection_baselines.ipynb` (64 tests).
 - `data/clean/679/projection_baselines.parquet` (gitignored): 335,939 rows, one per player, season, stat and rule.
 - `docs/projection_baselines_report.md` and `projection_baselines_dictionary.csv`.
 
@@ -215,7 +215,7 @@ Errors on the validation season. MAE is the average miss. In RMSE, one large mis
 - **No look-ahead:** with every result outside the train seasons removed, every projection stays the same.
 - **Other tables unchanged:** the run notebook compares the hash of every other file in `data/clean/` before and after.
 - **Deliberate errors.** Each was put into a scratch copy of the module, and each made tests fail. This was done with the 55 tests there were then.
-  Three more came after the review.
+  Nine more came after the reviews.
 
 | Error put in | Caught by |
 |---|---|
@@ -248,15 +248,25 @@ Two errors were tried on made-up data only, so that no error on a test season co
 | AC6 Brentford, one player by hand | `test_demo_values_order_and_columns`, `test_demo_of_the_last_season_has_no_result`, `test_demo_refuses_the_test_seasons`; hand check in `20_projection_baselines` |
 | AC7 documented, earlier tables unchanged, tests pass | `test_docs`, `test_saved_docs_are_what_the_module_writes`; hashes in `20_projection_baselines`; full run below |
 
-**Full test suite:** 1,084 tests pass in 19 test notebooks, `test_02` to `test_20`: 1,026 older ones and 58 new ones (2027-01-02). The older ones are the
-1,021 of Story 5.1 and 5 that were added later, on 2027-01-01, when player values from the second source were limited to Brentford
-(`docs/sprints/sprint-3.md`). One line of `test_17` changed, from 17 modules to 18, because there is a new module.
+**Full test suite:** 1,090 tests in 19 test notebooks, `test_02` to `test_20`: 1,021 + 5 + 64.
+
+- 1,021 were counted at Story 5.1.
+- 5 were added to older notebooks on 2027-01-01, when player values from the second source were limited to Brentford (`docs/sprints/sprint-3.md`).
+- 64 are new in this story (`test_20`).
+
+The last full run was on 2027-01-02, with 58 of the 64: 1,084 passed. The other 6 came with the fixes after the final review. Then only `test_20` and
+`test_17` were run again, and both passed: no other test uses this module. One line of `test_17` changed, from 17 modules to 18, because there is a new module.
 
 **Known limitations**
 
 - **One validation season.** Small gaps between rules may not repeat.
 - **Age, injuries and transfers are ignored.** That is the point of a baseline.
 - **The length of a season is ignored.** Ligue 1 went from 38 to 34 games in 2023/24, which affects 406 of the 2,006 validation players.
+- **`league_place` ignores the league.** Every player at a third-last club gets a 51.6% chance of staying. In the train seasons, the share who stayed from
+  there was 78.6% in the Bundesliga, 74.2% in Ligue 1, 38.5% in La Liga, 36.3% in Serie A and 30.5% in the Premier League. In the Bundesliga and Ligue 1
+  that club normally gets a play-off; in the other leagues it goes straight down.
+- **The validation season is unusual for `league_place`.** Ligue 1 went from 20 to 18 clubs after 2022/23. None of the 22 players at its third-last club
+  stayed (the rule says 51.6%), and 27.3% of the 22 at the fourth-last club did (the rule says 84.6%).
 - **A season before with few minutes still counts 30%.** Igor Thiago scored 22 goals in 2025/26, after 169 minutes and no goals the season before.
   So `two_seasons` gives 15.4.
 - **Some 2025/26 xG is our own estimate:** 188 of the 1,830 `last_season` xG projections from 2025/26 use one in part or in full.
@@ -275,7 +285,8 @@ Two errors were tried on made-up data only, so that no error on a test season co
 - *To improve:* the review found a false sentence in the report. It said that the data doesn't show who left after 2025/26, but the transfer file
   has moves up to early July 2026. It also found "the largest gap" typed in and not computed, which the Story 5.1 retrospective had warned about.
   Both are fixed and have tests.
-- *To improve:* the plan expected 38 new tests and there are 58, so its count was out of date again.
+- *To improve:* the plan expected 38 new tests and there are 58, so its count was out of date again. (The final review added 6 more: 64.)
+- *To improve:* the final review found that `league_place` mixes leagues with different relegation rules. The design had missed it.
 - *Note:* the Story 5.1 table is not in git and was missing on this checkout. Running `19_projection_data` built it again, and it matched the
   Story 5.1 report.
 - **Open point for the product owner:** `docs/projection_dataset_report.md` (Story 5.1, approved) says "later transfers are not in the data". That is
@@ -284,6 +295,8 @@ Two errors were tried on made-up data only, so that no error on a test season co
   - How much better than `two_seasons` must a model be? If it wins by no more than the pull towards the average does, it may have learned only that.
   - Which measure decides, MAE or RMSE? For assists and for staying they pick different rules. This should be settled before any model is compared.
   - For staying, `league_place` is the rule to beat on RMSE. Does a model add anything to where the club finished?
+  - Caution: on this validation season, a model that correctly learns the difference between leagues may look no better than `league_place`, because
+    Ligue 1 shrank that year. So look at the errors for staying by league as well.
 - **Questions for Story 5.4:**
   - Do the gaps between the rules hold on the two test seasons? The validation season is only one.
   - What should be reported for the chance of staying, besides MAE and RMSE? MAE alone rewards saying that everyone stays.

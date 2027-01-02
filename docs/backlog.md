@@ -408,7 +408,7 @@ using.
 - **AC7.** Every column is documented, tables of earlier stories are unchanged (hashes compared), and all tests pass, old ones included.
 - **Status: Built (2027-01-02), waiting for the product owner's review.** Design (approved 2027-01-02):
   `docs/superpowers/specs/2027-01-02-projection-baselines-design.md`. Docs: `docs/projection_baselines_report.md`,
-  `projection_baselines_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_20` (58).
+  `projection_baselines_dictionary.csv`, `docs/sprints/sprint-5.md`. Tests: `test_20` (64).
 
 ### 5.3 XGBoost models — Must — Ready
 
