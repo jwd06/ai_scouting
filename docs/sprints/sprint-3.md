@@ -311,8 +311,8 @@ cached), `test_08_second_source_ingestion.ipynb` (22 tests).
   activity, a stand-in for pressing" in the dictionary. Validation on 2021/22 (Spearman ρ with pressures per 90, ≥ 900
   min): Defender 0.56, Midfield 0.49, Attack 0.62. Tackles attempted are closer (0.75 / 0.58 / 0.59) but exist only where
   the advanced stats do. The table is `docs/pressing_validation.csv`; the dictionary has a `validation` column.
-- Shrinkage demo (2025/26 Premier League attackers): Joél Drakes-Thomas, 9 minutes, 20.0 actions per 90 raw, 2.72 shrunk
-  and no percentile; Jhon Arias, 1,124 minutes, 4.80 raw, 4.21 shrunk, 99th percentile (among big-5 attackers).
+- Shrinkage demo (Brentford's 2025/26 attackers): Romelle Donovan, 41 minutes, 4.39 actions per 90 raw, 2.49 shrunk
+  and no percentile; Kevin Schade, 2,745 minutes, 3.15 raw, 3.05 shrunk, 89th percentile (among big-5 attackers).
 
 **Brentford 2025/26** (acceptance criterion): all 25 players with league minutes have FBref stats, xG (Understat) and the
 pressing stand-in, and 22 have first-half advanced stats. For example Igor Thiago: 3,282 minutes, xG 24.7, 22 goals;
@@ -397,3 +397,18 @@ later sprints can use the results. All three were checked on 2026-12-25 before t
 - The CI changes have not run on GitHub Actions yet.
 - Plan step 4 (Brier score, xA from assisted shots) did not apply: no source has shot-level data, and D4 replaced it with
   a season-level estimate. xA in the table is FBref's xAG where it exists.
+
+## Correction (2027-01-01): second-source values for Brentford only
+
+The licences of the second source allow no redistribution, so the repo may show single players' values for Brentford only. Three
+reports, four run notebooks and this record also showed players of other clubs. Fixed on the product owner's request:
+
+- **xG report** (Story 3.4): the finishing table shows Brentford's players.
+- **Matching report** (3.3) and **quality report** (3.2): counts per league replace the lists of players. The full review list stays local.
+- **Pressing demo** (3.5): Brentford's attackers.
+- **Cleaning example** in `08_second_source_ingestion`: Ivan Toney at Brentford.
+- **Two tests** no longer hold real values of players at other clubs.
+- **New tests:** one each in `test_08`, `test_09` and `test_10`, and two in `test_18`. One of these reads every table in the committed docs and saved
+  notebook outputs, and fails if second-source values appear for a player of another club. It doesn't read prose or code.
+
+All 1,026 tests pass (1,021 before). No data, model or score changed. The old versions are still in the git history.
