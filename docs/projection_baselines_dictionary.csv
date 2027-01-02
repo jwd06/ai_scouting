@@ -1,0 +1,9 @@
+column,meaning,unit,dtype,missing_pct
+player_id,Transfermarkt ID of the player.,ID,Int64,0.0
+season,"Season the projection is made from, by its start year (2024 is 2024/25). It projects the season after.",year,int64,0.0
+split,"train, validation, test or project: the split of that season in the projection dataset.",text,str,0.0
+metric,"What is projected: minutes, goals, assists, xg, xa or stayed (still in a big-5 league).",text,str,0.0
+baseline,"Rule behind the projection: last_season, position_average, two_seasons or league_place (stayed only).",text,str,0.0
+projection,"Projected next-season total, or for stayed a share from 0 to 1. Empty if there is none.","minutes, goals, assists, xG, xA or share",float64,4.64
+basis,"What the projection rests on: this_season, both_seasons, this_season_only or train_average. Empty without a projection.",text,str,4.64
+reason,"Why the projection is empty: goalkeeper, no_value_this_season or no_train_average. Empty otherwise.",text,str,95.36
